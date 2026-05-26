@@ -1,0 +1,54 @@
+meta:
+  id: "probabilite_formes_diverses"
+  version: 1
+  name: "Exprimer une probabilité (fraction, décimal, pourcentage)"
+  level: "4eme"
+  theme: "probabilites"
+  tags: ["probabilité", "formes"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_4eme"
+
+params:
+  - name: "num"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3, 4]
+
+  - name: "den"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 10, 20, 25]
+
+derived:
+  - name: "decimal"
+    formula: "num / den"
+    type: "float"
+
+  - name: "pourcentage"
+    formula: "round(decimal * 100, 1)"
+    type: "float"
+
+  - name: "dec_str"
+    formula: "str(decimal).replace('.', '{,}')"
+    type: "str"
+
+  - name: "pct_str"
+    formula: "str(pourcentage).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Une probabilité est égale à $\dfrac{ {{ num }} }{ {{ den }} }$.
+    
+    Exprimer cette probabilité sous forme décimale et en pourcentage.
+  figures: []
+
+answer:
+  text: |
+    Forme décimale : ${{ dec_str }}$
+    
+    Pourcentage : ${{ pct_str }}\%$
+  figures: []

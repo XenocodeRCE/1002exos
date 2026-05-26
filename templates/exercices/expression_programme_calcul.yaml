@@ -1,0 +1,52 @@
+meta:
+  id: "expression_programme_calcul"
+  version: 1
+  name: "Exprimer un programme de calcul avec une variable"
+  level: "5eme"
+  theme: "calcul_litteral"
+  tags: ["programme_calcul", "expression", "variable"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "add"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 5
+  - name: "mult"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 6
+  - name: "sub"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 8
+
+derived: []
+
+statement:
+  text: |
+    Programme de calcul :
+    - Choisir un nombre
+    - Ajouter {{ add }}
+    - Multiplier par {{ mult }}
+    - Soustraire {{ sub }}
+    
+    Exprimer le résultat en fonction de $x$ (le nombre choisi).
+  figures: []
+
+answer:
+  text: |
+    - Nombre choisi : $x$
+    - Ajouter {{ add }} : $x + {{ add }}$
+    - Multiplier par {{ mult }} : $(x + {{ add }}) \times {{ mult }} = {{ mult }}(x + {{ add }})$
+    - Soustraire {{ sub }} : ${{ mult }}(x + {{ add }}) - {{ sub }}$
+    
+    \boxed{ {{ mult }}(x + {{ add }}) - {{ sub }} }
+  figures: []

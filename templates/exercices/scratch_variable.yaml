@@ -1,0 +1,40 @@
+meta:
+  id: "scratch_variable"
+  version: 1
+  name: "Utiliser une variable dans Scratch"
+  level: "5eme"
+  theme: "algorithmique"
+  tags: ["scratch", "variable"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "init"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 10]
+  - name: "add"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 7]
+
+derived:
+  - name: "resultat"
+    formula: "init + add"
+    type: "int"
+
+statement:
+  text: |
+    On crée une variable \texttt{score}. Quelle est sa valeur à la fin ?
+    
+    - Mettre \texttt{score} à {{ init }}
+    - Ajouter {{ add }} à \texttt{score}
+  figures: []
+
+answer:
+  text: |
+    $\text{score} = {{ init }} + {{ add }} = \boxed{ {{ resultat }} }$
+  figures: []

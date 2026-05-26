@@ -1,0 +1,39 @@
+meta:
+  id: "scratch_polygone_regulier"
+  version: 1
+  name: "Script Scratch — tracer un polygone régulier"
+  level: "5eme"
+  theme: "algorithmique"
+  tags: ["scratch", "polygone", "boucle"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "nb_cotes"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 6, 8]
+
+derived:
+  - name: "angle"
+    formula: "360 / nb_cotes"
+    type: "float"
+
+statement:
+  text: |
+    Écrire un script Scratch pour tracer un polygone régulier à {{ nb_cotes }} côtés de 80 pixels chacun, en utilisant « répéter … fois ».
+  figures: []
+
+answer:
+  text: |
+    ```
+    répéter {{ nb_cotes }} fois
+      avancer de 80
+      tourner de {{ "%.1f" | format(angle) }} degrés
+    ```
+    
+    Angle de rotation : $\dfrac{360^\circ}{ {{ nb_cotes }} } = {{ "%.1f" | format(angle) }}^\circ$
+  figures: []

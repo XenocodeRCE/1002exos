@@ -1,0 +1,63 @@
+meta:
+  id: "coordonnees_repere_orthogonal"
+  version: 1
+  name: "Placer / lire des coordonnées dans un repère"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["repere", "coordonnees", "points"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "xa"
+    type: "int"
+    strategy: "range"
+    min: 1
+    max: 4
+  - name: "ya"
+    type: "int"
+    strategy: "range"
+    min: 1
+    max: 3
+  - name: "xb"
+    type: "int"
+    strategy: "range"
+    min: -3
+    max: -1
+  - name: "yb"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 4
+
+derived: []
+
+statement:
+  text: |
+    Lire les coordonnées des points A et B dans le repère suivant :
+  figures:
+    - id: "rep1"
+      type: "repere_orthogonal"
+      data:
+        xmin: -5
+        xmax: 5
+        ymin: -5
+        ymax: 5
+        points:
+          - name: "A"
+            x: "{{ xa }}"
+            y: "{{ ya }}"
+          - name: "B"
+            x: "{{ xb }}"
+            y: "{{ yb }}"
+        grid: true
+
+answer:
+  text: |
+    $A({{ xa }} ; {{ ya }})$
+    
+    $B({{ xb }} ; {{ yb }})$
+  figures: []

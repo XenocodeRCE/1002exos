@@ -1,0 +1,38 @@
+meta:
+  id: "scratch_decrire_programme"
+  version: 1
+  name: "Décrire ce que fait un programme Scratch"
+  level: "5eme"
+  theme: "algorithmique"
+  tags: ["scratch", "lecture", "comprehension"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "programme"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2]
+
+derived:
+  - name: "description"
+    formula: "'Mettre x à 0 / Répéter 10 fois : Ajouter 5 à x / Dire x' if programme == 1 else 'Demander un nombre / Si nombre > 10 : Dire « Grand » / Sinon : Dire « Petit »'"
+    type: "str"
+  - name: "resultat"
+    formula: "'Affiche 50 (car 10 × 5 = 50)' if programme == 1 else 'Compare le nombre saisi à 10 et affiche « Grand » ou « Petit »'"
+    type: "str"
+
+statement:
+  text: |
+    Que fait ce programme Scratch ?
+    
+    {{ description }}
+  figures: []
+
+answer:
+  text: |
+    {{ resultat }}
+  figures: []

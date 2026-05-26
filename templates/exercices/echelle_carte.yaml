@@ -1,0 +1,44 @@
+meta:
+  id: "echelle_carte"
+  version: 1
+  name: "Calculer une distance avec une échelle"
+  level: "5eme"
+  theme: "proportionnalite"
+  tags: ["echelle", "distance", "carte"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "dist_cm"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 5, 6, 8]
+  - name: "echelle_denom"
+    type: "int"
+    strategy: "choice"
+    choices: [100000, 200000, 250000]
+
+derived:
+  - name: "dist_reelle_cm"
+    formula: "dist_cm * echelle_denom"
+    type: "int"
+  - name: "dist_reelle_km"
+    formula: "dist_reelle_cm / 100000"
+    type: "float"
+
+statement:
+  text: |
+    Sur une carte à l'échelle 1/{{ echelle_denom }}, deux villes sont distantes de {{ dist_cm }} cm.
+    
+    Quelle est la distance réelle en km ?
+  figures: []
+
+answer:
+  text: |
+    Distance réelle : ${{ dist_cm }} \times {{ echelle_denom }} = {{ dist_reelle_cm }}$ cm
+    
+    En km : ${{ dist_reelle_cm }} \div 100\,000 = \boxed{ {{ dist_reelle_km }} \text{ km}}$
+  figures: []

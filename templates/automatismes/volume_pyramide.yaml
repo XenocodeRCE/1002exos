@@ -1,0 +1,54 @@
+meta:
+  id: "volume_pyramide"
+  version: 1
+  name: "Calculer le volume d'une pyramide"
+  level: "4eme"
+  theme: "grandeurs"
+  tags: ["volume", "pyramide"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "cote"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 5, 6, 7]
+
+  - name: "hauteur"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 9, 12]
+
+derived:
+  - name: "aire_base"
+    formula: "cote * cote"
+    type: "int"
+
+  - name: "volume"
+    formula: "aire_base * hauteur / 3"
+    type: "float"
+
+  - name: "vol_arrondi"
+    formula: "round(volume, 1)"
+    type: "float"
+
+  - name: "vol_str"
+    formula: "str(vol_arrondi).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Une pyramide a une base carrée de côté {{ cote }} cm et une hauteur de {{ hauteur }} cm.
+    
+    Calculer son volume.
+  figures: []
+
+answer:
+  text: |
+    Aire de la base : ${{ cote }} \times {{ cote }} = {{ aire_base }}$ cm²
+    
+    Volume : $V = \dfrac{\text{Aire base} \times h}{3} = \dfrac{ {{ aire_base }} \times {{ hauteur }} }{3} = {{ vol_str }}$ cm³
+  figures: []

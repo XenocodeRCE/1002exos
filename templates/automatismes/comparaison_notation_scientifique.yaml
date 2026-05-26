@@ -1,0 +1,80 @@
+meta:
+  id: "comparaison_notation_scientifique"
+  version: 1
+  name: "Comparer des très grands/petits nombres via notation scientifique"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["notation scientifique", "comparaison"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "mantisse1"
+    type: "float"
+    strategy: "choice"
+    choices: [1.5, 2.3, 3.7, 4.8, 5.6, 6.2, 7.4, 8.1, 9.2]
+
+  - name: "exposant1"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 7, 8, 9]
+
+  - name: "mantisse2"
+    type: "float"
+    strategy: "choice"
+    choices: [1.8, 2.5, 3.3, 4.2, 5.9, 6.7, 7.1, 8.6, 9.4]
+
+  - name: "diff_exp"
+    type: "int"
+    strategy: "choice"
+    choices: [0, 1, 2]
+
+derived:
+  - name: "exposant2"
+    formula: "exposant1 - diff_exp"
+    type: "int"
+
+  - name: "m1"
+    formula: "round(mantisse1, 1)"
+    type: "float"
+
+  - name: "m2"
+    formula: "round(mantisse2, 1)"
+    type: "float"
+
+  - name: "nb1"
+    formula: "m1 * (10 ** exposant1)"
+    type: "float"
+
+  - name: "nb2"
+    formula: "m2 * (10 ** exposant2)"
+    type: "float"
+
+  - name: "symbole"
+    formula: "'>' if nb1 > nb2 else ('<' if nb1 < nb2 else '=')"
+    type: "str"
+
+  - name: "m1_str"
+    formula: "str(m1).replace('.', '{,}')"
+    type: "str"
+
+  - name: "m2_str"
+    formula: "str(m2).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Comparer : ${{ m1_str }} \times 10^{ {{ exposant1 }} }$ … ${{ m2_str }} \times 10^{ {{ exposant2 }} }$
+    
+    Compléter par $<$, $>$ ou $=$.
+  figures: []
+
+answer:
+  text: |
+    ${{ m1_str }} \times 10^{ {{ exposant1 }} } {{ symbole }} {{ m2_str }} \times 10^{ {{ exposant2 }} }$
+    
+    (car ${{ exposant1 }} {{ symbole }} {{ exposant2 }}$)
+  figures: []

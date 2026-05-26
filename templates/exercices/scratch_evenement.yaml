@@ -1,0 +1,48 @@
+meta:
+  id: "scratch_evenement"
+  version: 1
+  name: "Gérer un événement et interaction entre lutins"
+  level: "4eme"
+  theme: "algorithmique"
+  tags: ["Scratch", "événement", "interaction"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "evenement"
+    type: "str"
+    strategy: "choice"
+    choices: ["touche_espace", "toucher_lutin", "clic_lutin"]
+
+  - name: "action"
+    type: "str"
+    strategy: "choice"
+    choices: ["dire_bonjour", "changer_couleur", "avancer"]
+
+derived:
+  - name: "declencheur"
+    formula: "'Quand **espace** est pressé' if evenement == 'touche_espace' else ('Quand ce lutin est **touché par** Lutin2' if evenement == 'toucher_lutin' else 'Quand ce lutin est **cliqué**')"
+    type: "str"
+
+  - name: "resultat"
+    formula: "'**Dire** « Bonjour ! » **pendant** 2 secondes' if action == 'dire_bonjour' else (\"**Ajouter** 25 **à l'effet couleur**\" if action == 'changer_couleur' else '**Avancer de** 10 **pas**')"
+    type: "str"
+
+statement:
+  text: |
+    Créer un programme Scratch pour un lutin qui :
+    - {{ declencheur }}
+    - {{ resultat }}
+  figures: []
+
+answer:
+  text: |
+    Script du lutin :
+    
+    {{ declencheur }}
+    
+    {{ resultat }}
+  figures: []

@@ -1,0 +1,34 @@
+meta:
+  id: "oppose_nombre_relatif"
+  version: 1
+  name: "Déterminer l'opposé d'un nombre relatif"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["relatif", "oppose"]
+  duration_minutes: 1
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "val"
+    type: "float"
+    description: "Valeur du nombre"
+    strategy: "choice"
+    choices: [-5.5, -3.7, -2, 0, 1.5, 4.2, 7]
+
+derived:
+  - name: "oppose"
+    formula: "-val"
+    type: "float"
+
+statement:
+  text: |
+    Quel est l'opposé de ${{ val }}$ ?
+  figures: []
+
+answer:
+  text: |
+    L'opposé de ${{ val }}$ est $\boxed{ {{ oppose }} }$.
+  figures: []

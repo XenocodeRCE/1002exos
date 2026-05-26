@@ -1,0 +1,55 @@
+meta:
+  id: "equivalence_programmes_calcul"
+  version: 1
+  name: "Comparer deux programmes de calcul"
+  level: "4eme"
+  theme: "calcul litteral"
+  tags: ["programmes de calcul", "équivalence"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "a1"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 5]
+
+  - name: "b1"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 10, 15]
+
+  - name: "a2"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 5]
+
+derived:
+  - name: "b2"
+    formula: "b1 // a1"
+    type: "int"
+
+  - name: "resultat_equiv"
+    formula: "'équivalents' if a1 * b2 == b1 else 'non équivalents'"
+    type: "str"
+
+statement:
+  text: |
+    **Programme A** : choisir un nombre, le multiplier par {{ a1 }}, puis ajouter {{ b1 }}.
+    
+    **Programme B** : choisir un nombre, ajouter {{ b2 }}, puis multiplier par {{ a2 }}.
+    
+    Ces deux programmes sont-ils équivalents ? Justifier.
+  figures: []
+
+answer:
+  text: |
+    Programme A : ${{ a1 }}x + {{ b1 }}$
+    
+    Programme B : ${{ a2 }}(x + {{ b2 }}) = {{ a2 }}x + {{ a2 * b2 }}$
+    
+    Les deux programmes sont **{{ resultat_equiv }}**.
+  figures: []

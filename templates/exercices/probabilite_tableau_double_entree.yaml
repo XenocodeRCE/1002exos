@@ -1,0 +1,67 @@
+meta:
+  id: "probabilite_tableau_double_entree"
+  version: 1
+  name: "Probabilité avec tableau à double entrée"
+  level: "3eme"
+  theme: "probabilites"
+  tags: ["probabilité", "tableau double entrée"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "n_rouge"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+  - name: "n_verte"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+derived:
+  - name: "total"
+    formula: "n_rouge + n_verte"
+    type: "int"
+
+  - name: "n_issues"
+    formula: "total * total"
+    type: "int"
+
+  - name: "n_deux_rouges"
+    formula: "n_rouge * n_rouge"
+    type: "int"
+
+  - name: "n_deux_vertes"
+    formula: "n_verte * n_verte"
+    type: "int"
+
+  - name: "prob_deux_rouges"
+    formula: "f'\\\\frac{{{{ n_deux_rouges }}}}{{{{ n_issues }}}}'"
+    type: "str"
+
+statement:
+  text: |
+    Une urne contient {{ n_rouge }} boules rouges et {{ n_verte }} boules vertes.
+    
+    On tire deux boules successivement **avec remise**.
+    
+    1. Combien y a-t-il d'issues possibles ?
+    2. Quelle est la probabilité de tirer deux boules rouges ?
+  figures: []
+
+answer:
+  text: |
+    1. **Nombre d'issues :**
+    
+    {{ total }} choix pour le 1er tirage × {{ total }} choix pour le 2e tirage = {{ n_issues }} issues
+    
+    2. **P(deux rouges) :**
+    
+    {{ n_rouge }} × {{ n_rouge }} = {{ n_deux_rouges }} cas favorables
+    
+    $P(RR) = {{ prob_deux_rouges }}$
+  figures: []

@@ -1,0 +1,48 @@
+meta:
+  id: "pourcentage_evolution_coefficient"
+  version: 1
+  name: "Lien pourcentage d'évolution / coefficient multiplicateur"
+  level: "3eme"
+  theme: "proportionnalite"
+  tags: ["pourcentage", "coefficient multiplicateur"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "pourcentage"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 10, 15, 20, 25]
+
+  - name: "type_evolution"
+    type: "str"
+    strategy: "choice"
+    choices: ["augmentation", "diminution"]
+
+derived:
+  - name: "coefficient"
+    formula: "1 + pourcentage / 100 if type_evolution == 'augmentation' else 1 - pourcentage / 100"
+    type: "float"
+
+  - name: "coef_str"
+    formula: "str(coefficient).replace('.', '{,}')"
+    type: "str"
+
+  - name: "signe"
+    formula: "'+' if type_evolution == 'augmentation' else '-'"
+    type: "str"
+
+statement:
+  text: |
+    Quel est le coefficient multiplicateur correspondant à une {{ type_evolution }} de {{ pourcentage }}% ?
+  figures: []
+
+answer:
+  text: |
+    {{ type_evolution.capitalize() }} de {{ pourcentage }}% :
+    
+    Coefficient = $1 {{ signe }} \\frac{ {{ pourcentage }} }{ 100 } = {{ coef_str }}$
+  figures: []

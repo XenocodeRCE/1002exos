@@ -1,0 +1,39 @@
+meta:
+  id: "patron_pyramide"
+  version: 1
+  name: "Réaliser le patron d'une pyramide"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["patron", "pyramide", "représentation"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "cote_base"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 5, 6]
+
+  - name: "arete"
+    type: "int"
+    strategy: "choice"
+    choices: [7, 8, 9]
+
+derived: []
+
+statement:
+  text: |
+    Réaliser le patron d'une pyramide à base carrée de côté {{ cote_base }} cm et d'arêtes latérales de {{ arete }} cm.
+  figures: []
+
+answer:
+  text: |
+    Patron :
+    
+    1. Base carrée de côté {{ cote_base }} cm
+    2. Quatre triangles isocèles accolés aux côtés du carré
+    3. Chaque triangle : base {{ cote_base }} cm, côtés {{ arete }} cm
+  figures: []

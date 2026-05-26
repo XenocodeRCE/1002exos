@@ -1,0 +1,57 @@
+meta:
+  id: "trigonometrie_cos_sin_tan_longueur"
+  version: 1
+  name: "Calculer une longueur avec cos/sin/tan"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["trigonométrie", "cosinus", "sinus", "tangente"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "angle"
+    type: "int"
+    strategy: "choice"
+    choices: [30, 35, 40, 45, 50]
+
+  - name: "longueur_connue"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 10, 12, 15]
+
+  - name: "rapport"
+    type: "str"
+    strategy: "choice"
+    choices: ["cos", "sin", "tan"]
+
+derived:
+  - name: "position_connue"
+    formula: "'hypoténuse' if rapport == 'cos' else ('hypoténuse' if rapport == 'sin' else 'adjacent')"
+    type: "str"
+
+  - name: "position_cherchee"
+    formula: "'adjacent' if rapport == 'cos' else ('opposé' if rapport == 'sin' else 'opposé')"
+    type: "str"
+
+  - name: "formule"
+    formula: "f'cos({angle}°) = \\\\frac{{adjacent}}{{hypoténuse}}' if rapport == 'cos' else (f'sin({angle}°) = \\\\frac{{opposé}}{{hypoténuse}}' if rapport == 'sin' else f'tan({angle}°) = \\\\frac{{opposé}}{{adjacent}}')"
+    type: "str"
+
+statement:
+  text: |
+    Dans un triangle rectangle, un angle aigu mesure {{ angle }}° et {{ "l'hypoténuse" if position_connue == "hypoténuse" else "le côté adjacent à cet angle" }} mesure {{ longueur_connue }} cm.
+    
+    Calculer la longueur du côté {{ position_cherchee }} à cet angle.
+  figures: []
+
+answer:
+  text: |
+    ${{ formule }}$
+    
+    {{ "Côté adjacent" if rapport == "cos" else ("Côté opposé" if rapport == "sin" else "Côté opposé") }} = {{ longueur_connue }} {{ "\\\\times cos(" ~ angle ~ "°)" if rapport == "cos" else ("\\\\times sin(" ~ angle ~ "°)" if rapport == "sin" else "\\\\times tan(" ~ angle ~ "°)") }}$
+    
+    (Calcul à la calculatrice)
+  figures: []

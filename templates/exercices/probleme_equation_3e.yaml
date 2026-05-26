@@ -1,0 +1,61 @@
+meta:
+  id: "probleme_equation_3e"
+  version: 1
+  name: "Mettre un problème en équation et résoudre"
+  level: "3eme"
+  theme: "calcul litteral"
+  tags: ["équation", "problème"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "prix_recup"
+    type: "int"
+    strategy: "choice"
+    choices: [120, 150, 180, 200]
+
+  - name: "prix_litre"
+    type: "float"
+    strategy: "choice"
+    choices: [0.8, 1.0, 1.2, 1.5]
+
+  - name: "type_pb"
+    type: "str"
+    strategy: "choice"
+    choices: ["recuperateur", "abonnement"]
+
+derived:
+  - name: "prix_litre_str"
+    formula: "str(prix_litre).replace('.', '{,}')"
+    type: "str"
+
+  - name: "seuil"
+    formula: "round(prix_recup / prix_litre, 0)"
+    type: "int"
+
+  - name: "enonce"
+    formula: "f\"Un récupérateur d'eau coûte {prix_recup} €. L'eau du robinet coûte {prix_litre_str} € par litre. Après combien de litres récupérés cet achat devient-il rentable ?\" if type_pb == 'recuperateur' else f'Un abonnement mensuel coûte {prix_recup} €. Sans abonnement, chaque séance coûte {prix_litre_str} €. À partir de combien de séances par mois est-il rentable de prendre un abonnement ?'"
+    type: "str"
+
+  - name: "unite"
+    formula: "'litres' if type_pb == 'recuperateur' else 'séances'"
+    type: "str"
+
+statement:
+  text: |
+    {{ enonce }}
+  figures: []
+
+answer:
+  text: |
+    Soit $x$ le nombre {{ "de litres" if type_pb == "recuperateur" else "de séances" }}.
+    
+    Équation : ${{ prix_recup }} = {{ prix_litre_str }} \\times x$
+    
+    $x = \\frac{ {{ prix_recup }} }{ {{ prix_litre_str }} } = {{ seuil }}$
+    
+    Réponse : à partir de **{{ seuil }} {{ unite }}**
+  figures: []

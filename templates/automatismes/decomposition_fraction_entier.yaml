@@ -1,0 +1,55 @@
+meta:
+  id: "decomposition_fraction_entier"
+  version: 1
+  name: "Décomposer une fraction en partie entière + fraction"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["fraction", "decomposition"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "den"
+    type: "int"
+    description: "Dénominateur"
+    strategy: "choice"
+    choices: [3, 4, 5, 7, 8]
+
+  - name: "q"
+    type: "int"
+    description: "Quotient entier"
+    strategy: "range"
+    min: 2
+    max: 5
+
+  - name: "r"
+    type: "int"
+    description: "Reste"
+    strategy: "range"
+    min: 1
+    max: 3
+    constraints:
+      - expr: "r < den"
+        reason: "Le reste doit être strictement inférieur au dénominateur"
+
+derived:
+  - name: "num"
+    formula: "q * den + r"
+    type: "int"
+
+statement:
+  text: |
+    Décomposer $\dfrac{ {{ num }} }{ {{ den }} }$ sous la forme d'un entier et d'une fraction strictement inférieure à 1.
+  figures: []
+
+answer:
+  text: |
+    Division euclidienne : ${{ num }} = {{ den }} \times {{ q }} + {{ r }}$
+
+    Donc : $\dfrac{ {{ num }} }{ {{ den }} } = {{ q }} + \dfrac{ {{ r }} }{ {{ den }} }$
+
+    \boxed{ {{ q }} + \dfrac{ {{ r }} }{ {{ den }} } }
+  figures: []

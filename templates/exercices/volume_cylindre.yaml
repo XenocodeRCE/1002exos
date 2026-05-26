@@ -1,0 +1,40 @@
+meta:
+  id: "volume_cylindre"
+  version: 1
+  name: "Volume d'un cylindre"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["volume", "cylindre"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "rayon"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+  - name: "hauteur"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 10, 12]
+
+derived:
+  - name: "r2"
+    formula: "rayon * rayon"
+    type: "int"
+  - name: "coeff"
+    formula: "r2 * hauteur"
+    type: "int"
+
+statement:
+  text: |
+    Calculer le volume d'un cylindre de rayon {{ rayon }} cm et de hauteur {{ hauteur }} cm. (Expression exacte avec $\pi$.)
+  figures: []
+
+answer:
+  text: |
+    $V = \pi r^2 h = \pi \times {{ rayon }}^2 \times {{ hauteur }} = \pi \times {{ r2 }} \times {{ hauteur }} = \boxed{ {{ coeff }}\pi \text{ cm}^3}$
+  figures: []

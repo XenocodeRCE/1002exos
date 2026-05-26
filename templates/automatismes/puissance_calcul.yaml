@@ -1,0 +1,59 @@
+meta:
+  id: "auto_puissance_calcul"
+  version: 1
+  name: "Calcul avec les puissances — même base"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["puissance", "exposant", "calcul", "algebre"]
+  duration_minutes: 3
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "base"
+    type: "int"
+    description: "Base (entier)"
+    strategy: "choice"
+    choices: [2, 3, 10]
+
+  - name: "exp1"
+    type: "int"
+    description: "Premier exposant"
+    strategy: "choice"
+    choices: [2, 3]
+
+  - name: "exp2"
+    type: "int"
+    description: "Deuxième exposant"
+    strategy: "range"
+    min: 2
+    max: 4
+    constraints:
+      - expr: "exp1 + exp2 <= 7"
+        reason: "Le résultat reste affichable"
+
+derived:
+  - name: "exp_sum"
+    formula: "exp1 + exp2"
+    type: "int"
+
+  - name: "result"
+    formula: "base ** exp_sum"
+    type: "int"
+
+statement:
+  text: |
+    Simplifier, puis calculer :
+    ${{ base }}^{ {{ exp1 }} } \times {{ base }}^{ {{ exp2 }} }$
+  figures: []
+
+answer:
+  text: |
+    En appliquant $a^m \times a^n = a^{m+n}$ :
+    ${{ base }}^{ {{ exp1 }} } \times {{ base }}^{ {{ exp2 }} }
+    = {{ base }}^{ {{ exp1 }} + {{ exp2 }} }
+    = {{ base }}^{ {{ exp_sum }} }
+    = \boxed{ {{ result }} }$
+  figures: []

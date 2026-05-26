@@ -1,0 +1,60 @@
+meta:
+  id: "calcul_notation_scientifique"
+  version: 1
+  name: "Calculer avec la notation scientifique"
+  level: "3eme"
+  theme: "nombres"
+  tags: ["notation scientifique", "calcul"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "n_atomes_mantisse"
+    type: "float"
+    strategy: "choice"
+    choices: [2.0, 2.5, 3.0, 4.0, 5.0]
+
+  - name: "n_atomes_exp"
+    type: "int"
+    strategy: "choice"
+    choices: [15, 16, 17, 18]
+
+  - name: "masse_totale_mantisse"
+    type: "float"
+    strategy: "choice"
+    choices: [2.1, 3.5, 4.2, 5.8]
+
+  - name: "masse_totale_exp"
+    type: "int"
+    strategy: "choice"
+    choices: [-7, -8, -9]
+
+derived:
+  - name: "masse_atome_mantisse"
+    formula: "round(masse_totale_mantisse / n_atomes_mantisse, 2)"
+    type: "float"
+
+  - name: "masse_atome_exp"
+    formula: "masse_totale_exp - n_atomes_exp"
+    type: "int"
+
+statement:
+  text: |
+    Il y a ${{ n_atomes_mantisse }} \\times 10^{ {{ n_atomes_exp }} }$ atomes dans un échantillon de masse ${{ masse_totale_mantisse }} \\times 10^{ {{ masse_totale_exp }} }$ g.
+    
+    Quelle est la masse d'un atome en grammes ?
+    
+    Donner la réponse en notation scientifique.
+  figures: []
+
+answer:
+  text: |
+    Masse d'un atome :
+    
+    $\\frac{ {{ masse_totale_mantisse }} \\times 10^{ {{ masse_totale_exp }} } }{ {{ n_atomes_mantisse }} \\times 10^{ {{ n_atomes_exp }} } } = \\frac{ {{ masse_totale_mantisse }} }{ {{ n_atomes_mantisse }} } \\times 10^{ {{ masse_totale_exp }} - {{ n_atomes_exp }} }
+    
+    $= {{ masse_atome_mantisse }} \\times 10^{ {{ masse_atome_exp }} }$ g
+  figures: []

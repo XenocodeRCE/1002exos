@@ -1,0 +1,57 @@
+meta:
+  id: "construction_diagramme"
+  version: 1
+  name: "Construire un diagramme en bâtons"
+  level: "5eme"
+  theme: "statistiques"
+  tags: ["diagramme", "construction"]
+  duration_minutes: 4
+  points: 1.5
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a1"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 8
+  - name: "a2"
+    type: "int"
+    strategy: "range"
+    min: 6
+    max: 10
+  - name: "a3"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 7
+
+derived: []
+
+statement:
+  text: |
+    Construire un diagramme en bâtons représentant les notes suivantes :
+    
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    Note & 12 & 14 & 16 \\
+    \hline
+    Effectif & {{ a1 }} & {{ a2 }} & {{ a3 }} \\
+    \hline
+    \end{tabular}
+  figures: []
+
+answer:
+  text: |
+    Diagramme en bâtons :
+  figures:
+    - id: "sol1"
+      type: "bar_chart"
+      data:
+        categories: ["12", "14", "16"]
+        values: ["{{ a1 }}", "{{ a2 }}", "{{ a3 }}"]
+        xlabel: "Note"
+        ylabel: "Effectif"
+        title: ""

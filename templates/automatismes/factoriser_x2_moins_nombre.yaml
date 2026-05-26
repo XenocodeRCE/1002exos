@@ -1,0 +1,56 @@
+meta:
+  id: "factoriser_x2_moins_nombre"
+  version: 1
+  name: "Factoriser x²-c avec racine carrée"
+  level: "3eme"
+  theme: "calcul litteral"
+  tags: ["factorisation", "racine carrée"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "c"
+    type: "int"
+    strategy: "choice"
+    choices: [13, 17, 19, 23]
+
+  - name: "coef_x"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 4, 9, 16]
+
+derived:
+  - name: "a"
+    formula: "int(coef_x ** 0.5)"
+    type: "int"
+
+  - name: "c_final"
+    formula: "c * coef_x"
+    type: "int"
+
+  - name: "x_term"
+    formula: "'x' if a == 1 else f'{a}x'"
+    type: "str"
+
+  - name: "x2_term"
+    formula: "'x^2' if coef_x == 1 else f'{coef_x}x^2'"
+    type: "str"
+
+  - name: "racine"
+    formula: "f'\\\\sqrt{{{c}}}' if coef_x == 1 else f'{a}\\\\sqrt{{{c}}}'"
+    type: "str"
+
+statement:
+  text: |
+    Factoriser : ${{ x2_term }} - {{ c_final }}$
+  figures: []
+
+answer:
+  text: |
+    ${{ x2_term }} - {{ c_final }} = ({{ x_term }})^2 - ({{ racine }})^2$
+    
+    $= ({{ x_term }} - {{ racine }})({{ x_term }} + {{ racine }})$
+  figures: []

@@ -1,0 +1,88 @@
+meta:
+  id: "fractions_egales"
+  version: 1
+  name: "Reconnaître des fractions égales"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["fraction", "egalite", "simplification"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "base_num"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7]
+
+  - name: "base_den"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 8]
+
+  - name: "k1"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "k2"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 6, 7]
+
+derived:
+  - name: "frac_ref_num"
+    formula: "base_num * 2"
+    type: "int"
+  
+  - name: "frac_ref_den"
+    formula: "base_den * 2"
+    type: "int"
+
+  - name: "frac1_num"
+    formula: "base_num * k1"
+    type: "int"
+
+  - name: "frac1_den"
+    formula: "base_den * k1"
+    type: "int"
+
+  - name: "frac2_num"
+    formula: "base_num * k2"
+    type: "int"
+
+  - name: "frac2_den"
+    formula: "base_den * k2"
+    type: "int"
+
+  - name: "frac_wrong_num"
+    formula: "base_num * 3 + 1"
+    type: "int"
+
+  - name: "frac_wrong_den"
+    formula: "base_den * 3"
+    type: "int"
+
+statement:
+  text: |
+    Parmi les fractions suivantes, lesquelles sont égales à $\dfrac{ {{ frac_ref_num }} }{ {{ frac_ref_den }} }$ ?
+
+    $\dfrac{ {{ frac1_num }} }{ {{ frac1_den }} }$ ; 
+    $\dfrac{ {{ base_num }} }{ {{ base_den }} }$ ; 
+    $\dfrac{ {{ frac_wrong_num }} }{ {{ frac_wrong_den }} }$ ; 
+    $\dfrac{ {{ frac2_num }} }{ {{ frac2_den }} }$
+  figures: []
+
+answer:
+  text: |
+    Fraction de référence simplifiée : $\dfrac{ {{ frac_ref_num }} }{ {{ frac_ref_den }} } = \dfrac{ {{ base_num }} }{ {{ base_den }} }$
+
+    - $\dfrac{ {{ frac1_num }} }{ {{ frac1_den }} } = \dfrac{ {{ base_num }} \times {{ k1 }} }{ {{ base_den }} \times {{ k1 }} } = \dfrac{ {{ base_num }} }{ {{ base_den }} }$ $\checkmark$
+    - $\dfrac{ {{ base_num }} }{ {{ base_den }} }$ $\checkmark$
+    - $\dfrac{ {{ frac_wrong_num }} }{ {{ frac_wrong_den }} }$ $\boldsymbol{\times}$ (simplifiée différente)
+    - $\dfrac{ {{ frac2_num }} }{ {{ frac2_den }} } = \dfrac{ {{ base_num }} \times {{ k2 }} }{ {{ base_den }} \times {{ k2 }} } = \dfrac{ {{ base_num }} }{ {{ base_den }} }$ $\checkmark$
+
+    \boxed{\text{Fractions égales : } \dfrac{ {{ frac1_num }} }{ {{ frac1_den }} }, \dfrac{ {{ base_num }} }{ {{ base_den }} }, \dfrac{ {{ frac2_num }} }{ {{ frac2_den }} }}
+  figures: []

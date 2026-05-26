@@ -1,0 +1,25 @@
+meta:
+  id: "nombres_premiers_inf30"
+  version: 1
+  name: "Liste des nombres premiers ≤ 30"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["premiers", "liste"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params: []
+derived: []
+
+statement:
+  text: |
+    Donner la liste de tous les nombres premiers inférieurs ou égaux à 30.
+  figures: []
+
+answer:
+  text: |
+    \boxed{2, 3, 5, 7, 11, 13, 17, 19, 23, 29}
+  figures: []

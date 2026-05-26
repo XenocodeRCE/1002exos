@@ -1,0 +1,50 @@
+meta:
+  id: "probleme_divisibilite_5e"
+  version: 1
+  name: "Problème de divisibilité"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["divisibilite", "pgcd", "probleme"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_5eme"
+
+params:
+  - name: "croissants"
+    type: "int"
+    strategy: "choice"
+    choices: [36, 48]
+  - name: "pains"
+    type: "int"
+    strategy: "choice"
+    choices: [24, 30]
+
+derived:
+  - name: "pgcd_val"
+    formula: "12 if croissants == 36 and pains == 24 else (12 if croissants == 48 and pains == 24 else (6 if croissants == 36 and pains == 30 else 6))"
+    type: "int"
+  - name: "croiss_par_corb"
+    formula: "croissants // pgcd_val"
+    type: "int"
+  - name: "pains_par_corb"
+    formula: "pains // pgcd_val"
+    type: "int"
+
+statement:
+  text: |
+    On veut répartir {{ croissants }} croissants et {{ pains }} pains au chocolat en corbeilles identiques, sans reste.
+    
+    Quel est le nombre maximum de corbeilles ? Quelle sera la composition de chaque corbeille ?
+  figures: []
+
+answer:
+  text: |
+    Le nombre de corbeilles doit diviser {{ croissants }} et {{ pains }}.
+    
+    PGCD({{ croissants }}, {{ pains }}) = {{ pgcd_val }}
+    
+    - Nombre de corbeilles : $\boxed{ {{ pgcd_val }} }$
+    - Composition : $\boxed{ {{ croiss_par_corb }} \text{ croissants et } {{ pains_par_corb }} \text{ pains}}$
+  figures: []

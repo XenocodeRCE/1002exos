@@ -1,0 +1,68 @@
+meta:
+  id: "symetrie_centrale_figure"
+  version: 1
+  name: "Symétrique d'un triangle par symétrie centrale"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["symetrie_centrale", "triangle", "transformation"]
+  duration_minutes: 4
+  points: 1.5
+  category: "exercice"
+  difficulty: 3
+  source: "programme_5eme"
+
+params:
+  - name: "ax"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3]
+  - name: "ay"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2]
+
+derived: []
+
+statement:
+  text: |
+    Construire le symétrique du triangle ABC par rapport à O (origine).
+  figures:
+    - id: "tri1"
+      type: "symetrie_centrale_figure"
+      data:
+        center:
+          x: 0
+          y: 0
+        vertices:
+          - name: "A"
+            x: "{{ ax }}"
+            y: "{{ ay }}"
+          - name: "B"
+            x: "{{ ax + 2 }}"
+            y: "{{ ay }}"
+          - name: "C"
+            x: "{{ ax + 1 }}"
+            y: "{{ ay + 2 }}"
+        show_image: false
+
+answer:
+  text: |
+    Triangle symétrique A'B'C' :
+  figures:
+    - id: "sol1"
+      type: "symetrie_centrale_figure"
+      data:
+        center:
+          x: 0
+          y: 0
+        vertices:
+          - name: "A"
+            x: "{{ ax }}"
+            y: "{{ ay }}"
+          - name: "B"
+            x: "{{ ax + 2 }}"
+            y: "{{ ay }}"
+          - name: "C"
+            x: "{{ ax + 1 }}"
+            y: "{{ ay + 2 }}"
+        show_image: true

@@ -1,0 +1,48 @@
+meta:
+  id: "translation_conservation"
+  version: 1
+  name: "Déterminer longueurs/angles par conservation (translation)"
+  level: "4eme"
+  theme: "grandeurs"
+  tags: ["translation", "conservation", "longueurs", "angles"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "AB"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 6, 7, 8]
+
+  - name: "angle"
+    type: "int"
+    strategy: "choice"
+    choices: [35, 45, 60, 75]
+
+derived:
+  - name: "CD"
+    formula: "AB"
+    type: "int"
+
+  - name: "angle_image"
+    formula: "angle"
+    type: "int"
+
+statement:
+  text: |
+    Le triangle $A'B'C'$ est l'image du triangle $ABC$ par une translation.
+    
+    On sait que $AB = {{ AB }}$ cm et $\widehat{ABC} = {{ angle }}°$.
+    
+    Que peut-on dire de $A'B'$ et $\widehat{A'B'C'}$ ?
+  figures: []
+
+answer:
+  text: |
+    La translation conserve les longueurs et les angles.
+    
+    Donc : $A'B' = AB = {{ AB }}$ cm et $\widehat{A'B'C'} = \widehat{ABC} = {{ angle }}°$
+  figures: []

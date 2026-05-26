@@ -1,0 +1,66 @@
+meta:
+  id: "addition_relatifs"
+  version: 1
+  name: "Additionner et soustraire des nombres relatifs"
+  level: "5eme"
+  theme: "calcul"
+  tags: ["relatifs", "addition", "soustraction"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [-12, -9, -5, 4, 6]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [-6, -3, 2, 6, 9]
+
+  - name: "c"
+    type: "float"
+    strategy: "choice"
+    choices: [-5.6, -3.2, 2.4, 4.5]
+
+  - name: "d"
+    type: "float"
+    strategy: "choice"
+    choices: [-2.0, 3.0, 5.1]
+
+derived:
+  - name: "res1"
+    formula: "a + b"
+    type: "int"
+
+  - name: "res2"
+    formula: "c - d"
+    type: "float"
+
+  - name: "res3"
+    formula: "a - b"
+    type: "int"
+
+statement:
+  text: |
+    Calculer :
+    
+    a) ${{ a }} + {{ b }}$
+    
+    b) ${{ c }} - {{ d }}$
+    
+    c) ${{ a }} - {{ b }}$
+  figures: []
+
+answer:
+  text: |
+    a) ${{ a }} + {{ b }} = \boxed{ {{ res1 }} }$
+    
+    b) ${{ c }} - {{ d }} = \boxed{ {{ "%.1f" | format(res2) }} }$
+    
+    c) ${{ a }} - {{ b }} = {{ a }} + ({{ -b }}) = \boxed{ {{ res3 }} }$
+  figures: []

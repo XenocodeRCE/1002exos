@@ -1,0 +1,80 @@
+meta:
+  id: "exo_pythagore_direct"
+  version: 1
+  name: "Théorème de Pythagore — calcul de l'hypoténuse"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["pythagore", "triangle_rectangle", "hypotenuse", "calcul"]
+  duration_minutes: 8
+  points: 2
+  category: "exercice"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "triple_idx"
+    type: "int"
+    description: "Indice du triplet pythagoricien de base"
+    strategy: "choice"
+    choices: [0, 1, 2, 3]
+
+  - name: "k"
+    type: "int"
+    description: "Facteur d'échelle du triplet"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+derived:
+  - name: "a"
+    formula: "[3, 5, 6, 8][triple_idx] * k"
+    type: "int"
+
+  - name: "b"
+    formula: "[4, 12, 8, 15][triple_idx] * k"
+    type: "int"
+
+  - name: "c"
+    formula: "[5, 13, 10, 17][triple_idx] * k"
+    type: "int"
+
+  - name: "a2"
+    formula: "a * a"
+    type: "int"
+
+  - name: "b2"
+    formula: "b * b"
+    type: "int"
+
+  - name: "c2"
+    formula: "c * c"
+    type: "int"
+
+statement:
+  text: |
+    Le triangle $ABC$ est rectangle en $A$, avec $AB = {{ b }}$ cm et $AC = {{ a }}$ cm.
+
+    {{ figure("triangle") }}
+
+    Calculer la longueur $BC$.
+  figures:
+    - id: "triangle"
+      type: "pythagore_figure"
+      data:
+        a: "{{ a }}"
+        b: "{{ b }}"
+
+answer:
+  text: |
+    D'après le théorème de Pythagore (angle droit en $A$) :
+    $BC^2 = AB^2 + AC^2$
+    $BC^2 = {{ b }}^2 + {{ a }}^2 = {{ b2 }} + {{ a2 }} = {{ c2 }}$
+    $BC = \sqrt{ {{ c2 }} } = \boxed{ {{ c }} \text{ cm}}$
+
+    {{ figure("triangle_corr") }}
+  figures:
+    - id: "triangle_corr"
+      type: "pythagore_figure"
+      data:
+        a: "{{ a }}"
+        b: "{{ b }}"
+        hyp: "{{ c }}"

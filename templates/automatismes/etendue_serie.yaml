@@ -1,0 +1,54 @@
+meta:
+  id: "etendue_serie"
+  version: 1
+  name: "Calculer et interpréter l'étendue"
+  level: "3eme"
+  theme: "statistiques"
+  tags: ["étendue"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_3eme"
+
+params:
+  - name: "min_val"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 15, 18, 20]
+
+  - name: "ecart"
+    type: "int"
+    strategy: "choice"
+    choices: [25, 30, 35, 40]
+
+derived:
+  - name: "max_val"
+    formula: "min_val + ecart"
+    type: "int"
+
+  - name: "val2"
+    formula: "min_val + ecart // 4"
+    type: "int"
+
+  - name: "val3"
+    formula: "min_val + ecart // 2"
+    type: "int"
+
+  - name: "val4"
+    formula: "min_val + 3 * ecart // 4"
+    type: "int"
+
+statement:
+  text: |
+    Voici une série statistique : {{ min_val }}, {{ val2 }}, {{ val3 }}, {{ val4 }}, {{ max_val }}
+    
+    Calculer l'étendue de cette série.
+  figures: []
+
+answer:
+  text: |
+    Étendue = Maximum - Minimum
+    
+    Étendue = {{ max_val }} - {{ min_val }} = {{ ecart }}
+  figures: []

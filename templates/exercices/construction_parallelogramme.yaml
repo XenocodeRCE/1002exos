@@ -1,0 +1,46 @@
+meta:
+  id: "construction_parallelogramme"
+  version: 1
+  name: "Programme de construction d'un parallélogramme"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["construction", "parallelogramme", "programme"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "range"
+    min: 5
+    max: 8
+  - name: "b"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 5
+
+derived: []
+
+statement:
+  text: |
+    Construire un parallélogramme ABCD tel que AB = {{ a }} cm et AD = {{ b }} cm.
+  figures: []
+
+answer:
+  text: |
+    \textbf{Programme de construction :}
+    
+    1. Tracer [AB] de longueur {{ a }} cm
+    
+    2. Tracer [AD] de longueur {{ b }} cm
+    
+    3. Tracer une droite parallèle à (AB) passant par D
+    
+    4. Tracer une droite parallèle à (AD) passant par B
+    
+    5. Ces droites se coupent en C
+  figures: []

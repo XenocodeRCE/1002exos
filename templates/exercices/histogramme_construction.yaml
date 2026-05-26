@@ -1,0 +1,62 @@
+meta:
+  id: "histogramme_construction"
+  version: 1
+  name: "Construire un histogramme (classes de même amplitude)"
+  level: "3eme"
+  theme: "statistiques"
+  tags: ["histogramme", "construction"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "e1"
+    type: "int"
+    strategy: "choice"
+    choices: [15, 20, 25]
+
+  - name: "e2"
+    type: "int"
+    strategy: "choice"
+    choices: [35, 40, 45]
+
+  - name: "e3"
+    type: "int"
+    strategy: "choice"
+    choices: [25, 30, 35]
+
+  - name: "e4"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 12, 15]
+
+derived:
+  - name: "total"
+    formula: "e1 + e2 + e3 + e4"
+    type: "int"
+
+statement:
+  text: |
+    Construire l'histogramme représentant les âges dans une entreprise :
+    
+    | Âge | Effectif |
+    |-----|----------|
+    | [20-30[ | {{ e1 }} |
+    | [30-40[ | {{ e2 }} |
+    | [40-50[ | {{ e3 }} |
+    | [50-60[ | {{ e4 }} |
+  figures: []
+
+answer:
+  text: |
+    Histogramme avec 4 rectangles :
+    
+    - [20-30[ : hauteur {{ e1 }}
+    - [30-40[ : hauteur {{ e2 }}
+    - [40-50[ : hauteur {{ e3 }}
+    - [50-60[ : hauteur {{ e4 }}
+    
+    Toutes les classes ont la même amplitude (10 ans), donc les hauteurs sont proportionnelles aux effectifs.
+  figures: []

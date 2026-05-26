@@ -1,0 +1,51 @@
+meta:
+  id: "volume_assemblage"
+  version: 1
+  name: "Volume d'un assemblage de solides"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["volume", "assemblage"]
+  duration_minutes: 4
+  points: 1.5
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a1"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 6
+  - name: "a2"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 5
+
+derived:
+  - name: "v1"
+    formula: "a1 ** 3"
+    type: "int"
+  - name: "v2"
+    formula: "a2 ** 3"
+    type: "int"
+  - name: "v_total"
+    formula: "v1 + v2"
+    type: "int"
+
+statement:
+  text: |
+    Un solide est formé de deux cubes accolés : un cube d'arête {{ a1 }} cm et un cube d'arête {{ a2 }} cm.
+    
+    Calculer le volume total.
+  figures: []
+
+answer:
+  text: |
+    $V_1 = {{ a1 }}^3 = {{ v1 }}$ cm³
+    
+    $V_2 = {{ a2 }}^3 = {{ v2 }}$ cm³
+    
+    Volume total : ${{ v1 }} + {{ v2 }} = \boxed{ {{ v_total }} \text{ cm}^3}$
+  figures: []

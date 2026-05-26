@@ -1,0 +1,43 @@
+meta:
+  id: "perspective_cavaliere_cone"
+  version: 1
+  name: "Représenter un cône en perspective cavalière"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["perspective cavalière", "cône", "représentation"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "rayon"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+  - name: "hauteur"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 10]
+
+derived: []
+
+statement:
+  text: |
+    Représenter en perspective cavalière un cône de rayon {{ rayon }} cm et de hauteur {{ hauteur }} cm.
+    
+    (Dessiner la base circulaire en ellipse, tracer la hauteur et les génératrices visibles)
+  figures: []
+
+answer:
+  text: |
+    Étapes :
+    
+    1. Dessiner l'ellipse représentant la base circulaire
+    2. Placer le sommet S à {{ hauteur }} cm au-dessus du centre O
+    3. Tracer la hauteur [SO]
+    4. Tracer les génératrices visibles depuis S jusqu'aux extrémités de l'ellipse
+    5. Utiliser des pointillés pour les parties cachées
+  figures: []

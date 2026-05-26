@@ -1,0 +1,57 @@
+meta:
+  id: "triangles_semblables"
+  version: 1
+  name: "Démontrer que deux triangles sont semblables et en déduire des longueurs"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["triangles semblables", "proportionnalité"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "AB"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 10]
+
+  - name: "BC"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 10, 12]
+
+  - name: "DE"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+derived:
+  - name: "k"
+    formula: "round(DE / AB, 2)"
+    type: "float"
+
+  - name: "EF"
+    formula: "round(BC * k, 1)"
+    type: "float"
+
+statement:
+  text: |
+    Deux triangles $ABC$ et $DEF$ ont leurs angles respectivement égaux.
+    
+    On sait que $AB = {{ AB }}$ cm, $BC = {{ BC }}$ cm et $DE = {{ DE }}$ cm.
+    
+    Calculer $EF$.
+  figures: []
+
+answer:
+  text: |
+    **Triangles semblables :** angles égaux → côtés proportionnels
+    
+    $\\frac{DE}{AB} = \\frac{EF}{BC}$
+    
+    $\\frac{ {{ DE }} }{ {{ AB }} } = \\frac{EF}{ {{ BC }} }$
+    
+    $EF = \\frac{ {{ DE }} \\times {{ BC }} }{ {{ AB }} } = \\frac{ {{ DE * BC }} }{ {{ AB }} } = {{ EF }}$ cm
+  figures: []

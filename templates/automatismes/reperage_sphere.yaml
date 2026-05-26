@@ -1,0 +1,40 @@
+meta:
+  id: "reperage_sphere"
+  version: 1
+  name: "Se repérer sur une sphère (latitude, longitude)"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["sphère", "latitude", "longitude"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "ville"
+    type: "str"
+    strategy: "choice"
+    choices: ["Paris", "Sydney", "New York", "Tokyo"]
+
+derived:
+  - name: "latitude"
+    formula: "\"49° N\" if ville == 'Paris' else ('34° S' if ville == 'Sydney' else ('41° N' if ville == 'New York' else '36° N'))"
+    type: "str"
+
+  - name: "longitude"
+    formula: "\"2° E\" if ville == 'Paris' else ('151° E' if ville == 'Sydney' else ('74° O' if ville == 'New York' else '140° E'))"
+    type: "str"
+
+statement:
+  text: |
+    Donner les coordonnées géographiques approximatives de {{ ville }}.
+  figures: []
+
+answer:
+  text: |
+    **{{ ville }} :**
+    
+    - Latitude : {{ latitude }}
+    - Longitude : {{ longitude }}
+  figures: []

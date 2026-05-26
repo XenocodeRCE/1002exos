@@ -1,0 +1,39 @@
+meta:
+  id: "conversion_durees"
+  version: 1
+  name: "Convertir des durées (h/min/s)"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["conversion", "duree", "temps"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "heures"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3]
+  - name: "minutes"
+    type: "int"
+    strategy: "choice"
+    choices: [15, 30, 45]
+
+derived:
+  - name: "total_minutes"
+    formula: "heures * 60 + minutes"
+    type: "int"
+
+statement:
+  text: |
+    Convertir {{ heures }} h {{ minutes }} min en minutes.
+  figures: []
+
+answer:
+  text: |
+    ${{ heures }} \text{ h} = {{ heures }} \times 60 = {{ heures * 60 }}$ min
+    
+    Total : ${{ heures * 60 }} + {{ minutes }} = \boxed{ {{ total_minutes }} \text{ min}}$
+  figures: []

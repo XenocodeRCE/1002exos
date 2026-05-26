@@ -1,0 +1,51 @@
+meta:
+  id: "construction_triangle"
+  version: 1
+  name: "Programme de construction d'un triangle"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["construction", "triangle", "programme"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "range"
+    min: 5
+    max: 7
+  - name: "b"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 6
+  - name: "c"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 6
+
+derived: []
+
+statement:
+  text: |
+    Construire un triangle ABC tel que AB = {{ a }} cm, AC = {{ b }} cm et BC = {{ c }} cm.
+  figures: []
+
+answer:
+  text: |
+    \textbf{Programme de construction :}
+    
+    1. Tracer le segment [AB] de longueur {{ a }} cm
+    
+    2. Tracer un arc de cercle de centre A et rayon {{ b }} cm
+    
+    3. Tracer un arc de cercle de centre B et rayon {{ c }} cm
+    
+    4. Les deux arcs se coupent en C
+    
+    5. Tracer [AC] et [BC]
+  figures: []

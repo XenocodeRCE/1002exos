@@ -1,0 +1,39 @@
+meta:
+  id: "pourcentage_simple"
+  version: 1
+  name: "Appliquer un pourcentage simple"
+  level: "5eme"
+  theme: "proportionnalite"
+  tags: ["pourcentage"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "pct"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 25, 50, 75]
+  - name: "montant"
+    type: "int"
+    strategy: "choice"
+    choices: [60, 80, 120, 160, 200]
+
+derived:
+  - name: "resultat"
+    formula: "montant * pct / 100"
+    type: "float"
+
+statement:
+  text: |
+    Calculer {{ pct }}~\% de {{ montant }} €.
+  figures: []
+
+answer:
+  text: |
+    ${{ pct }}\,\% = \dfrac{ {{ pct }} }{100}$
+    
+    $\dfrac{ {{ pct }} }{100} \times {{ montant }} = \boxed{ {{ "%.2f" | format(resultat) }} \text{ €}}$
+  figures: []

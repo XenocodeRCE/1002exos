@@ -1,0 +1,52 @@
+meta:
+  id: "volume_prisme_droit"
+  version: 1
+  name: "Volume d'un prisme droit"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["volume", "prisme"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "base_triangle"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 8
+  - name: "hauteur_triangle"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 6
+  - name: "hauteur_prisme"
+    type: "int"
+    strategy: "range"
+    min: 8
+    max: 12
+
+derived:
+  - name: "aire_base"
+    formula: "(base_triangle * hauteur_triangle) / 2"
+    type: "float"
+  - name: "volume"
+    formula: "aire_base * hauteur_prisme"
+    type: "float"
+
+statement:
+  text: |
+    Un prisme droit a pour base un triangle de base {{ base_triangle }} cm et hauteur {{ hauteur_triangle }} cm. 
+    La hauteur du prisme est {{ hauteur_prisme }} cm.
+    
+    Calculer son volume.
+  figures: []
+
+answer:
+  text: |
+    Aire base : $\dfrac{ {{ base_triangle }} \times {{ hauteur_triangle }} }{2} = {{ aire_base }}$ cm²
+    
+    Volume : ${{ aire_base }} \times {{ hauteur_prisme }} = \boxed{ {{ volume }} \text{ cm}^3}$
+  figures: []

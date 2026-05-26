@@ -1,0 +1,76 @@
+meta:
+  id: "simulation_probabilite"
+  version: 1
+  name: "Interpréter une simulation (tableur/Scratch)"
+  level: "3eme"
+  theme: "probabilites"
+  tags: ["simulation", "probabilité"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "n_simulations"
+    type: "int"
+    strategy: "choice"
+    choices: [100, 500, 1000]
+
+  - name: "n_succes"
+    type: "int"
+    strategy: "choice"
+    choices: [25, 125, 250]
+
+  - name: "type_exp"
+    type: "str"
+    strategy: "choice"
+    choices: ["piece", "de"]
+
+derived:
+  - name: "frequence_sim"
+    formula: "round(n_succes / n_simulations, 2)"
+    type: "float"
+
+  - name: "prob_theorique"
+    formula: "0.5 if type_exp == 'piece' else round(1/6, 2)"
+    type: "float"
+
+  - name: "experience"
+    formula: "\"lancer d'une pièce\" if type_exp == 'piece' else \"lancer d'un dé\""
+    type: "str"
+
+  - name: "evenement"
+    formula: "'pile' if type_exp == 'piece' else '6'"
+    type: "str"
+
+  - name: "freq_str"
+    formula: "str(frequence_sim).replace('.', '{,}')"
+    type: "str"
+
+  - name: "prob_str"
+    formula: "str(prob_theorique).replace('.', '{,}')"
+    type: "str"
+
+  - name: "diff_abs"
+    formula: "abs(frequence_sim - prob_theorique)"
+    type: "float"
+
+statement:
+  text: |
+    Un programme Scratch simule {{ n_simulations }} {{ experience }}s.
+    
+    Sur {{ n_simulations }} simulations, l'événement « {{ evenement }} » est apparu {{ n_succes }} fois.
+    
+    1. Calculer la fréquence observée.
+    2. Comparer avec la probabilité théorique.
+  figures: []
+
+answer:
+  text: |
+    1. **Fréquence observée :** $\\frac{ {{ n_succes }} }{ {{ n_simulations }} } = {{ freq_str }}$
+    
+    2. **Probabilité théorique :** $P({{ evenement }}) = {{ prob_str }}$
+    
+    {{ "La fréquence observée est proche de la probabilité théorique." if diff_abs < 0.05 else "Plus on augmente le nombre de simulations, plus la fréquence se rapproche de la probabilité théorique." }}
+  figures: []

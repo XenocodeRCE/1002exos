@@ -1,0 +1,46 @@
+meta:
+  id: "reduire_expression_5e"
+  version: 1
+  name: "Réduire une expression littérale simple"
+  level: "5eme"
+  theme: "calcul_litteral"
+  tags: ["expression", "reduction", "litteral"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a"
+    type: "float"
+    strategy: "choice"
+    choices: [2.4, 3.5, 5.2, 6.1]
+  - name: "b"
+    type: "float"
+    strategy: "choice"
+    choices: [1.2, 2.1, 3.4, 4.3]
+
+derived:
+  - name: "somme"
+    formula: "a + b"
+    type: "float"
+  - name: "diff"
+    formula: "a - b"
+    type: "float"
+
+statement:
+  text: |
+    Réduire les expressions suivantes :
+    
+    a) ${{ a }}x + {{ b }}x$
+    
+    b) ${{ a }}x - {{ b }}x$
+  figures: []
+
+answer:
+  text: |
+    a) ${{ a }}x + {{ b }}x = ({{ a }} + {{ b }})x = \boxed{ {{ "%.1f" | format(somme) }}x }$
+    
+    b) ${{ a }}x - {{ b }}x = ({{ a }} - {{ b }})x = \boxed{ {{ "%.1f" | format(diff) }}x }$
+  figures: []

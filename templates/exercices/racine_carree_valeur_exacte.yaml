@@ -1,0 +1,59 @@
+meta:
+  id: "racine_carree_valeur_exacte"
+  version: 1
+  name: "Déterminer valeur exacte puis approchée avec racine carrée"
+  level: "3eme"
+  theme: "nombres"
+  tags: ["racine carrée", "valeur exacte", "valeur approchée"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "aire"
+    type: "int"
+    strategy: "choice"
+    choices: [13, 17, 19, 23, 29, 31, 37, 41]
+
+  - name: "forme"
+    type: "str"
+    strategy: "choice"
+    choices: ["carre", "disque"]
+
+derived:
+  - name: "nom_forme"
+    formula: "'carré' if forme == 'carre' else 'disque'"
+    type: "str"
+
+  - name: "grandeur"
+    formula: "'côté' if forme == 'carre' else 'rayon'"
+    type: "str"
+
+  - name: "valeur_exacte"
+    formula: "f'\\\\sqrt{{{aire}}}' if forme == 'carre' else f'\\\\sqrt{{\\\\frac{{{aire}}}{{\\\\pi}}}}'"
+    type: "str"
+
+  - name: "valeur_approchee"
+    formula: "round(aire ** 0.5, 2) if forme == 'carre' else round((aire / 3.14159) ** 0.5, 2)"
+    type: "float"
+
+statement:
+  text: |
+    Un {{ nom_forme }} a une aire de ${{ aire }}$ cm².
+    
+    1. Donner la valeur exacte du {{ grandeur }} de ce {{ nom_forme }}.
+    2. Donner une valeur approchée au centième près.
+  figures: []
+
+answer:
+  text: |
+    1. **Valeur exacte :**
+    
+    {{ "Aire du carré = côté² = " ~ aire if forme == 'carre' else "Aire du disque = πr² = " ~ aire }}
+    
+    {{ "Donc côté = " if forme == 'carre' else "Donc r = " }}${{ valeur_exacte }}$ cm
+    
+    2. **Valeur approchée :** ${{ grandeur }} \\approx {{ valeur_approchee }}$ cm
+  figures: []

@@ -1,0 +1,54 @@
+meta:
+  id: "volume_cone"
+  version: 1
+  name: "Calculer le volume d'un cône"
+  level: "4eme"
+  theme: "grandeurs"
+  tags: ["volume", "cône"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "rayon"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 6]
+
+  - name: "hauteur"
+    type: "int"
+    strategy: "choice"
+    choices: [7, 8, 9, 10]
+
+derived:
+  - name: "aire_base"
+    formula: "3.14159 * rayon * rayon"
+    type: "float"
+
+  - name: "volume"
+    formula: "aire_base * hauteur / 3"
+    type: "float"
+
+  - name: "vol_arrondi"
+    formula: "round(volume, 1)"
+    type: "float"
+
+  - name: "vol_str"
+    formula: "str(vol_arrondi).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Un cône a un rayon de {{ rayon }} cm et une hauteur de {{ hauteur }} cm.
+    
+    Calculer son volume (arrondir au dixième).
+  figures: []
+
+answer:
+  text: |
+    Aire de la base : $\pi r^2 = \pi \times {{ rayon }}^2$
+    
+    Volume : $V = \dfrac{\pi r^2 \times h}{3} = \dfrac{\pi \times {{ rayon }}^2 \times {{ hauteur }}}{3} \approx {{ vol_str }}$ cm³
+  figures: []

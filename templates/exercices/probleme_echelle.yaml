@@ -1,0 +1,39 @@
+meta:
+  id: "probleme_echelle"
+  version: 1
+  name: "Calculer avec une échelle"
+  level: "5eme"
+  theme: "proportionnalite"
+  tags: ["echelle", "plan", "proportionnalite"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "echelle_div"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 20, 50, 100]
+  - name: "long_reelle"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 8, 10, 15, 20]
+
+derived:
+  - name: "long_plan"
+    formula: "long_reelle / echelle_div"
+    type: "float"
+
+statement:
+  text: |
+    Sur un plan à l'échelle 1:{{ echelle_div }}, une longueur réelle de {{ long_reelle }} m est représentée par quelle longueur sur le plan (en m) ?
+  figures: []
+
+answer:
+  text: |
+    Échelle 1:{{ echelle_div }} → 1 unité sur le plan = {{ echelle_div }} unités réelles.
+    
+    Longueur sur le plan : $\dfrac{ {{ long_reelle }} }{ {{ echelle_div }} } = \boxed{ {{ long_plan }} \text{ m}}$
+  figures: []

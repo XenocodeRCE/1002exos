@@ -1,0 +1,36 @@
+meta:
+  id: "vraisemblance_resultat"
+  version: 1
+  name: "Identifier un résultat aberrant"
+  level: "5eme"
+  theme: "calcul"
+  tags: ["ordre_grandeur", "erreur", "vraisemblance"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "situation"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+derived:
+  - name: "enonce"
+    formula: "'« Le volume d\\'un cube de 3 cm de côté est 27 cm². » Identifier l\\'erreur.' if situation == 1 else ('« La distance Paris–Marseille est de 77 km. » Identifier l\\'erreur.' if situation == 2 else '« Un terrain de 500 m² coûte 5 €. » Identifier l\\'erreur.')"
+    type: "str"
+  - name: "correction"
+    formula: "'\\\\textbf{Erreur :} L\\'unité est cm³ (volume), pas cm² (aire).\\n\\n$V = 3^3 = 27$ \\\\boxed{\\\\text{ cm}^3}' if situation == 1 else ('\\\\textbf{Erreur :} La distance Paris–Marseille est d\\'environ 770 km, pas 77 km.' if situation == 2 else '\\\\textbf{Erreur :} Le prix est irréaliste (beaucoup trop bas). Ordre de grandeur attendu : plusieurs dizaines de milliers d\\'euros.')"
+    type: "str"
+
+statement:
+  text: |
+    {{ enonce }}
+  figures: []
+
+answer:
+  text: |
+    {{ correction }}
+  figures: []

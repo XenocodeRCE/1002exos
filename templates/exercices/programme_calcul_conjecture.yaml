@@ -1,0 +1,62 @@
+meta:
+  id: "programme_calcul_conjecture"
+  version: 1
+  name: "Tester et conjecturer avec un programme de calcul"
+  level: "3eme"
+  theme: "algorithmique"
+  tags: ["programme de calcul", "conjecture"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "operation1"
+    type: "str"
+    strategy: "choice"
+    choices: ["ajouter_3", "multiplier_2", "elever_carre"]
+
+  - name: "operation2"
+    type: "str"
+    strategy: "choice"
+    choices: ["multiplier_2", "soustraire_5", "elever_carre"]
+
+derived:
+  - name: "op1_description"
+    formula: "'Ajouter 3' if operation1 == 'ajouter_3' else ('Multiplier par 2' if operation1 == 'multiplier_2' else 'Élever au carré')"
+    type: "str"
+
+  - name: "op2_description"
+    formula: "'Multiplier par 2' if operation2 == 'multiplier_2' else ('Soustraire 5' if operation2 == 'soustraire_5' else 'Élever au carré')"
+    type: "str"
+
+  - name: "op1_code"
+    formula: "'x + 3' if operation1 == 'ajouter_3' else ('x * 2' if operation1 == 'multiplier_2' else 'x^2')"
+    type: "str"
+
+  - name: "op2_code"
+    formula: "'* 2' if operation2 == 'multiplier_2' else ('- 5' if operation2 == 'soustraire_5' else '^2')"
+    type: "str"
+
+statement:
+  text: |
+    **Programme de calcul :**
+    
+    1. Choisir un nombre
+    2. {{ op1_description }}
+    3. {{ op2_description }}
+    
+    Tester ce programme avec plusieurs valeurs et émettre une conjecture sur le résultat.
+  figures: []
+
+answer:
+  text: |
+    **Tests :**
+    
+    - Si $x = 0$ : résultat = $({{ op1_code }}){{ op2_code }}$
+    - Si $x = 1$ : résultat = $({{ op1_code }}){{ op2_code }}$
+    - Si $x = 2$ : résultat = $({{ op1_code }}){{ op2_code }}$
+    
+    **Conjecture :** (à observer selon les résultats obtenus)
+  figures: []

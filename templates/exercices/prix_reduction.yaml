@@ -1,0 +1,44 @@
+meta:
+  id: "prix_reduction"
+  version: 1
+  name: "Calculer un prix après réduction"
+  level: "5eme"
+  theme: "proportionnalite"
+  tags: ["pourcentage", "reduction", "prix"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "prix_initial"
+    type: "int"
+    strategy: "choice"
+    choices: [60, 80, 100, 120]
+  - name: "reduction_pct"
+    type: "int"
+    strategy: "choice"
+    choices: [20, 25, 30, 40]
+
+derived:
+  - name: "montant_reduc"
+    formula: "prix_initial * reduction_pct / 100"
+    type: "float"
+  - name: "prix_final"
+    formula: "prix_initial - montant_reduc"
+    type: "float"
+
+statement:
+  text: |
+    Un article coûte {{ prix_initial }} €. On applique une réduction de {{ reduction_pct }}~\%.
+    
+    Quel est le prix final ?
+  figures: []
+
+answer:
+  text: |
+    Montant de la réduction : ${{ prix_initial }} \times \dfrac{ {{ reduction_pct }} }{100} = {{ "%.2f" | format(montant_reduc) }}$ €
+    
+    Prix final : ${{ prix_initial }} - {{ "%.2f" | format(montant_reduc) }} = \boxed{ {{ "%.2f" | format(prix_final) }} \text{ €}}$
+  figures: []

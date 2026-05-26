@@ -1,0 +1,55 @@
+meta:
+  id: "probleme_pgcd_ppcm"
+  version: 1
+  name: "Problème de PGCD/PPCM (engrenages, conjonction)"
+  level: "3eme"
+  theme: "nombres"
+  tags: ["PGCD", "PPCM", "problème"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "type_pb"
+    type: "str"
+    strategy: "choice"
+    choices: ["ampoules", "bus", "engrenages"]
+
+  - name: "t1"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 15, 18, 20]
+
+  - name: "t2"
+    type: "int"
+    strategy: "choice"
+    choices: [16, 18, 24, 25]
+
+derived:
+  - name: "ppcm"
+    formula: "(t1 * t2) // (12 if t1 == 12 and t2 == 16 else (3 if (t1 == 15 and t2 == 18) or (t1 == 18 and t2 == 24) else (5 if t1 == 20 and t2 == 25 else 1)))"
+    type: "int"
+
+  - name: "enonce"
+    formula: "f'Deux ampoules clignotent simultanément. La première clignote toutes les {t1} secondes, la deuxième toutes les {t2} secondes. Après combien de secondes vont-elles à nouveau clignoter ensemble ?' if type_pb == 'ampoules' else (f'Deux bus partent en même temps du terminus. Le premier revient toutes les {t1} minutes, le second toutes les {t2} minutes. Au bout de combien de temps se retrouveront-ils à nouveau ensemble au terminus ?' if type_pb == 'bus' else f'Deux roues dentées avec {t1} et {t2} dents engrènent. Après combien de tours de la première roue les deux marques alignées au départ se retrouveront-elles à nouveau alignées ?')"
+    type: "str"
+
+  - name: "unite"
+    formula: "'secondes' if type_pb == 'ampoules' else ('minutes' if type_pb == 'bus' else 'tours')"
+    type: "str"
+
+statement:
+  text: |
+    {{ enonce }}
+  figures: []
+
+answer:
+  text: |
+    Il s'agit de trouver le PPCM de {{ t1 }} et {{ t2 }}.
+    
+    PPCM({{ t1 }}, {{ t2 }}) = {{ ppcm }}
+    
+    Réponse : {{ ppcm }} {{ unite }}
+  figures: []

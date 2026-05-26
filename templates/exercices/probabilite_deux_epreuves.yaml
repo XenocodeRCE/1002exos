@@ -1,0 +1,60 @@
+meta:
+  id: "probabilite_deux_epreuves"
+  version: 1
+  name: "Calculer probabilité (2 épreuves, dénombrement)"
+  level: "3eme"
+  theme: "probabilites"
+  tags: ["probabilité", "deux épreuves"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "n_enfants"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3]
+
+derived:
+  - name: "n_issues"
+    formula: "2 ** n_enfants"
+    type: "int"
+
+  - name: "n_tous_garcons"
+    formula: "1"
+    type: "int"
+
+  - name: "n_au_moins_une_fille"
+    formula: "n_issues - 1"
+    type: "int"
+
+  - name: "prob_tous_garcons"
+    formula: "f'\\\\frac{{1}}{{{{ n_issues }}}}'"
+    type: "str"
+
+  - name: "prob_au_moins_une_fille"
+    formula: "f'\\\\frac{{{{ n_au_moins_une_fille }}}}{{{{ n_issues }}}}'"
+    type: "str"
+
+statement:
+  text: |
+    Un couple veut avoir {{ n_enfants }} enfants. On suppose que la probabilité d'avoir un garçon ou une fille est la même.
+    
+    1. Quelle est la probabilité d'avoir {{ n_enfants }} garçons ?
+    2. Quelle est la probabilité d'avoir au moins une fille ?
+  figures: []
+
+answer:
+  text: |
+    Nombre d'issues possibles : $2^{ {{ n_enfants }} } = {{ n_issues }}$
+    
+    1. **{{ n_enfants }} garçons :** 1 cas favorable sur {{ n_issues }}
+    
+    $P({{ n_enfants }} \\ garçons) = {{ prob_tous_garcons }}$
+    
+    2. **Au moins une fille :** {{ n_au_moins_une_fille }} cas favorables sur {{ n_issues }}
+    
+    $P(au \\ moins \\ 1 \\ fille) = {{ prob_au_moins_une_fille }}$
+  figures: []

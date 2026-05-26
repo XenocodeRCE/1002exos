@@ -1,0 +1,78 @@
+meta:
+  id: "addition_fractions_5e"
+  version: 1
+  name: "Additionner et soustraire des fractions"
+  level: "5eme"
+  theme: "calcul"
+  tags: ["fraction", "addition", "soustraction"]
+  duration_minutes: 4
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "num1"
+    type: "int"
+    strategy: "range"
+    min: 1
+    max: 4
+
+  - name: "num2"
+    type: "int"
+    strategy: "range"
+    min: 1
+    max: 4
+
+  - name: "den"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 6]
+
+  - name: "num3"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 5
+
+  - name: "den_mult"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+derived:
+  - name: "sum1"
+    formula: "num1 + num2"
+    type: "int"
+
+  - name: "den2"
+    formula: "den * den_mult"
+    type: "int"
+
+  - name: "num3_conv"
+    formula: "num3 * den_mult"
+    type: "int"
+
+  - name: "sum2"
+    formula: "num1 + num3_conv"
+    type: "int"
+
+statement:
+  text: |
+    Calculer et simplifier si possible :
+    
+    a) $\dfrac{ {{ num1 }} }{ {{ den }} } + \dfrac{ {{ num2 }} }{ {{ den }} }$
+    
+    b) $\dfrac{ {{ num1 }} }{ {{ den }} } + \dfrac{ {{ num3 }} }{ {{ den2 }} }$
+  figures: []
+
+answer:
+  text: |
+    a) Même dénominateur :
+    $\dfrac{ {{ num1 }} }{ {{ den }} } + \dfrac{ {{ num2 }} }{ {{ den }} } = \dfrac{ {{ num1 }} + {{ num2 }} }{ {{ den }} } = \boxed{ \dfrac{ {{ sum1 }} }{ {{ den }} } }$
+    
+    b) Dénominateurs multiples (${{ den2 }} = {{ den }} \times {{ den_mult }}$) :
+    $\dfrac{ {{ num1 }} }{ {{ den }} } = \dfrac{ {{ num1 }} \times {{ den_mult }} }{ {{ den2 }} } = \dfrac{ {{ num1 * den_mult }} }{ {{ den2 }} }$
+    
+    $\dfrac{ {{ num1 * den_mult }} }{ {{ den2 }} } + \dfrac{ {{ num3 }} }{ {{ den2 }} } = \dfrac{ {{ num1 * den_mult }} + {{ num3 }} }{ {{ den2 }} } = \boxed{ \dfrac{ {{ sum2 }} }{ {{ den2 }} } }$
+  figures: []

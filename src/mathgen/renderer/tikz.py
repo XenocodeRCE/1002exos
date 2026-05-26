@@ -720,3 +720,364 @@ def _render_regular_hexagon(data: dict[str, Any]) -> str:
 
     tex += "\\end{tikzpicture}\n\\end{center}"
     return tex
+
+
+# ---------------------------------------------------------------------------
+# pythagore_figure
+# ---------------------------------------------------------------------------
+
+@_register("pythagore_figure")
+def _render_pythagore_figure(data: dict[str, Any]) -> str:
+    """Right triangle for Pythagorean theorem exercises.
+
+    Expected data keys
+    ------------------
+    a   : number — vertical leg CA (known)
+    b   : number — horizontal leg AB (known)
+    hyp : number or string, optional — hypotenuse BC label.
+          If omitted the hypotenuse is labelled ``?``.
+    """
+    a_val = _num(data.get("a", 3))
+    b_val = _num(data.get("b", 4))
+
+    a_label = f"{data.get('a', '?'):g}" if isinstance(data.get("a"), (int, float)) \
+        else str(data.get("a", "?")).strip()
+    b_label = f"{data.get('b', '?'):g}" if isinstance(data.get("b"), (int, float)) \
+        else str(data.get("b", "?")).strip()
+
+    raw_hyp = data.get("hyp", None)
+    if raw_hyp is None:
+        hyp_label = "?"
+    else:
+        h = _num(raw_hyp)
+        hyp_label = f"{h:g}" if h != 0 else str(raw_hyp).strip()
+
+    # Scale so the longer leg fits in 3.5 TikZ units
+    max_leg = max(a_val, b_val, 0.001)
+    s = 3.5 / max_leg
+
+    # A = right-angle vertex at origin, B on x-axis, C on y-axis
+    Bx, By = b_val * s, 0.0
+    Cx, Cy = 0.0, a_val * s
+
+    sq = 0.25   # right-angle square size
+
+    # Hypotenuse midpoint + outward normal
+    hx, hy = (Bx + Cx) / 2, (By + Cy) / 2
+    hdx, hdy = Cx - Bx, Cy - By
+    hlen = math.hypot(hdx, hdy)
+    hnx, hny = hdy / hlen, -hdx / hlen   # rotate 90° CW
+    if hnx * hx + hny * hy < 0:          # ensure outward
+        hnx, hny = -hnx, -hny
+    hlx, hly = hx + hnx * 0.5, hy + hny * 0.5
+
+    hyp_suffix = "" if hyp_label == "?" else "~cm"
+
+    return (
+        "\\begin{center}\n"
+        "\\begin{tikzpicture}\n"
+        f"  \\draw (0,0) -- ({Bx:.3f},{By:.3f}) -- ({Cx:.3f},{Cy:.3f}) -- cycle;\n"
+        # Right-angle mark at A
+        f"  \\draw ({sq:.3f},0) -- ({sq:.3f},{sq:.3f}) -- (0,{sq:.3f});\n"
+        # Vertex labels
+        f"  \\node[below left] at (0,0) {{$A$}};\n"
+        f"  \\node[below right] at ({Bx:.3f},{By:.3f}) {{$B$}};\n"
+        f"  \\node[above left] at ({Cx:.3f},{Cy:.3f}) {{$C$}};\n"
+        # Leg labels
+        f"  \\node[below, font=\\small] at ({Bx/2:.3f},0) {{${b_label}$~cm}};\n"
+        f"  \\node[left, font=\\small] at (0,{Cy/2:.3f}) {{${a_label}$~cm}};\n"
+        # Hypotenuse label
+        f"  \\node[font=\\small] at ({hlx:.3f},{hly:.3f}) {{${hyp_label}${hyp_suffix}}};\n"
+        "\\end{tikzpicture}\n"
+        "\\end{center}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# repere_orthogonal
+# ---------------------------------------------------------------------------
+
+@_register("repere_orthogonal")
+def _render_repere_orthogonal(data: dict[str, Any]) -> str:
+    """Cartesian coordinate system with labeled points.
+
+    Expected data keys
+    ------------------
+    xmin, xmax, ymin, ymax : number — axis ranges
+    points : list[dict] — each dict has 'name', 'x', 'y'
+                          e.g. [{'name': 'A', 'x': 2, 'y': 3}]
+    grid : bool, optional — show grid lines (default True)
+    """
+    xmin = _num(data.get("xmin", -5))
+    xmax = _num(data.get("xmax", 5))
+    ymin = _num(data.get("ymin", -5))
+    ymax = _num(data.get("ymax", 5))
+    points = data.get("points", [])
+    grid = data.get("grid", True)
+
+    grid_str = "grid=major," if grid else ""
+
+    points_tex = ""
+    for pt in points:
+        name = pt.get("name", "P")
+        x = _num(pt.get("x", 0))
+        y = _num(pt.get("y", 0))
+        points_tex += f"  \\fill ({x},{y}) circle (2pt) node[above right] {{${name}$}};\n"
+
+    return (
+        "\\begin{center}\n"
+        "\\begin{tikzpicture}\n"
+        f"  \\draw[->] ({xmin-0.5},0) -- ({xmax+0.5},0) node[right] {{$x$}};\n"
+        f"  \\draw[->] (0,{ymin-0.5}) -- (0,{ymax+0.5}) node[above] {{$y$}};\n"
+        f"  \\draw[step=1,gray,very thin,{grid_str}opacity=0.3] ({xmin},{ymin}) grid ({xmax},{ymax});\n"
+        + points_tex +
+        "  \\node[below left] at (0,0) {$O$};\n"
+        "\\end{tikzpicture}\n"
+        "\\end{center}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# patron_pave
+# ---------------------------------------------------------------------------
+
+@_register("patron_pave")
+def _render_patron_pave(data: dict[str, Any]) -> str:
+    """Unfolded net of a rectangular prism.
+
+    Expected data keys
+    ------------------
+    L : number — length
+    l : number — width
+    h : number — height
+    """
+    L = _num(data.get("L", 4))
+    l = _num(data.get("l", 3))
+    h = _num(data.get("h", 2))
+
+    # Scale to fit
+    s = 0.8
+
+    return (
+        "\\begin{center}\n"
+        "\\begin{tikzpicture}[scale=" + f"{s}]\n"
+        # Bottom face
+        f"  \\draw (0,0) rectangle ({L},{l});\n"
+        # Front face (below bottom)
+        f"  \\draw (0,0) -- (0,{-h}) -- ({L},{-h}) -- ({L},0);\n"
+        # Back face (above bottom)
+        f"  \\draw (0,{l}) -- (0,{l+h}) -- ({L},{l+h}) -- ({L},{l});\n"
+        # Left face (left of bottom)
+        f"  \\draw (0,0) -- ({-l},0) -- ({-l},{l}) -- (0,{l});\n"
+        # Right face (right of bottom)
+        f"  \\draw ({L},0) -- ({L+l},0) -- ({L+l},{l}) -- ({L},{l});\n"
+        # Labels (optional dimensions)
+        f"  \\node[below, font=\\small] at ({L/2},{-h-0.2}) {{L = {L:g}}};\n"
+        f"  \\node[right, font=\\small] at ({L+l+0.2},{l/2}) {{l = {l:g}}};\n"
+        f"  \\node[left, font=\\small] at ({-l-0.2},{l/2}) {{h = {h:g}}};\n"
+        "\\end{tikzpicture}\n"
+        "\\end{center}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# paralleles_secante
+# ---------------------------------------------------------------------------
+
+@_register("paralleles_secante")
+def _render_paralleles_secante(data: dict[str, Any]) -> str:
+    """Two parallel lines cut by a transversal showing alternate interior angles.
+
+    Expected data keys
+    ------------------
+    angle1 : number — angle in degrees (e.g. 65)
+    show_angle2 : bool, optional — show the alternate interior angle
+    """
+    angle1 = _num(data.get("angle1", 65))
+    show_angle2 = data.get("show_angle2", False)
+
+    angle2_tex = ""
+    if show_angle2:
+        angle2_tex = (
+            f"  \\draw (3,1.5) arc[start angle=0, end angle={angle1}, radius=0.4];\n"
+            f"  \\node[right, font=\\small] at (3.5,1.5) {{${angle1:g}^\\circ$}};\n"
+        )
+
+    return (
+        "\\begin{center}\n"
+        "\\begin{tikzpicture}\n"
+        # Two parallel horizontal lines
+        "  \\draw[thick] (0,0) -- (6,0) node[right] {$d_1$};\n"
+        "  \\draw[thick] (0,3) -- (6,3) node[right] {$d_2$};\n"
+        # Transversal (sécante)
+        "  \\draw[thick] (1,-0.5) -- (5,3.5) node[above right] {$\\Delta$};\n"
+        # Angle mark at lower intersection
+        f"  \\draw (2,0) arc[start angle=0, end angle={angle1}, radius=0.4];\n"
+        f"  \\node[right, font=\\small] at (2.5,0.1) {{${angle1:g}^\\circ$}};\n"
+        + angle2_tex +
+        "\\end{tikzpicture}\n"
+        "\\end{center}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# symetrie_centrale_point
+# ---------------------------------------------------------------------------
+
+@_register("symetrie_centrale_point")
+def _render_symetrie_centrale_point(data: dict[str, Any]) -> str:
+    """Central symmetry of a point.
+
+    Expected data keys
+    ------------------
+    center : dict with 'x', 'y' — center of symmetry O
+    point : dict with 'name', 'x', 'y' — point M
+    show_image : bool, optional — show the symmetric point M'
+    """
+    center = data.get("center", {"x": 0, "y": 0})
+    cx = _num(center.get("x", 0))
+    cy = _num(center.get("y", 0))
+
+    point = data.get("point", {"name": "M", "x": 2, "y": 1})
+    pname = point.get("name", "M")
+    px = _num(point.get("x", 2))
+    py = _num(point.get("y", 1))
+
+    show_image = data.get("show_image", False)
+
+    # Symmetric point M'
+    sx = 2 * cx - px
+    sy = 2 * cy - py
+
+    image_tex = ""
+    if show_image:
+        image_tex = (
+            f"  \\fill ({sx},{sy}) circle (2pt) node[below left] {{${pname}'$}};\n"
+            f"  \\draw[dashed] ({px},{py}) -- ({sx},{sy});\n"
+        )
+
+    return (
+        "\\begin{center}\n"
+        "\\begin{tikzpicture}\n"
+        # Axes
+        "  \\draw[->] (-4,0) -- (4,0);\n"
+        "  \\draw[->] (0,-3) -- (0,3);\n"
+        # Center O
+        f"  \\fill[red] ({cx},{cy}) circle (3pt) node[below right] {{$O$}};\n"
+        # Point M
+        f"  \\fill ({px},{py}) circle (2pt) node[above right] {{${pname}$}};\n"
+        + image_tex +
+        "\\end{tikzpicture}\n"
+        "\\end{center}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# symetrie_centrale_figure
+# ---------------------------------------------------------------------------
+
+@_register("symetrie_centrale_figure")
+def _render_symetrie_centrale_figure(data: dict[str, Any]) -> str:
+    """Central symmetry of a simple triangle.
+
+    Expected data keys
+    ------------------
+    center : dict with 'x', 'y' — center of symmetry O
+    vertices : list of dicts [{'name': 'A', 'x': ..., 'y': ...}, ...]
+    show_image : bool, optional — show the symmetric figure
+    """
+    center = data.get("center", {"x": 0, "y": 0})
+    cx = _num(center.get("x", 0))
+    cy = _num(center.get("y", 0))
+
+    vertices = data.get("vertices", [])
+    show_image = data.get("show_image", False)
+
+    # Draw original figure
+    original_tex = "  \\draw[thick] "
+    for i, v in enumerate(vertices):
+        x = _num(v.get("x", 0))
+        y = _num(v.get("y", 0))
+        original_tex += f"({x},{y}) -- "
+    original_tex += "cycle;\n"
+
+    # Vertex labels
+    for v in vertices:
+        name = v.get("name", "")
+        x = _num(v.get("x", 0))
+        y = _num(v.get("y", 0))
+        original_tex += f"  \\fill ({x},{y}) circle (1.5pt) node[above] {{${name}$}};\n"
+
+    image_tex = ""
+    if show_image:
+        image_tex = "  \\draw[thick,dashed] "
+        for i, v in enumerate(vertices):
+            x = _num(v.get("x", 0))
+            y = _num(v.get("y", 0))
+            sx = 2 * cx - x
+            sy = 2 * cy - y
+            image_tex += f"({sx},{sy}) -- "
+        image_tex += "cycle;\n"
+
+        # Symmetric vertex labels
+        for v in vertices:
+            name = v.get("name", "")
+            x = _num(v.get("x", 0))
+            y = _num(v.get("y", 0))
+            sx = 2 * cx - x
+            sy = 2 * cy - y
+            image_tex += f"  \\fill ({sx},{sy}) circle (1.5pt) node[below] {{${name}'$}};\n"
+
+    return (
+        "\\begin{center}\n"
+        "\\begin{tikzpicture}\n"
+        # Axes
+        "  \\draw[->] (-5,0) -- (5,0);\n"
+        "  \\draw[->] (0,-4) -- (0,4);\n"
+        # Center O
+        f"  \\fill[red] ({cx},{cy}) circle (3pt) node[below right] {{$O$}};\n"
+        + original_tex
+        + image_tex +
+        "\\end{tikzpicture}\n"
+        "\\end{center}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# frise
+# ---------------------------------------------------------------------------
+
+@_register("frise")
+def _render_frise(data: dict[str, Any]) -> str:
+    """Frieze pattern with symmetries.
+
+    Expected data keys
+    ------------------
+    pattern : str — 'triangle', 'arrow', or 'zigzag'
+    repetitions : int — number of pattern repetitions (default 4)
+    """
+    pattern = data.get("pattern", "triangle")
+    reps = int(_num(data.get("repetitions", 4)))
+
+    pattern_tex = ""
+    if pattern == "triangle":
+        for i in range(reps):
+            x = i * 2
+            pattern_tex += f"  \\draw ({x},0) -- ({x+1},1) -- ({x+2},0);\n"
+    elif pattern == "arrow":
+        for i in range(reps):
+            x = i * 2
+            pattern_tex += f"  \\draw[->] ({x},0.5) -- ({x+1.5},0.5);\n"
+    else:  # zigzag
+        for i in range(reps):
+            x = i * 2
+            pattern_tex += f"  \\draw ({x},0) -- ({x+1},1) -- ({x+2},0);\n"
+
+    return (
+        "\\begin{center}\n"
+        "\\begin{tikzpicture}\n"
+        + pattern_tex +
+        "\\end{tikzpicture}\n"
+        "\\end{center}"
+    )
+

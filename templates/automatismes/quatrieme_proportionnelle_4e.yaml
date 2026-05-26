@@ -1,0 +1,63 @@
+meta:
+  id: "quatrieme_proportionnelle_4e"
+  version: 1
+  name: "Calculer une 4e proportionnelle"
+  level: "4eme"
+  theme: "proportionnalite"
+  tags: ["proportionnalité", "quatrième proportionnelle"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 10, 12]
+
+  - name: "b"
+    type: "float"
+    strategy: "choice"
+    choices: [13.6, 17, 20.4]
+
+  - name: "c"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 15, 20]
+
+derived:
+  - name: "k"
+    formula: "b / a"
+    type: "float"
+
+  - name: "d"
+    formula: "k * c"
+    type: "float"
+
+  - name: "d_arrondi"
+    formula: "round(d, 2)"
+    type: "float"
+
+  - name: "b_str"
+    formula: "str(b).replace('.', '{,}')"
+    type: "str"
+
+  - name: "d_str"
+    formula: "str(d_arrondi).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    {{ a }} briques pèsent {{ b_str }} kg.
+    
+    Quelle est la masse de {{ c }} briques ?
+  figures: []
+
+answer:
+  text: |
+    Coefficient de proportionnalité : $\dfrac{ {{ b_str }} }{ {{ a }} } = {{ d_str }}$ kg/brique
+    
+    Masse de {{ c }} briques : ${{ c }} \times {{ d_str }} = {{ d_str }}$ kg
+  figures: []

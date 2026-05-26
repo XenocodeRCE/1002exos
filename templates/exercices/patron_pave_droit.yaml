@@ -1,0 +1,49 @@
+meta:
+  id: "patron_pave_droit"
+  version: 1
+  name: "Patron d'un pavé droit"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["patron", "pave", "solide"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "L"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 6
+  - name: "l"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 4
+  - name: "h"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 3
+
+derived: []
+
+statement:
+  text: |
+    Voici le patron d'un pavé droit de dimensions L = {{ L }} cm, l = {{ l }} cm et h = {{ h }} cm.
+    
+    Combien de faces rectangulaires possède ce solide ?
+  figures:
+    - id: "pat1"
+      type: "patron_pave"
+      data:
+        L: "{{ L }}"
+        l: "{{ l }}"
+        h: "{{ h }}"
+
+answer:
+  text: |
+    Un pavé droit possède \boxed{6} faces rectangulaires (ou carrées si certaines dimensions sont égales).
+  figures: []

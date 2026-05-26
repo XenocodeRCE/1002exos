@@ -1,0 +1,74 @@
+meta:
+  id: "equation_produit_nul"
+  version: 1
+  name: "Résoudre une équation produit nul"
+  level: "3eme"
+  theme: "calcul litteral"
+  tags: ["équation", "produit nul"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "a1"
+    type: "float"
+    strategy: "choice"
+    choices: [2.0, 2.5, 3.0, 4.0]
+
+  - name: "b1"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 7, 9, 11]
+
+  - name: "a2"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 8, 10]
+
+  - name: "b2"
+    type: "float"
+    strategy: "choice"
+    choices: [6.0, 8.4, 9.6, 12.0]
+
+derived:
+  - name: "a1_str"
+    formula: "str(a1).replace('.', '{,}')"
+    type: "str"
+
+  - name: "b2_str"
+    formula: "str(b2).replace('.', '{,}')"
+    type: "str"
+
+  - name: "sol1"
+    formula: "round(b1 / a1, 2)"
+    type: "float"
+
+  - name: "sol2"
+    formula: "round(b2 / a2, 2)"
+    type: "float"
+
+  - name: "sol1_str"
+    formula: "str(sol1).replace('.', '{,}')"
+    type: "str"
+
+  - name: "sol2_str"
+    formula: "str(sol2).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Résoudre l'équation : $({{ a1_str }}x - {{ b1 }})({{ a2 }}x - {{ b2_str }}) = 0$
+  figures: []
+
+answer:
+  text: |
+    Produit nul : $({{ a1_str }}x - {{ b1 }})({{ a2 }}x - {{ b2_str }}) = 0$
+    
+    ${{ a1_str }}x - {{ b1 }} = 0$ ou ${{ a2 }}x - {{ b2_str }} = 0$
+    
+    $x = {{ sol1_str }}$ ou $x = {{ sol2_str }}$
+    
+    $S = \\{ {{ sol1_str }} ; {{ sol2_str }} \\}$
+  figures: []

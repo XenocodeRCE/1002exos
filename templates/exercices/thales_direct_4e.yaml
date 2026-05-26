@@ -1,0 +1,63 @@
+meta:
+  id: "thales_direct_4e"
+  version: 1
+  name: "Calculer une longueur avec Thalès (triangles emboîtés)"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["Thalès", "proportionnalité", "triangles"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "AB"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 9]
+
+  - name: "AM"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "AC"
+    type: "int"
+    strategy: "choice"
+    choices: [7, 8, 10]
+
+derived:
+  - name: "k"
+    formula: "AB / AM"
+    type: "float"
+
+  - name: "AN"
+    formula: "AC / k"
+    type: "float"
+
+  - name: "AN_arrondi"
+    formula: "round(AN, 1)"
+    type: "float"
+
+  - name: "AN_str"
+    formula: "str(AN_arrondi).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Dans un triangle $ABC$, $M \in [AB]$ et $N \in [AC]$ avec $(MN) \parallel (BC)$.
+    
+    On a : $AB = {{ AB }}$ cm, $AM = {{ AM }}$ cm, $AC = {{ AC }}$ cm.
+    
+    Calculer $AN$.
+  figures: []
+
+answer:
+  text: |
+    Théorème de Thalès : $\dfrac{AM}{AB} = \dfrac{AN}{AC}$
+    
+    $\dfrac{ {{ AM }} }{ {{ AB }} } = \dfrac{AN}{ {{ AC }} }$
+    
+    $AN = \dfrac{ {{ AM }} \times {{ AC }} }{ {{ AB }} } = {{ AN_str }}$ cm
+  figures: []

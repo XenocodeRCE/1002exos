@@ -1,0 +1,61 @@
+meta:
+  id: "lecture_diagramme_batons"
+  version: 1
+  name: "Lire un diagramme en bâtons"
+  level: "5eme"
+  theme: "statistiques"
+  tags: ["diagramme", "batons", "lecture"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "v1"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 7
+  - name: "v2"
+    type: "int"
+    strategy: "range"
+    min: 5
+    max: 9
+  - name: "v3"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 8
+
+derived:
+  - name: "total"
+    formula: "v1 + v2 + v3"
+    type: "int"
+  - name: "max_val"
+    formula: "max(v1, v2, v3)"
+    type: "int"
+  - name: "sport_plus_pratique"
+    formula: "'Foot' if max_val == v1 else ('Basket' if max_val == v2 else 'Tennis')"
+    type: "str"
+
+statement:
+  text: |
+    Le diagramme suivant représente les sports pratiqués par les élèves :
+    
+  figures:
+    - id: "diag1"
+      type: "bar_chart"
+      data:
+        categories: ["Foot", "Basket", "Tennis"]
+        values: ["{{ v1 }}", "{{ v2 }}", "{{ v3 }}"]
+        xlabel: "Sport"
+        ylabel: "Nombre d'élèves"
+        title: ""
+
+answer:
+  text: |
+    a) Effectif total : ${{ v1 }} + {{ v2 }} + {{ v3 }} = \boxed{ {{ total }} }$
+    
+    b) Sport le plus pratiqué : \boxed{ {{ sport_plus_pratique }} } ({{ max_val }} élèves)
+  figures: []

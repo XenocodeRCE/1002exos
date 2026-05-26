@@ -1,0 +1,57 @@
+meta:
+  id: "prefixes_nano_giga"
+  version: 1
+  name: "Utiliser les préfixes nano, micro, milli, kilo, méga, giga"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["préfixes", "notation scientifique", "conversion"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "prefixe"
+    type: "str"
+    strategy: "choice"
+    choices: ["nano", "micro", "milli", "kilo", "mega", "giga"]
+
+  - name: "unite"
+    type: "str"
+    strategy: "choice"
+    choices: ["litre", "gramme", "metre"]
+
+  - name: "valeur"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7, 12, 25, 50]
+
+derived:
+  - name: "exposant"
+    formula: "-9 if prefixe == 'nano' else (-6 if prefixe == 'micro' else (-3 if prefixe == 'milli' else (3 if prefixe == 'kilo' else (6 if prefixe == 'mega' else 9))))"
+    type: "int"
+
+  - name: "symbole_prefixe"
+    formula: "'n' if prefixe == 'nano' else ('µ' if prefixe == 'micro' else ('m' if prefixe == 'milli' else ('k' if prefixe == 'kilo' else ('M' if prefixe == 'mega' else 'G'))))"
+    type: "str"
+
+  - name: "symbole_unite"
+    formula: "'L' if unite == 'litre' else ('g' if unite == 'gramme' else 'm')"
+    type: "str"
+
+  - name: "resultat"
+    formula: "valeur * (10 ** exposant)"
+    type: "float"
+
+statement:
+  text: |
+    Exprimer {{ valeur }} {{ prefixe }}{{ unite }}s en {{ unite }}s. Écrire le résultat en notation scientifique.
+  figures: []
+
+answer:
+  text: |
+    ${{ valeur }}$ {{ symbole_prefixe }}{{ symbole_unite }} $= {{ valeur }} \times 10^{ {{ exposant }} }$ {{ symbole_unite }} $= {{ valeur }} \times 10^{ {{ exposant }} }$ {{ symbole_unite }}
+    
+    \boxed{ {{ valeur }} \times 10^{ {{ exposant }} } \text{ {{ symbole_unite }}} }
+  figures: []

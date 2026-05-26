@@ -1,0 +1,58 @@
+meta:
+  id: "encadrement_fraction_entiers"
+  version: 1
+  name: "Encadrer une fraction entre deux entiers consécutifs"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["fraction", "encadrement"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "den"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 7]
+
+  - name: "q"
+    type: "int"
+    description: "Quotient"
+    strategy: "range"
+    min: 2
+    max: 6
+
+  - name: "r"
+    type: "int"
+    description: "Reste"
+    strategy: "range"
+    min: 1
+    max: 4
+    constraints:
+      - expr: "r < den"
+        reason: "Reste < dénominateur"
+
+derived:
+  - name: "num"
+    formula: "q * den + r"
+    type: "int"
+
+  - name: "borne_sup"
+    formula: "q + 1"
+    type: "int"
+
+statement:
+  text: |
+    Compléter l'encadrement : … $< \dfrac{ {{ num }} }{ {{ den }} } <$ …
+  figures: []
+
+answer:
+  text: |
+    ${{ num }} = {{ den }} \times {{ q }} + {{ r }}$
+
+    Donc : ${{ q }} < \dfrac{ {{ num }} }{ {{ den }} } < {{ borne_sup }}$
+
+    \boxed{ {{ q }} < \dfrac{ {{ num }} }{ {{ den }} } < {{ borne_sup }} }
+  figures: []

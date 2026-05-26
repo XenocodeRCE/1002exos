@@ -1,0 +1,36 @@
+meta:
+  id: "demontrer_propriete_entiers"
+  version: 1
+  name: "Démontrer une propriété sur les entiers"
+  level: "5eme"
+  theme: "calcul_litteral"
+  tags: ["demonstration", "pair", "impair", "consecutifs"]
+  duration_minutes: 4
+  points: 1.5
+  category: "exercice"
+  difficulty: 3
+  source: "programme_5eme"
+
+params:
+  - name: "propriete"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2]
+
+derived:
+  - name: "question"
+    formula: "'Démontrer que la somme de deux entiers consécutifs est toujours impaire.' if propriete == 1 else 'Démontrer que le produit de deux entiers consécutifs est toujours pair.'"
+    type: "str"
+  - name: "demo"
+    formula: "'Soit $n$ un entier. Les deux entiers consécutifs sont $n$ et $n+1$.\\n\\nSomme : $n + (n+1) = 2n + 1$\\n\\n$2n$ est pair, donc $2n+1$ est impair. \\\\boxed{\\\\text{CQFD}}' if propriete == 1 else 'Soit $n$ un entier. Les deux entiers consécutifs sont $n$ et $n+1$.\\n\\nProduit : $n(n+1)$\\n\\nSi $n$ est pair, alors $n(n+1)$ est pair.\\nSi $n$ est impair, alors $n+1$ est pair, donc $n(n+1)$ est pair.\\n\\n\\\\boxed{\\\\text{Dans tous les cas, le produit est pair. CQFD}}'"
+    type: "str"
+
+statement:
+  text: |
+    {{ question }}
+  figures: []
+
+answer:
+  text: |
+    {{ demo }}
+  figures: []

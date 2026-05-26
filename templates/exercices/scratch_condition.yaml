@@ -1,0 +1,46 @@
+meta:
+  id: "scratch_condition"
+  version: 1
+  name: "Test conditionnel dans Scratch"
+  level: "5eme"
+  theme: "algorithmique"
+  tags: ["scratch", "condition", "si"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "x"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 15]
+  - name: "seuil"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 12]
+
+derived:
+  - name: "test"
+    formula: "1 if x > seuil else 0"
+    type: "int"
+  - name: "message"
+    formula: "'OUI' if test == 1 else 'NON'"
+    type: "str"
+  - name: "symbole"
+    formula: "'>' if test == 1 else '$\\\\le$'"
+    type: "str"
+
+statement:
+  text: |
+    On donne \texttt{x} = {{ x }}. Qu'affiche ce programme ?
+    
+    - Si \texttt{x} > {{ seuil }} : Dire « OUI »
+    - Sinon : Dire « NON »
+  figures: []
+
+answer:
+  text: |
+    ${{ x }}$ {{ symbole }} ${{ seuil }}$ donc le programme affiche : \boxed{ {{ message }} }
+  figures: []

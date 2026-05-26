@@ -1,0 +1,75 @@
+meta:
+  id: "agrandissement_reduction_longueurs"
+  version: 1
+  name: "Calculer longueurs après agrandissement/réduction"
+  level: "4eme"
+  theme: "grandeurs"
+  tags: ["agrandissement", "réduction", "longueurs"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "type_transfo"
+    type: "str"
+    strategy: "choice"
+    choices: ["agrandissement", "reduction"]
+
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "L"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 12]
+
+  - name: "l"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 9]
+
+  - name: "h"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 6]
+
+derived:
+  - name: "L_nouveau"
+    formula: "L * k if type_transfo == 'agrandissement' else L // k"
+    type: "int"
+
+  - name: "l_nouveau"
+    formula: "l * k if type_transfo == 'agrandissement' else l // k"
+    type: "int"
+
+  - name: "h_nouveau"
+    formula: "h * k if type_transfo == 'agrandissement' else h // k"
+    type: "int"
+
+  - name: "action"
+    formula: "'agrandissement' if type_transfo == 'agrandissement' else 'réduction'"
+    type: "str"
+
+  - name: "facteur_desc"
+    formula: "f'rapport {k}' if type_transfo == 'agrandissement' else f'rapport 1/{k}'"
+    type: "str"
+
+statement:
+  text: |
+    Un pavé droit a pour dimensions : L = {{ L }} cm, l = {{ l }} cm, h = {{ h }} cm.
+    
+    On applique un {{ action }} de {{ facteur_desc }}.
+    
+    Quelles sont les nouvelles dimensions ?
+  figures: []
+
+answer:
+  text: |
+    Les longueurs sont multipliées par {{ k if type_transfo == 'agrandissement' else f'1/{k}' }}.
+    
+    Nouvelles dimensions : L = {{ L_nouveau }} cm, l = {{ l_nouveau }} cm, h = {{ h_nouveau }} cm
+  figures: []

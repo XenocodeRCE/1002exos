@@ -1,0 +1,62 @@
+meta:
+  id: "proportionnalite_graphique"
+  version: 1
+  name: "Reconnaître proportionnalité sur un graphique"
+  level: "4eme"
+  theme: "proportionnalite"
+  tags: ["proportionnalité", "graphique", "alignement"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "est_proportionnel"
+    type: "int"
+    strategy: "choice"
+    choices: [0, 1]
+
+  - name: "k"
+    type: "float"
+    strategy: "choice"
+    choices: [1.5, 2, 2.5, 3]
+
+derived:
+  - name: "x1"
+    formula: "2"
+    type: "int"
+
+  - name: "y1"
+    formula: "round(k * x1) if est_proportionnel == 1 else round(k * x1 + 1)"
+    type: "int"
+
+  - name: "x2"
+    formula: "4"
+    type: "int"
+
+  - name: "y2"
+    formula: "round(k * x2) if est_proportionnel == 1 else round(k * x2 + 1)"
+    type: "int"
+
+  - name: "reponse"
+    formula: "'Oui' if est_proportionnel == 1 else 'Non'"
+    type: "str"
+
+  - name: "justification"
+    formula: "\"Les points sont alignés avec l'origine\" if est_proportionnel == 1 else \"Les points ne sont pas alignés avec l'origine\""
+    type: "str"
+
+statement:
+  text: |
+    Un graphique passe par les points $({{ x1 }}, {{ y1 }})$ et $({{ x2 }}, {{ y2 }})$.
+    
+    Y a-t-il proportionnalité entre $x$ et $y$ ?
+  figures: []
+
+answer:
+  text: |
+    {{ justification }}.
+    
+    Réponse : **{{ reponse }}**
+  figures: []

@@ -1,0 +1,48 @@
+meta:
+  id: "conversion_volume_contenance"
+  version: 1
+  name: "Conversion volume / contenance"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["volume", "contenance", "conversion"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "val_cl"
+    type: "int"
+    strategy: "choice"
+    choices: [33, 50, 75]
+  - name: "val_cm3"
+    type: "int"
+    strategy: "choice"
+    choices: [1500, 2000, 2500]
+
+derived:
+  - name: "res_cm3"
+    formula: "val_cl"
+    type: "int"
+  - name: "res_L"
+    formula: "val_cm3 / 1000"
+    type: "float"
+
+statement:
+  text: |
+    Convertir :
+    
+    a) {{ val_cl }} cL en cm³
+    
+    b) {{ val_cm3 }} cm³ en L
+  figures: []
+
+answer:
+  text: |
+    Rappel : $1 \text{ L} = 1 \text{ dm}^3 = 1\,000 \text{ cm}^3$ et $1 \text{ cL} = 10 \text{ mL} = 10 \text{ cm}^3$
+    
+    a) ${{ val_cl }} \text{ cL} = {{ val_cl }} \times 10 = \boxed{ {{ res_cm3 * 10 }} \text{ cm}^3}$
+    
+    b) ${{ val_cm3 }} \text{ cm}^3 = {{ val_cm3 }} \div 1\,000 = \boxed{ {{ res_L }} \text{ L}}$
+  figures: []

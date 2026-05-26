@@ -1,0 +1,37 @@
+meta:
+  id: "decomposition_facteurs_premiers_4e"
+  version: 1
+  name: "Décomposer un nombre en facteurs premiers"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["facteurs premiers", "décomposition"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "n"
+    type: "int"
+    strategy: "choice"
+    choices: [360, 450, 504, 630, 780, 900]
+
+derived:
+  - name: "decomposition"
+    formula: "'2^3 \\\\times 3^2 \\\\times 5' if n == 360 else ('2 \\\\times 3^2 \\\\times 5^2' if n == 450 else ('2^3 \\\\times 3^2 \\\\times 7' if n == 504 else ('2 \\\\times 3^2 \\\\times 5 \\\\times 7' if n == 630 else ('2^2 \\\\times 3 \\\\times 5 \\\\times 13' if n == 780 else '2^2 \\\\times 3^2 \\\\times 5^2'))))"
+    type: "str"
+
+statement:
+  text: |
+    Décomposer {{ n }} en produit de facteurs premiers.
+  figures: []
+
+answer:
+  text: |
+    Décomposition : 
+    
+    ${{ n }} = {{ decomposition }}$
+    
+    (Utiliser la potence de division pour trouver tous les facteurs premiers)
+  figures: []

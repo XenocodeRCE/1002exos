@@ -1,0 +1,45 @@
+meta:
+  id: "probabilite_evenement_contraire_3e"
+  version: 1
+  name: "Utiliser l'événement contraire"
+  level: "3eme"
+  theme: "probabilites"
+  tags: ["probabilité", "événement contraire"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "p_evenement"
+    type: "float"
+    strategy: "choice"
+    choices: [0.25, 0.3, 0.35, 0.4]
+
+derived:
+  - name: "p_contraire"
+    formula: "1.0 - p_evenement"
+    type: "float"
+
+  - name: "p_evenement_str"
+    formula: "str(p_evenement).replace('.', '{,}')"
+    type: "str"
+
+  - name: "p_contraire_str"
+    formula: "str(p_contraire).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    La probabilité de l'événement $A$ est ${{ p_evenement_str }}$.
+    
+    Quelle est la probabilité de l'événement contraire $\\overline{A}$ ?
+  figures: []
+
+answer:
+  text: |
+    $P(\\overline{A}) = 1 - P(A)$
+    
+    $P(\\overline{A}) = 1 - {{ p_evenement_str }} = {{ p_contraire_str }}$
+  figures: []

@@ -1,0 +1,44 @@
+meta:
+  id: "substitution_valeur"
+  version: 1
+  name: "Calculer la valeur d'une expression pour x donné"
+  level: "5eme"
+  theme: "calcul_litteral"
+  tags: ["substitution", "expression", "valeur"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 5
+  - name: "b"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 7
+  - name: "x_val"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 4
+
+derived:
+  - name: "resultat"
+    formula: "a * x_val + b"
+    type: "int"
+
+statement:
+  text: |
+    Calculer la valeur de ${{ a }}x + {{ b }}$ pour $x = {{ x_val }}$.
+  figures: []
+
+answer:
+  text: |
+    ${{ a }}x + {{ b }} = {{ a }} \times {{ x_val }} + {{ b }} = {{ a * x_val }} + {{ b }} = \boxed{ {{ resultat }} }$
+  figures: []

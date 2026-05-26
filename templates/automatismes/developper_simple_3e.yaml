@@ -1,0 +1,64 @@
+meta:
+  id: "developper_simple_3e"
+  version: 1
+  name: "Développer (distributivité simple, expressions composées)"
+  level: "3eme"
+  theme: "calcul litteral"
+  tags: ["développement", "distributivité"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [-4, -3, 3, 4, 5]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 6]
+
+  - name: "c"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "type_expr"
+    type: "str"
+    strategy: "choice"
+    choices: ["produit_simple", "produit_compose"]
+
+derived:
+  - name: "expression"
+    formula: "f'{a}x({b} - {c}x)' if type_expr == 'produit_simple' else f'{c}({a}x + {b}) - ({b} - x)'"
+    type: "str"
+
+  - name: "coef_x2"
+    formula: "-a * c if type_expr == 'produit_simple' else 0"
+    type: "int"
+
+  - name: "coef_x"
+    formula: "a * b if type_expr == 'produit_simple' else c * a + 1"
+    type: "int"
+
+  - name: "const"
+    formula: "0 if type_expr == 'produit_simple' else c * b - b"
+    type: "int"
+
+  - name: "resultat"
+    formula: "(f'{coef_x2}x^2 ' if coef_x2 != 0 else '') + (f'+ {coef_x}x' if coef_x > 0 else f'{coef_x}x') + (f' + {const}' if const > 0 else (f' - {abs(const)}' if const < 0 else ''))"
+    type: "str"
+
+statement:
+  text: |
+    Développer et réduire : ${{ expression }}$
+  figures: []
+
+answer:
+  text: |
+    ${{ expression }} = {{ resultat }}$
+  figures: []

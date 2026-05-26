@@ -1,0 +1,38 @@
+meta:
+  id: "puissance_simplification"
+  version: 1
+  name: "Simplifier un produit en puissance"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["puissances", "simplification"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_4eme"
+
+params:
+  - name: "base"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 5, 7, 11]
+
+  - name: "exposant"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 6]
+
+derived:
+  - name: "produit"
+    formula: "' \\\\times '.join([str(base)] * exposant)"
+    type: "str"
+
+statement:
+  text: |
+    Simplifier : ${{ produit }} = {{ base }}^?$
+  figures: []
+
+answer:
+  text: |
+    ${{ produit }} = {{ base }}^{ {{ exposant }} }$
+  figures: []

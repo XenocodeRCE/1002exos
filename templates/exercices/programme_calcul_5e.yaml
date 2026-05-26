@@ -1,0 +1,63 @@
+meta:
+  id: "programme_calcul_5e"
+  version: 1
+  name: "Appliquer un programme de calcul"
+  level: "5eme"
+  theme: "calcul"
+  tags: ["programme", "calcul", "operations"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "x"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 7, 10]
+  - name: "add"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 5
+  - name: "mult"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 6
+  - name: "sub"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 8
+
+derived:
+  - name: "etape1"
+    formula: "x + add"
+    type: "int"
+  - name: "etape2"
+    formula: "etape1 * mult"
+    type: "int"
+  - name: "resultat"
+    formula: "etape2 - sub"
+    type: "int"
+
+statement:
+  text: |
+    Programme de calcul :
+    - Choisir un nombre
+    - Ajouter {{ add }}
+    - Multiplier par {{ mult }}
+    - Soustraire {{ sub }}
+    
+    Appliquer ce programme à {{ x }}.
+  figures: []
+
+answer:
+  text: |
+    - Nombre choisi : {{ x }}
+    - Ajouter {{ add }} : ${{ x }} + {{ add }} = {{ etape1 }}$
+    - Multiplier par {{ mult }} : ${{ etape1 }} \times {{ mult }} = {{ etape2 }}$
+    - Soustraire {{ sub }} : ${{ etape2 }} - {{ sub }} = \boxed{ {{ resultat }} }$
+  figures: []

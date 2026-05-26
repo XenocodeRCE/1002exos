@@ -1,0 +1,59 @@
+meta:
+  id: "identite_remarquable_a2_b2"
+  version: 1
+  name: "Factoriser/développer a²-b²=(a+b)(a-b)"
+  level: "3eme"
+  theme: "calcul litteral"
+  tags: ["identité remarquable", "a²-b²"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "type_question"
+    type: "str"
+    strategy: "choice"
+    choices: ["factoriser", "developper"]
+
+  - name: "a_coef"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 4]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 6, 7, 8, 9]
+
+derived:
+  - name: "b_carre"
+    formula: "b * b"
+    type: "int"
+
+  - name: "a_term"
+    formula: "'x' if a_coef == 1 else f'{a_coef}x'"
+    type: "str"
+
+  - name: "a2_term"
+    formula: "'x^2' if a_coef == 1 else f'{a_coef * a_coef}x^2'"
+    type: "str"
+
+  - name: "expression"
+    formula: "f'{a2_term} - {b_carre}' if type_question == 'factoriser' else f'({a_term} + {b})({a_term} - {b})'"
+    type: "str"
+
+  - name: "resultat"
+    formula: "f'({a_term} + {b})({a_term} - {b})' if type_question == 'factoriser' else f'{a2_term} - {b_carre}'"
+    type: "str"
+
+statement:
+  text: |
+    {{ "Factoriser" if type_question == "factoriser" else "Développer" }} : ${{ expression }}$
+  figures: []
+
+answer:
+  text: |
+    ${{ expression }} = {{ resultat }}$
+  figures: []

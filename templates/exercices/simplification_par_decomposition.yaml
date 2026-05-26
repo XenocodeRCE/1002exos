@@ -1,0 +1,39 @@
+meta:
+  id: "simplification_par_decomposition"
+  version: 1
+  name: "Simplifier une fraction par décomposition"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["fraction", "simplification", "decomposition"]
+  duration_minutes: 4
+  points: 1.5
+  category: "exercice"
+  difficulty: 3
+  source: "programme_5eme"
+
+params:
+  - name: "frac_idx"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+derived:
+  - name: "num"
+    formula: "84 if frac_idx == 1 else (90 if frac_idx == 2 else 72)"
+    type: "int"
+  - name: "den"
+    formula: "36 if frac_idx == 1 else (60 if frac_idx == 2 else 48)"
+    type: "int"
+  - name: "demo"
+    formula: "'$84 = 2^2 \\\\times 3 \\\\times 7$, $36 = 2^2 \\\\times 3^2$\\n\\n$\\\\dfrac{84}{36} = \\\\dfrac{2^2 \\\\times 3 \\\\times 7}{2^2 \\\\times 3^2} = \\\\dfrac{7}{3} = \\\\boxed{\\\\dfrac{7}{3}}$' if frac_idx == 1 else ('$90 = 2 \\\\times 3^2 \\\\times 5$, $60 = 2^2 \\\\times 3 \\\\times 5$\\n\\n$\\\\dfrac{90}{60} = \\\\dfrac{2 \\\\times 3^2 \\\\times 5}{2^2 \\\\times 3 \\\\times 5} = \\\\dfrac{3}{2} = \\\\boxed{\\\\dfrac{3}{2}}$' if frac_idx == 2 else '$72 = 2^3 \\\\times 3^2$, $48 = 2^4 \\\\times 3$\\n\\n$\\\\dfrac{72}{48} = \\\\dfrac{2^3 \\\\times 3^2}{2^4 \\\\times 3} = \\\\dfrac{3}{2} = \\\\boxed{\\\\dfrac{3}{2}}$')"
+    type: "str"
+
+statement:
+  text: |
+    Simplifier $\dfrac{ {{ num }} }{ {{ den }} }$ en utilisant la décomposition en facteurs premiers.
+  figures: []
+
+answer:
+  text: |
+    {{ demo }}
+  figures: []

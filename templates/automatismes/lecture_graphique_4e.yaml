@@ -1,0 +1,56 @@
+meta:
+  id: "lecture_graphique_4e"
+  version: 1
+  name: "Lire image et antécédent sur un graphique"
+  level: "4eme"
+  theme: "fonctions"
+  tags: ["lecture graphique", "image", "antécédent"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "x_image"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7, 10]
+
+  - name: "y_recherche"
+    type: "int"
+    strategy: "choice"
+    choices: [80, 100, 110, 120]
+
+  - name: "a"
+    type: "float"
+    strategy: "choice"
+    choices: [10, 15, 20]
+
+derived:
+  - name: "y_image"
+    formula: "round(a * x_image)"
+    type: "int"
+
+  - name: "x_antecedent"
+    formula: "round(y_recherche / a)"
+    type: "int"
+
+statement:
+  text: |
+    Un graphique représente la température $T$ (en °C) d'un four en fonction du temps $t$ (en minutes).
+    
+    Le graphique passe par $(0, 20)$ et suit une droite.
+    
+    1. Quelle est la température à $t = {{ x_image }}$ min ?
+    2. À quel moment la température atteint-elle {{ y_recherche }}°C ?
+    
+    (On suppose $T(t) = {{ a }}t + 20$)
+  figures: []
+
+answer:
+  text: |
+    1. $T({{ x_image }}) = {{ a }} \times {{ x_image }} + 20 = {{ y_image }}$°C
+    
+    2. Résoudre ${{ a }}t + 20 = {{ y_recherche }}$ : $t = \dfrac{ {{ y_recherche - 20 }} }{ {{ a }} } = {{ x_antecedent }}$ min
+  figures: []

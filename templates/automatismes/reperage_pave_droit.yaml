@@ -1,0 +1,51 @@
+meta:
+  id: "reperage_pave_droit"
+  version: 1
+  name: "Lire/placer des coordonnées dans un pavé droit"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["repérage", "pavé droit", "coordonnées 3D"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "L"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 5, 6]
+
+  - name: "l"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+  - name: "h"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+derived: []
+
+statement:
+  text: |
+    Un pavé droit ABCDEFGH a ses sommets repérés dans un repère orthogonal.
+    
+    Si A est à l'origine (0,0,0) et les arêtes issues de A sont de longueurs {{ L }}, {{ l }}, {{ h }}, donner les coordonnées de :
+    
+    - B (le long de l'axe x)
+    - D (le long de l'axe y)
+    - E (le long de l'axe z)
+    - G (sommet opposé à A)
+  figures: []
+
+answer:
+  text: |
+    - A : $(0, 0, 0)$
+    - B : $({{ L }}, 0, 0)$
+    - D : $(0, {{ l }}, 0)$
+    - E : $(0, 0, {{ h }})$
+    - G : $({{ L }}, {{ l }}, {{ h }})$
+  figures: []

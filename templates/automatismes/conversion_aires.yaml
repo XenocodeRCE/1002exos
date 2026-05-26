@@ -1,0 +1,35 @@
+meta:
+  id: "conversion_aires"
+  version: 1
+  name: "Convertir des unités d'aire"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["conversion", "aire"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "val"
+    type: "float"
+    strategy: "choice"
+    choices: [0.05, 0.12, 0.25, 0.5]
+
+derived:
+  - name: "resultat"
+    formula: "val * 10000"
+    type: "float"
+
+statement:
+  text: |
+    Convertir {{ val }} m² en cm².
+  figures: []
+
+answer:
+  text: |
+    $1 \text{ m}^2 = 10\,000 \text{ cm}^2$
+    
+    ${{ val }} \text{ m}^2 = {{ val }} \times 10\,000 = \boxed{ {{ "%.0f" | format(resultat) }} \text{ cm}^2}$
+  figures: []

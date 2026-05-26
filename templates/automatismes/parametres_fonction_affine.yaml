@@ -1,0 +1,54 @@
+meta:
+  id: "parametres_fonction_affine"
+  version: 1
+  name: "Interpréter coefficient directeur et ordonnée à l'origine"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["fonction affine", "coefficient directeur", "ordonnée à l'origine"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [-3, -2, 2, 3, 4]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [-4, -2, 1, 3, 5]
+
+derived:
+  - name: "signe_a"
+    formula: "'positif' if a > 0 else 'négatif'"
+    type: "str"
+
+  - name: "signe_b"
+    formula: "'positif' if b > 0 else 'négatif'"
+    type: "str"
+
+  - name: "croissance"
+    formula: "'croissante' if a > 0 else 'décroissante'"
+    type: "str"
+
+statement:
+  text: |
+    Soit $f(x) = {{ a }}x {{ '+' if b >= 0 else '-' }} {{ b if b >= 0 else -b }}$.
+    
+    1. Quel est le signe du coefficient directeur ?
+    2. Quel est le signe de l'ordonnée à l'origine ?
+    3. La fonction est-elle croissante ou décroissante ?
+  figures: []
+
+answer:
+  text: |
+    1. **Coefficient directeur :** $a = {{ a }}$ → {{ signe_a }}
+    
+    2. **Ordonnée à l'origine :** $b = {{ b }}$ → {{ signe_b }}
+    
+    3. La fonction est **{{ croissance }}** car $a {{ '> 0' if a > 0 else '< 0' }}$
+  figures: []

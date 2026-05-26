@@ -46,10 +46,10 @@ derived:
 
 statement:
   text: |
-    Donner la valeur exacte de ${{ rapport_display }}({{ angle }}°)$.
+    Donner la valeur exacte de ${{ rapport_display }}({{ angle }}^\circ)$.
   figures: []
 
 answer:
   text: |
-    ${{ rapport_display }}({{ angle }}°) = {{ valeur_exacte }}$
+    ${{ rapport_display }}({{ angle }}^\circ) = {{ valeur_exacte }}$
   figures: []

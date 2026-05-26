@@ -1,0 +1,56 @@
+meta:
+  id: "inverse_calcul"
+  version: 1
+  name: "Utiliser l'inverse pour calculer"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["fractions", "inverse", "division"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "num1"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 7, 11]
+
+  - name: "den1"
+    type: "int"
+    strategy: "choice"
+    choices: [9, 12, 15]
+
+  - name: "num2"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+  - name: "den2"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+derived:
+  - name: "resultat_num"
+    formula: "num1 * den2"
+    type: "int"
+
+  - name: "resultat_den"
+    formula: "den1 * num2"
+    type: "int"
+
+statement:
+  text: |
+    Calculer : $\dfrac{ {{ num1 }} }{ {{ den1 }} } : \dfrac{ {{ num2 }} }{ {{ den2 }} }$
+    
+    Utiliser l'inverse.
+  figures: []
+
+answer:
+  text: |
+    L'inverse de $\dfrac{ {{ num2 }} }{ {{ den2 }} }$ est $\dfrac{ {{ den2 }} }{ {{ num2 }} }$
+    
+    $\dfrac{ {{ num1 }} }{ {{ den1 }} } : \dfrac{ {{ num2 }} }{ {{ den2 }} } = \dfrac{ {{ num1 }} }{ {{ den1 }} } \times \dfrac{ {{ den2 }} }{ {{ num2 }} } = \dfrac{ {{ resultat_num }} }{ {{ resultat_den }} }$
+  figures: []

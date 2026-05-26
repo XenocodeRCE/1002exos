@@ -1,0 +1,46 @@
+meta:
+  id: "carres_parfaits"
+  version: 1
+  name: "Connaître les carrés parfaits de 1 à 144"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["carrés", "racine carrée"]
+  duration_minutes: 1
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_4eme"
+
+params:
+  - name: "n"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+  - name: "type_q"
+    type: "str"
+    strategy: "choice"
+    choices: ["carre", "racine"]
+
+derived:
+  - name: "carre"
+    formula: "n * n"
+    type: "int"
+
+  - name: "question"
+    formula: "f'Compléter : ${n}^2 = $ …' if type_q == 'carre' else f'Compléter : $\\\\sqrt{{ {carre} }} = $ …'"
+    type: "str"
+
+  - name: "reponse"
+    formula: "f'${n}^2 = {carre}$' if type_q == 'carre' else f'$\\\\sqrt{{ {carre} }} = {n}$'"
+    type: "str"
+
+statement:
+  text: |
+    {{ question }}
+  figures: []
+
+answer:
+  text: |
+    {{ reponse }}
+  figures: []

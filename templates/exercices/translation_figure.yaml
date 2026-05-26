@@ -1,0 +1,43 @@
+meta:
+  id: "translation_figure"
+  version: 1
+  name: "Construire l'image d'une figure par translation"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["translation", "construction"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "vecteur_x"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+  - name: "vecteur_y"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+derived: []
+
+statement:
+  text: |
+    Construire l'image du triangle $ABC$ par la translation de vecteur $\vec{u}$ où $\vec{u}$ a pour coordonnées $({{ vecteur_x }}, {{ vecteur_y }})$ (en cm).
+    
+    (On note $A'B'C'$ l'image du triangle)
+  figures: []
+
+answer:
+  text: |
+    Méthode :
+    
+    1. Depuis chaque sommet $A$, $B$, $C$, tracer un vecteur de {{ vecteur_x }} cm horizontalement et {{ vecteur_y }} cm verticalement
+    2. Placer $A'$, $B'$, $C'$ aux extrémités de ces vecteurs
+    3. Relier $A'B'C'$ pour former le triangle image
+    
+    Le triangle $A'B'C'$ est l'image de $ABC$ par la translation.
+  figures: []

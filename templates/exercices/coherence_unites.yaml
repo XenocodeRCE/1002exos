@@ -1,0 +1,73 @@
+meta:
+  id: "coherence_unites"
+  version: 1
+  name: "Vérifier cohérence des résultats (unités)"
+  level: "3eme"
+  theme: "grandeurs"
+  tags: ["unités", "cohérence"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "distance_km"
+    type: "int"
+    strategy: "choice"
+    choices: [60, 80, 90, 120]
+
+  - name: "duree_h"
+    type: "float"
+    strategy: "choice"
+    choices: [0.5, 1.0, 1.5, 2.0]
+
+  - name: "erreur_type"
+    type: "str"
+    strategy: "choice"
+    choices: ["unite_vitesse", "unite_duree"]
+
+derived:
+  - name: "vitesse_correcte"
+    formula: "round(distance_km / duree_h, 1)"
+    type: "float"
+
+  - name: "resultat_faux"
+    formula: "vitesse_correcte if erreur_type == 'unite_duree' else round(distance_km * duree_h, 1)"
+    type: "float"
+
+  - name: "unite_fausse"
+    formula: "'m/s' if erreur_type == 'unite_vitesse' else 'km/min'"
+    type: "str"
+
+  - name: "duree_str"
+    formula: "str(duree_h).replace('.', '{,}')"
+    type: "str"
+
+  - name: "vitesse_str"
+    formula: "str(vitesse_correcte).replace('.', '{,}')"
+    type: "str"
+
+  - name: "faux_str"
+    formula: "str(resultat_faux).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Un élève calcule la vitesse moyenne d'un véhicule qui parcourt {{ distance_km }} km en {{ duree_str }} h.
+    
+    Il trouve : $v = {{ faux_str }}$ {{ unite_fausse }}
+    
+    Ce résultat est-il cohérent ?
+  figures: []
+
+answer:
+  text: |
+    **Non**, ce résultat n'est pas cohérent.
+    
+    {{ "L'unité devrait être km/h (et non m/s)." if erreur_type == "unite_vitesse" else "L'unité devrait être km/h (et non km/min)." }}
+    
+    **Calcul correct :**
+    
+    $v = \\frac{ {{ distance_km }} }{ {{ duree_str }} } = {{ vitesse_str }}$ km/h
+  figures: []

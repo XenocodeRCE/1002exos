@@ -1,0 +1,57 @@
+meta:
+  id: "lien_frequence_probabilite"
+  version: 1
+  name: "Interpréter fréquences vs probabilités théoriques"
+  level: "3eme"
+  theme: "probabilites"
+  tags: ["fréquence", "probabilité", "loi des grands nombres"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "n_lancers"
+    type: "int"
+    strategy: "choice"
+    choices: [1000, 5000, 10000]
+
+  - name: "n_six"
+    type: "int"
+    strategy: "choice"
+    choices: [165, 830, 1650]
+
+derived:
+  - name: "frequence"
+    formula: "round(n_six / n_lancers, 3)"
+    type: "float"
+
+  - name: "freq_str"
+    formula: "str(frequence).replace('.', '{,}')"
+    type: "str"
+
+  - name: "prob_theorique"
+    formula: "round(1/6, 3)"
+    type: "float"
+
+  - name: "prob_str"
+    formula: "str(prob_theorique).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    On lance un dé {{ n_lancers }} fois. On obtient {{ n_six }} fois le chiffre 6.
+    
+    1. Calculer la fréquence d'apparition du 6.
+    2. Comparer avec la probabilité théorique.
+  figures: []
+
+answer:
+  text: |
+    1. **Fréquence :** $f = \\frac{ {{ n_six }} }{ {{ n_lancers }} } = {{ freq_str }}$
+    
+    2. **Probabilité théorique :** $P(6) = \\frac{1}{6} \\approx {{ prob_str }}$
+    
+    La fréquence se rapproche de la probabilité théorique (loi des grands nombres).
+  figures: []

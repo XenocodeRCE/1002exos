@@ -1,0 +1,59 @@
+meta:
+  id: "notation_scientifique"
+  version: 1
+  name: "Écrire un nombre en notation scientifique"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["notation scientifique", "puissances"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_4eme"
+
+params:
+  - name: "type_nb"
+    type: "str"
+    strategy: "choice"
+    choices: ["grand", "petit"]
+
+  - name: "mantisse"
+    type: "float"
+    strategy: "choice"
+    choices: [1.5, 2.3, 3.7, 4.8, 5.6, 6.2, 7.4, 8.1, 9.2, 9.9]
+
+  - name: "exposant"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 7, 8, 9, 10, -3, -4, -5, -6]
+
+derived:
+  - name: "exp_final"
+    formula: "exposant if type_nb == 'grand' else -exposant if exposant > 0 else exposant"
+    type: "int"
+
+  - name: "mantisse_arrondie"
+    formula: "round(mantisse, 2)"
+    type: "float"
+
+  - name: "nombre"
+    formula: "mantisse_arrondie * (10 ** exp_final)"
+    type: "float"
+
+  - name: "nombre_str"
+    formula: "f'{int(nombre):_}'.replace('_', '\\\\,') if exp_final >= 6 else str(nombre).replace('.', '{,}')"
+    type: "str"
+
+  - name: "mantisse_str"
+    formula: "str(mantisse_arrondie).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Écrire en notation scientifique : ${{ nombre_str }}$
+  figures: []
+
+answer:
+  text: |
+    ${{ nombre_str }} = {{ mantisse_str }} \times 10^{ {{ exp_final }} }$
+  figures: []

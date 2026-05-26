@@ -1,0 +1,54 @@
+meta:
+  id: "grandeur_composee_vitesse"
+  version: 1
+  name: "Calculer distance/temps/vitesse"
+  level: "3eme"
+  theme: "grandeurs"
+  tags: ["vitesse", "distance", "temps"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "vitesse_kmh"
+    type: "int"
+    strategy: "choice"
+    choices: [60, 80, 90, 100, 120]
+
+  - name: "duree_s"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3, 5]
+
+derived:
+  - name: "vitesse_ms"
+    formula: "round(vitesse_kmh / 3.6, 2)"
+    type: "float"
+
+  - name: "distance_m"
+    formula: "round(vitesse_ms * duree_s, 2)"
+    type: "float"
+
+  - name: "vitesse_ms_str"
+    formula: "str(vitesse_ms).replace('.', '{,}')"
+    type: "str"
+
+  - name: "distance_str"
+    formula: "str(distance_m).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Une voiture roule à {{ vitesse_kmh }} km/h.
+    
+    Quelle distance parcourt-elle en {{ duree_s }} {{ "seconde" if duree_s == 1 else "secondes" }} ?
+  figures: []
+
+answer:
+  text: |
+    **Conversion :** {{ vitesse_kmh }} km/h = {{ vitesse_ms_str }} m/s
+    
+    **Distance :** $d = v \\times t = {{ vitesse_ms_str }} \\times {{ duree_s }} = {{ distance_str }}$ m
+  figures: []

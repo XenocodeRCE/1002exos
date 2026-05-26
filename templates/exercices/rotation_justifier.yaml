@@ -1,0 +1,46 @@
+meta:
+  id: "rotation_justifier"
+  version: 1
+  name: "Justifier des propriétés avec une rotation"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["rotation", "démonstration"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "n_rotations"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 8]
+
+  - name: "angle_rotation"
+    type: "int"
+    strategy: "choice"
+    choices: [60, 90, 120]
+
+derived:
+  - name: "figure_obtenue"
+    formula: "'carré' if n_rotations == 4 else ('hexagone' if n_rotations == 6 else 'octogone')"
+    type: "str"
+
+  - name: "angle_calcule"
+    formula: "360 // n_rotations"
+    type: "int"
+
+statement:
+  text: |
+    On applique {{ n_rotations }} rotations successives de {{ angle_rotation }}° à un triangle.
+    
+    Quelle figure obtient-on ? Justifier.
+  figures: []
+
+answer:
+  text: |
+    {{ n_rotations }} rotations de {{ angle_rotation }}° : angle total = {{ n_rotations }} × {{ angle_rotation }}° = {{ n_rotations * angle_rotation }}°
+    
+    {{ "Si on fait un tour complet (360°), on obtient un " + figure_obtenue + " régulier." if n_rotations * angle_rotation == 360 else "L'angle ne fait pas un tour complet." }}
+  figures: []

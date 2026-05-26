@@ -1,0 +1,40 @@
+meta:
+  id: "test_egalite"
+  version: 1
+  name: "Tester si deux expressions sont toujours égales"
+  level: "5eme"
+  theme: "calcul_litteral"
+  tags: ["test", "egalite", "contre_exemple"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "test_val"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 5]
+
+derived:
+  - name: "expr1"
+    formula: "4 + 3 * test_val"
+    type: "int"
+  - name: "expr2"
+    formula: "7 * test_val"
+    type: "int"
+
+statement:
+  text: |
+    Les expressions $4 + 3x$ et $7x$ sont-elles toujours égales ? Tester avec $x = {{ test_val }}$.
+  figures: []
+
+answer:
+  text: |
+    Pour $x = {{ test_val }}$ :
+    - $4 + 3x = 4 + 3 \times {{ test_val }} = {{ expr1 }}$
+    - $7x = 7 \times {{ test_val }} = {{ expr2 }}$
+    
+    ${{ expr1 }} \ne {{ expr2 }}$ → \boxed{\text{NON, elles ne sont pas toujours égales.}}
+  figures: []

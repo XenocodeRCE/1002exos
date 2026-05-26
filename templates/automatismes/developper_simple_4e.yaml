@@ -1,0 +1,60 @@
+meta:
+  id: "developper_simple_4e"
+  version: 1
+  name: "Développer et réduire (distributivité simple)"
+  level: "4eme"
+  theme: "calcul litteral"
+  tags: ["développement", "distributivité"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "type_dev"
+    type: "str"
+    strategy: "choice"
+    choices: ["k_parenthese", "x_parenthese", "somme_produit"]
+
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 4, 5, 8]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+derived:
+  - name: "expression"
+    formula: "f'{k}({a}x-{b})' if type_dev == 'k_parenthese' else (f'{k}x({a}+{b}x)' if type_dev == 'x_parenthese' else f'{a}x+{k}x({b}-x)')"
+    type: "str"
+
+  - name: "coef1"
+    formula: "k * a if type_dev == 'k_parenthese' else (k * a if type_dev == 'x_parenthese' else a + k * b)"
+    type: "int"
+
+  - name: "coef2"
+    formula: "k * b if type_dev == 'k_parenthese' else (k * b if type_dev == 'x_parenthese' else k)"
+    type: "int"
+
+  - name: "resultat"
+    formula: "f'{coef1}x-{coef2}' if type_dev == 'k_parenthese' else (f'{coef1}x+{coef2}x^2' if type_dev == 'x_parenthese' else f'{coef1}x-{coef2}x^2')"
+    type: "str"
+
+statement:
+  text: |
+    Développer et réduire : ${{ expression }}$
+  figures: []
+
+answer:
+  text: |
+    ${{ expression }} = {{ resultat }}$
+  figures: []

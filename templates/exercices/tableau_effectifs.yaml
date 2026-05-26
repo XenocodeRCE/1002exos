@@ -1,0 +1,52 @@
+meta:
+  id: "tableau_effectifs"
+  version: 1
+  name: "Lire un tableau d'effectifs"
+  level: "5eme"
+  theme: "statistiques"
+  tags: ["tableau", "effectifs", "lecture"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "eff_A"
+    type: "int"
+    strategy: "range"
+    min: 5
+    max: 10
+  - name: "eff_B"
+    type: "int"
+    strategy: "range"
+    min: 8
+    max: 12
+  - name: "eff_C"
+    type: "int"
+    strategy: "range"
+    min: 6
+    max: 9
+
+derived:
+  - name: "total"
+    formula: "eff_A + eff_B + eff_C"
+    type: "int"
+
+statement:
+  text: |
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    Note & A & B & C \\
+    \hline
+    Effectif & {{ eff_A }} & {{ eff_B }} & {{ eff_C }} \\
+    \hline
+    \end{tabular}
+    
+    Quel est l'effectif total ?
+  figures: []
+
+answer:
+  text: |
+    Total : ${{ eff_A }} + {{ eff_B }} + {{ eff_C }} = \boxed{ {{ total }} }$
+  figures: []

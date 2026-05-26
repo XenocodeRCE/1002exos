@@ -1,0 +1,47 @@
+meta:
+  id: "scratch_blocs_personnalises"
+  version: 1
+  name: "Créer et utiliser des blocs personnalisés Scratch"
+  level: "3eme"
+  theme: "algorithmique"
+  tags: ["Scratch", "blocs personnalisés"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "fonction"
+    type: "str"
+    strategy: "choice"
+    choices: ["carre", "cercle", "etoile"]
+
+  - name: "parametre"
+    type: "str"
+    strategy: "choice"
+    choices: ["taille", "couleur"]
+
+derived:
+  - name: "description"
+    formula: "f'dessiner un {fonction} de taille donnée' if parametre == 'taille' else f'dessiner un {fonction} de couleur donnée'"
+    type: "str"
+
+statement:
+  text: |
+    Créer un bloc personnalisé Scratch pour {{ description }}.
+    
+    Utiliser ce bloc pour dessiner {{ "trois" if fonction == "carre" else ("cinq" if fonction == "etoile" else "quatre") }} {{ fonction }}s de {{ parametre }}s différentes.
+  figures: []
+
+answer:
+  text: |
+    **Bloc personnalisé :**
+    
+    - Nom : `dessiner {{ fonction }}`
+    - Paramètre : `{{ parametre }}`
+    
+    **Utilisation :**
+    
+    Appeler le bloc {{ "trois" if fonction == "carre" else ("cinq" if fonction == "etoile" else "quatre") }} fois avec des valeurs différentes de {{ parametre }}.
+  figures: []

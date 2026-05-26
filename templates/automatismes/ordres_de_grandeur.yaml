@@ -1,0 +1,51 @@
+meta:
+  id: "ordres_de_grandeur"
+  version: 1
+  name: "Associer des objets à des ordres de grandeur"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["ordres de grandeur", "notation scientifique"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "objet"
+    type: "str"
+    strategy: "choice"
+    choices: ["atome", "bacterie", "fourmi", "terre_lune", "galaxie"]
+
+derived:
+  - name: "grandeur_nom"
+    formula: "\"Diamètre d'un atome\" if objet == 'atome' else (\"Longueur d'une bactérie\" if objet == 'bacterie' else (\"Longueur d'une fourmi\" if objet == 'fourmi' else ('Distance Terre-Lune' if objet == 'terre_lune' else 'Diamètre de notre galaxie')))"
+    type: "str"
+
+  - name: "ordre"
+    formula: "-10 if objet == 'atome' else (-6 if objet == 'bacterie' else (-3 if objet == 'fourmi' else (8 if objet == 'terre_lune' else 21)))"
+    type: "int"
+
+  - name: "unite"
+    formula: "'m' if objet != 'terre_lune' else 'km'"
+    type: "str"
+
+  - name: "valeur"
+    formula: "1 if objet == 'atome' else (5 if objet == 'bacterie' else (3 if objet == 'fourmi' else (4 if objet == 'terre_lune' else 10)))"
+    type: "int"
+
+  - name: "valeur_complete"
+    formula: "f'{valeur} \\\\times 10^{{ {ordre} }}'"
+    type: "str"
+
+statement:
+  text: |
+    Quel est l'ordre de grandeur de : {{ grandeur_nom }} (en {{ unite }}) ?
+    
+    Écrire la réponse en notation scientifique.
+  figures: []
+
+answer:
+  text: |
+    {{ grandeur_nom }} : environ ${{ valeur_complete }}$ {{ unite }}
+  figures: []

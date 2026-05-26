@@ -1,0 +1,55 @@
+meta:
+  id: "placer_nombres_droite_graduee"
+  version: 1
+  name: "Placer des nombres sur une droite graduée"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["droite_graduee", "fraction", "decimal", "relatif"]
+  duration_minutes: 4
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "frac_num"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7, 9]
+
+  - name: "frac_den"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 4]
+
+  - name: "dec1"
+    type: "float"
+    strategy: "choice"
+    choices: [0.25, 0.5, 0.75, 1.5, 2.25]
+
+  - name: "dec2"
+    type: "float"
+    strategy: "choice"
+    choices: [-0.5, -0.75, -1.25, -1.5]
+
+derived:
+  - name: "frac_val"
+    formula: "frac_num / frac_den"
+    type: "float"
+
+statement:
+  text: |
+    Placer les nombres suivants sur une droite graduée d'unité 1 cm :
+    
+    $A\left( \dfrac{ {{ frac_num }} }{ {{ frac_den }} } \right)$ ; $B({{ dec1 }})$ ; $C({{ dec2 }})$
+  figures: []
+
+answer:
+  text: |
+    Conversions :
+    - $A : \dfrac{ {{ frac_num }} }{ {{ frac_den }} } = {{ "%.2f" | format(frac_val) }}$
+    - $B : {{ dec1 }}$
+    - $C : {{ dec2 }}$
+
+    \textit{(Construction de la droite graduée avec les points A, B, C placés aux abscisses ci-dessus.)}
+  figures: []

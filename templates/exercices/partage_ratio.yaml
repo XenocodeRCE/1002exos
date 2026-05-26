@@ -1,0 +1,52 @@
+meta:
+  id: "partage_ratio"
+  version: 1
+  name: "Partager une quantité selon un ratio"
+  level: "5eme"
+  theme: "proportionnalite"
+  tags: ["ratio", "partage", "proportionnalite"]
+  duration_minutes: 4
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "total"
+    type: "int"
+    strategy: "choice"
+    choices: [100, 150, 200, 300]
+  - name: "r1"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+  - name: "r2"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7]
+
+derived:
+  - name: "somme_ratio"
+    formula: "r1 + r2"
+    type: "int"
+  - name: "part1"
+    formula: "total * r1 / somme_ratio"
+    type: "float"
+  - name: "part2"
+    formula: "total * r2 / somme_ratio"
+    type: "float"
+
+statement:
+  text: |
+    Partager {{ total }} € entre deux personnes selon le ratio {{ r1 }}:{{ r2 }}.
+  figures: []
+
+answer:
+  text: |
+    Nombre de parts : ${{ r1 }} + {{ r2 }} = {{ somme_ratio }}$
+    
+    Valeur d'une part : $\dfrac{ {{ total }} }{ {{ somme_ratio }} } = {{ "%.2f" | format(total / somme_ratio) }}$ €
+    
+    - Part 1 : ${{ r1 }} \times {{ "%.2f" | format(total / somme_ratio) }} = \boxed{ {{ "%.2f" | format(part1) }} \text{ €}}$
+    - Part 2 : ${{ r2 }} \times {{ "%.2f" | format(total / somme_ratio) }} = \boxed{ {{ "%.2f" | format(part2) }} \text{ €}}$
+  figures: []

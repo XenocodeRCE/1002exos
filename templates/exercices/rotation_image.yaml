@@ -1,0 +1,49 @@
+meta:
+  id: "rotation_image"
+  version: 1
+  name: "Construire l'image d'une figure par rotation"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["rotation", "transformation"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "angle"
+    type: "int"
+    strategy: "choice"
+    choices: [60, 90, 120]
+
+  - name: "sens"
+    type: "str"
+    strategy: "choice"
+    choices: ["horaire", "antihoraire"]
+
+  - name: "figure"
+    type: "str"
+    strategy: "choice"
+    choices: ["triangle", "segment"]
+
+derived:
+  - name: "sens_nom"
+    formula: "'sens horaire' if sens == 'horaire' else 'sens anti-horaire'"
+    type: "str"
+
+statement:
+  text: |
+    Construire l'image d'un {{ figure }} $ABC$ par la rotation de centre $O$, d'angle {{ angle }}° dans le {{ sens_nom }}.
+  figures: []
+
+answer:
+  text: |
+    **Propriétés de la rotation :**
+    
+    - Les distances au centre $O$ sont conservées : $OA' = OA$
+    - Les angles sont conservés : $(\\widehat{AOA'}) = {{ angle }}°$
+    - Le sens de rotation : {{ sens_nom }}
+    
+    On construit $A'$, $B'$ et $C'$ en respectant ces propriétés.
+  figures: []

@@ -1,0 +1,58 @@
+meta:
+  id: "tableau_valeurs_dependance"
+  version: 1
+  name: "Compléter un tableau de valeurs"
+  level: "5eme"
+  theme: "fonctions"
+  tags: ["tableau", "fonction", "dependance"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "coef"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+  - name: "x1"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+  - name: "x2"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 6, 7]
+
+derived:
+  - name: "y1"
+    formula: "coef * x1"
+    type: "int"
+  - name: "y2"
+    formula: "coef * x2"
+    type: "int"
+
+statement:
+  text: |
+    Compléter le tableau sachant que $y = {{ coef }}x$ :
+    
+    \begin{tabular}{|c|c|c|}
+    \hline
+    $x$ & {{ x1 }} & {{ x2 }} \\
+    \hline
+    $y$ & ? & ? \\
+    \hline
+    \end{tabular}
+  figures: []
+
+answer:
+  text: |
+    \begin{tabular}{|c|c|c|}
+    \hline
+    $x$ & {{ x1 }} & {{ x2 }} \\
+    \hline
+    $y$ & $\boxed{ {{ y1 }} }$ & $\boxed{ {{ y2 }} }$ \\
+    \hline
+    \end{tabular}
+  figures: []

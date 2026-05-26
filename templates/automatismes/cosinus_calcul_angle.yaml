@@ -1,0 +1,54 @@
+meta:
+  id: "cosinus_calcul_angle"
+  version: 1
+  name: "Calculer un angle avec le cosinus"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["cosinus", "angle", "triangle rectangle"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "adjacent"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 6, 7, 8]
+
+  - name: "hypotenuse"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 12, 13, 15]
+
+derived:
+  - name: "cosinus"
+    formula: "adjacent / hypotenuse"
+    type: "float"
+
+  - name: "angle"
+    formula: "__import__('math').degrees(__import__('math').acos(cosinus))"
+    type: "float"
+
+  - name: "angle_arrondi"
+    formula: "round(angle)"
+    type: "int"
+
+  - name: "cos_str"
+    formula: "str(round(cosinus, 3)).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Dans un triangle rectangle, le côté adjacent à un angle mesure {{ adjacent }} cm et l'hypoténuse mesure {{ hypotenuse }} cm.
+    
+    Calculer la mesure de cet angle (arrondir au degré).
+  figures: []
+
+answer:
+  text: |
+    $\cos(\text{angle}) = \dfrac{\text{adjacent}}{\text{hypoténuse}} = \dfrac{ {{ adjacent }} }{ {{ hypotenuse }} } \approx {{ cos_str }}$
+    
+    $\text{angle} = \arccos({{ cos_str }}) \approx {{ angle_arrondi }}°$
+  figures: []

@@ -1,0 +1,63 @@
+meta:
+  id: "lecture_diagramme_circulaire"
+  version: 1
+  name: "Lire et interpréter un diagramme circulaire"
+  level: "4eme"
+  theme: "statistiques"
+  tags: ["diagramme circulaire", "lecture"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "effectif_a"
+    type: "int"
+    strategy: "choice"
+    choices: [90, 120, 180]
+
+  - name: "effectif_b"
+    type: "int"
+    strategy: "choice"
+    choices: [60, 90, 120]
+
+  - name: "effectif_c"
+    type: "int"
+    strategy: "choice"
+    choices: [30, 45, 60]
+
+derived:
+  - name: "total"
+    formula: "effectif_a + effectif_b + effectif_c"
+    type: "int"
+
+  - name: "angle_a"
+    formula: "360 * effectif_a // total"
+    type: "int"
+
+  - name: "angle_b"
+    formula: "360 * effectif_b // total"
+    type: "int"
+
+  - name: "angle_c"
+    formula: "360 - angle_a - angle_b"
+    type: "int"
+
+statement:
+  text: |
+    Un diagramme circulaire représente les sports préférés de {{ total }} élèves :
+    
+    - Football : {{ angle_a }}°
+    - Basketball : {{ angle_b }}°
+    - Tennis : {{ angle_c }}°
+    
+    Combien d'élèves préfèrent le football ?
+  figures: []
+
+answer:
+  text: |
+    Proportion : $\dfrac{ {{ angle_a }} }{ 360 } = \dfrac{ {{ effectif_a }} }{ {{ total }} }$
+    
+    **{{ effectif_a }}** élèves préfèrent le football.
+  figures: []

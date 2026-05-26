@@ -1,0 +1,55 @@
+meta:
+  id: "scratch_simulation_aleatoire_3e"
+  version: 1
+  name: "Simuler une expérience aléatoire (3ème)"
+  level: "3eme"
+  theme: "algorithmique"
+  tags: ["Scratch", "aléatoire", "simulation"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "experience"
+    type: "str"
+    strategy: "choice"
+    choices: ["de", "piece", "urne"]
+
+  - name: "n_repetitions"
+    type: "int"
+    strategy: "choice"
+    choices: [100, 1000, 10000]
+
+derived:
+  - name: "nb_issues"
+    formula: "6 if experience == 'de' else (2 if experience == 'piece' else 10)"
+    type: "int"
+
+  - name: "issue_particuliere"
+    formula: "'6' if experience == 'de' else ('pile' if experience == 'piece' else 'boule rouge')"
+    type: "str"
+
+statement:
+  text: |
+    Créer un programme Scratch qui simule {{ n_repetitions }} lancers {{ "d'un dé" if experience == "de" else ("d'une pièce" if experience == "piece" else "d'une urne contenant 3 boules rouges et 7 vertes") }}.
+    
+    Afficher la fréquence d'apparition {{ "du 6" if experience == "de" else ("de pile" if experience == "piece" else "d'une boule rouge") }}.
+  figures: []
+
+answer:
+  text: |
+    **Programme :**
+    
+    ```
+    compteur ← 0
+    répéter {{ n_repetitions }} fois
+      resultat ← nombre aléatoire entre {{ "1 et 6" if experience == "de" else ("1 et 2" if experience == "piece" else "1 et 10") }}
+      si {{ "resultat = 6" if experience == "de" else ("resultat = 1" if experience == "piece" else "resultat <= 3") }} alors
+        compteur ← compteur + 1
+      fin si
+    fin
+    frequence ← compteur / {{ n_repetitions }}
+    ```
+  figures: []

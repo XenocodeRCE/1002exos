@@ -1,0 +1,56 @@
+meta:
+  id: "homothetie_longueurs_aires_volumes"
+  version: 1
+  name: "Calculer longueurs/aires/volumes après homothétie"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["homothétie", "aires", "volumes"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "longueur"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 6, 8, 10]
+
+  - name: "aire"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 15, 20, 24]
+
+derived:
+  - name: "longueur_image"
+    formula: "k * longueur"
+    type: "int"
+
+  - name: "aire_image"
+    formula: "k * k * aire"
+    type: "int"
+
+statement:
+  text: |
+    Une figure a une longueur de {{ longueur }} cm et une aire de {{ aire }} cm².
+    
+    On lui applique une homothétie de rapport $k = {{ k }}$.
+    
+    1. Quelle est la longueur de la figure image ?
+    2. Quelle est l'aire de la figure image ?
+  figures: []
+
+answer:
+  text: |
+    **Homothétie de rapport $k = {{ k }}$ :**
+    
+    1. **Longueur :** multipliée par $k$ → ${{ longueur }} \\times {{ k }} = {{ longueur_image }}$ cm
+    
+    2. **Aire :** multipliée par $k^2$ → ${{ aire }} \\times {{ k }}^2 = {{ aire }} \\times {{ k * k }} = {{ aire_image }}$ cm²
+  figures: []

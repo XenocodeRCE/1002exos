@@ -1,0 +1,67 @@
+meta:
+  id: "calcul_fractions_4e"
+  version: 1
+  name: "Quatre opérations sur les rationnels"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["fractions", "opérations"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "op"
+    type: "str"
+    strategy: "choice"
+    choices: ["addition", "soustraction", "multiplication", "division"]
+
+  - name: "num1"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7]
+
+  - name: "den1"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 5, 9]
+
+  - name: "num2"
+    type: "int"
+    strategy: "choice"
+    choices: [-7, -5, -3, 1, 3, 5]
+
+  - name: "den2"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 5]
+
+derived:
+  - name: "operateur"
+    formula: "'+' if op == 'addition' else ('-' if op == 'soustraction' else ('\\\\times' if op == 'multiplication' else ':'))"
+    type: "str"
+
+  - name: "resultat_num"
+    formula: "num1 * den2 + num2 * den1 if op == 'addition' else (num1 * den2 - num2 * den1 if op == 'soustraction' else (num1 * num2 if op == 'multiplication' else num1 * den2))"
+    type: "int"
+
+  - name: "resultat_den"
+    formula: "den1 * den2 if op in ['addition', 'soustraction', 'multiplication'] else den1 * num2"
+    type: "int"
+
+  - name: "explication"
+    formula: "f'Dénominateur commun : {den1 * den2}' if op in ['addition', 'soustraction'] else (f'Produit des numérateurs et dénominateurs' if op == 'multiplication' else \"Multiplier par l'inverse\")"
+    type: "str"
+
+statement:
+  text: |
+    Calculer : $\dfrac{ {{ num1 }} }{ {{ den1 }} } {{ operateur }} \dfrac{ {{ num2 }} }{ {{ den2 }} }$
+  figures: []
+
+answer:
+  text: |
+    {{ explication }}
+    
+    $\dfrac{ {{ num1 }} }{ {{ den1 }} } {{ operateur }} \dfrac{ {{ num2 }} }{ {{ den2 }} } = \dfrac{ {{ resultat_num }} }{ {{ resultat_den }} }$
+  figures: []

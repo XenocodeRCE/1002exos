@@ -1,0 +1,35 @@
+meta:
+  id: "conversion_volumes"
+  version: 1
+  name: "Convertir des unités de volume"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["conversion", "volume"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "val"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 5, 12, 20]
+
+derived:
+  - name: "resultat"
+    formula: "val * 1000000000"
+    type: "int"
+
+statement:
+  text: |
+    Convertir {{ val }} hm³ en dm³.
+  figures: []
+
+answer:
+  text: |
+    $1 \text{ hm}^3 = 1\,000\,000\,000 \text{ dm}^3$
+    
+    ${{ val }} \text{ hm}^3 = \boxed{ {{ resultat }} \text{ dm}^3}$
+  figures: []

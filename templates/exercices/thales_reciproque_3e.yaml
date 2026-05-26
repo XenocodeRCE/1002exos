@@ -1,0 +1,63 @@
+meta:
+  id: "thales_reciproque_3e"
+  version: 1
+  name: "Démontrer le parallélisme (réciproque de Thalès)"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["Thalès", "réciproque", "parallélisme"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "OA"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 8]
+
+  - name: "OM"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "OB"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 9, 12]
+
+derived:
+  - name: "ON"
+    formula: "round(OB * OM / OA, 1)"
+    type: "float"
+
+  - name: "ratio1"
+    formula: "round(OM / OA, 2)"
+    type: "float"
+
+  - name: "ratio2"
+    formula: "round(ON / OB, 2)"
+    type: "float"
+
+statement:
+  text: |
+    Dans un triangle $OAB$, on place $M$ sur $[OA]$ et $N$ sur $[OB]$.
+    
+    On sait que $OA = {{ OA }}$ cm, $OM = {{ OM }}$ cm, $OB = {{ OB }}$ cm et $ON = {{ ON }}$ cm.
+    
+    Les droites $(MN)$ et $(AB)$ sont-elles parallèles ?
+  figures: []
+
+answer:
+  text: |
+    **Réciproque de Thalès :**
+    
+    $\\frac{OM}{OA} = \\frac{ {{ OM }} }{ {{ OA }} } = {{ ratio1 }}$
+    
+    $\\frac{ON}{OB} = \\frac{ {{ ON }} }{ {{ OB }} } = {{ ratio2 }}$
+    
+    Les rapports sont égaux : $\\frac{OM}{OA} = \\frac{ON}{OB}$
+    
+    **Donc $(MN) \\parallel (AB)$**
+  figures: []

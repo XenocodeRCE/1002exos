@@ -1,0 +1,42 @@
+meta:
+  id: "angles_alternes_internes"
+  version: 1
+  name: "Angles alternes-internes"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["angles", "paralleles", "alternes_internes"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "angle"
+    type: "int"
+    strategy: "choice"
+    choices: [55, 60, 65, 70, 75]
+
+derived: []
+
+statement:
+  text: |
+    Les droites $d_1$ et $d_2$ sont parallèles, coupées par la sécante $\Delta$.
+    
+    Quel est l'angle marqué sur $d_2$ (angle alterne-interne) ?
+  figures:
+    - id: "par1"
+      type: "paralleles_secante"
+      data:
+        angle1: "{{ angle }}"
+        show_angle2: false
+
+answer:
+  text: |
+    Les angles alternes-internes sont égaux : \boxed{ {{ angle }}^\circ }
+  figures:
+    - id: "sol1"
+      type: "paralleles_secante"
+      data:
+        angle1: "{{ angle }}"
+        show_angle2: true

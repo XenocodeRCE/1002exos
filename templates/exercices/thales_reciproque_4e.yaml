@@ -1,0 +1,81 @@
+meta:
+  id: "thales_reciproque_4e"
+  version: 1
+  name: "Démontrer le parallélisme de deux droites (réciproque de Thalès)"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["Thalès", "réciproque", "parallélisme"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "AB"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 12, 15]
+
+  - name: "AM"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 5]
+
+  - name: "AC"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 9, 12]
+
+derived:
+  - name: "k"
+    formula: "2.5"
+    type: "float"
+
+  - name: "AN"
+    formula: "AC / k"
+    type: "float"
+
+  - name: "AN_arrondi"
+    formula: "round(AN, 1)"
+    type: "float"
+
+  - name: "ratio1"
+    formula: "AM / AB"
+    type: "float"
+
+  - name: "ratio2"
+    formula: "AN_arrondi / AC"
+    type: "float"
+
+  - name: "r1_str"
+    formula: "str(round(ratio1, 2)).replace('.', '{,}')"
+    type: "str"
+
+  - name: "r2_str"
+    formula: "str(round(ratio2, 2)).replace('.', '{,}')"
+    type: "str"
+
+  - name: "AN_str"
+    formula: "str(AN_arrondi).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Dans un triangle $ABC$, $M \in [AB]$ et $N \in [AC]$.
+    
+    On a : $AB = {{ AB }}$ cm, $AM = {{ AM }}$ cm, $AC = {{ AC }}$ cm, $AN = {{ AN_str }}$ cm.
+    
+    Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?
+  figures: []
+
+answer:
+  text: |
+    Calculons les rapports :
+    
+    $\dfrac{AM}{AB} = \dfrac{ {{ AM }} }{ {{ AB }} } = {{ r1_str }}$
+    
+    $\dfrac{AN}{AC} = \dfrac{ {{ AN_str }} }{ {{ AC }} } = {{ r2_str }}$
+    
+    Les rapports sont égaux, donc par la réciproque de Thalès, $(MN) \parallel (BC)$.
+  figures: []

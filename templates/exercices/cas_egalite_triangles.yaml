@@ -1,0 +1,51 @@
+meta:
+  id: "cas_egalite_triangles"
+  version: 1
+  name: "Utiliser les cas d'égalité pour démontrer"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["égalité de triangles", "démonstration"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "cote1"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 6, 7]
+
+  - name: "cote2"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 9, 10]
+
+  - name: "angle"
+    type: "int"
+    strategy: "choice"
+    choices: [60, 70, 75]
+
+derived: []
+
+statement:
+  text: |
+    Les triangles $ABC$ et $DEF$ vérifient :
+    - $AB = DE = {{ cote1 }}$ cm
+    - $AC = DF = {{ cote2 }}$ cm
+    - $\widehat{BAC} = \widehat{EDF} = {{ angle }}°$
+    
+    Peut-on affirmer que les triangles sont égaux ?
+  figures: []
+
+answer:
+  text: |
+    Cas d'égalité **côté-angle-côté** (CAC) :
+    
+    Deux triangles ayant deux côtés égaux et l'angle compris entre ces côtés égal sont égaux.
+    
+    Ici : $AB = DE$, $\widehat{BAC} = \widehat{EDF}$, $AC = DF$
+    
+    Les triangles $ABC$ et $DEF$ sont **égaux**.
+  figures: []

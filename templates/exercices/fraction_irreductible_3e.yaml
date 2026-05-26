@@ -1,0 +1,48 @@
+meta:
+  id: "fraction_irreductible_3e"
+  version: 1
+  name: "Rendre irréductible une fraction"
+  level: "3eme"
+  theme: "nombres"
+  tags: ["fraction", "irréductible", "PGCD"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "num"
+    type: "int"
+    strategy: "choice"
+    choices: [66, 140, 252, 420, 7140]
+
+  - name: "den"
+    type: "int"
+    strategy: "choice"
+    choices: [30, 340, 360, 630, 2310]
+
+derived:
+  - name: "pgcd"
+    formula: "helpers.pgcd(num, den)"
+    type: "int"
+
+  - name: "num_reduit"
+    formula: "num // pgcd"
+    type: "int"
+
+  - name: "den_reduit"
+    formula: "den // pgcd"
+    type: "int"
+
+statement:
+  text: |
+    Rendre irréductible la fraction $\frac{ {{ num }} }{ {{ den }} }$.
+  figures: []
+
+answer:
+  text: |
+    PGCD({{ num }}, {{ den }}) = {{ pgcd }}
+    
+    $\frac{ {{ num }} }{ {{ den }} } = \frac{ {{ num }} \div {{ pgcd }} }{ {{ den }} \div {{ pgcd }} } = \frac{ {{ num_reduit }} }{ {{ den_reduit }} }$
+  figures: []

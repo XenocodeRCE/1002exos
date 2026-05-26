@@ -1,0 +1,97 @@
+niveau: "4eme"
+themes:
+  - nom: "Nombres et calculs"
+    templates:
+      # A1. Puissances et racines
+      - puissance_de_10
+      - notation_scientifique
+      - prefixes_nano_giga
+      - carres_parfaits
+      - puissance_simplification
+      
+      # A2. Comparaison
+      - comparaison_notation_scientifique
+      - comparaison_fractions_4e
+      - encadrement_racine_carree
+      - ordres_de_grandeur
+      
+      # A3. Calcul exact ou approché
+      - produit_quotient_relatifs
+      - signe_expression
+      - calcul_fractions_4e
+      - inverse_calcul
+      - valeur_approchee_racine
+      - racine_carree_geometrie
+      
+      # A4. Divisibilité
+      - nombres_premiers_inf100
+      - decomposition_facteurs_premiers_4e
+      - fractions_egales_decomposition
+      - simplification_fraction_4e
+      - probleme_divisibilite_4e
+      
+      # A5. Calcul littéral
+      - identifier_structure_expression
+      - developper_simple_4e
+      - factoriser_simple_4e
+      - equivalence_programmes_calcul
+      - mise_en_equation
+      - tester_solution_equation
+      - equation_premier_degre
+
+  - nom: "Organisation et gestion de données, fonctions"
+    templates:
+      # B1. Statistiques
+      - lecture_diagramme_circulaire
+      - construction_diagramme_circulaire
+      - mediane_serie_4e
+      
+      # B2. Probabilités
+      - vocabulaire_probabilites
+      - evenement_contraire
+      - probabilite_equiproba_4e
+      - probabilite_formes_diverses
+      
+      # B3. Proportionnalité
+      - proportionnalite_graphique
+      - quatrieme_proportionnelle_4e
+      - formule_proportionnalite
+      - proportionnalite_geometrie_4e
+      
+      # B4. Fonctions
+      - formule_litterale_dependance
+      - representation_graphique_dependance
+      - lecture_graphique_4e
+
+  - nom: "Grandeurs et mesures"
+    templates:
+      - volume_pyramide
+      - volume_cone
+      - conversion_grandeurs_composees
+      - agrandissement_reduction_longueurs
+      - agrandissement_reduction_aires
+      - agrandissement_reduction_volumes
+      - translation_conservation
+
+  - nom: "Espace et géométrie"
+    templates:
+      - reperage_pave_droit
+      - perspective_cavaliere_cone
+      - patron_pyramide
+      - pythagore_direct
+      - pythagore_inverse
+      - pythagore_reciproque
+      - cosinus_calcul_angle
+      - cosinus_calcul_longueur
+      - thales_direct_4e
+      - thales_reciproque_4e
+      - cas_egalite_triangles
+      - translation_figure
+      - identifier_translations_pavage
+
+  - nom: "Algorithmique et programmation"
+    templates:
+      - scratch_polygone_variable
+      - scratch_evenement
+      - scratch_condition_boucle
+      - scratch_simulation_aleatoire

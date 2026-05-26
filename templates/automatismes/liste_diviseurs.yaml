@@ -1,0 +1,33 @@
+meta:
+  id: "liste_diviseurs"
+  version: 1
+  name: "Liste des diviseurs d'un nombre"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["diviseurs"]
+  duration_minutes: 3
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "n"
+    type: "int"
+    strategy: "choice"
+    choices: [24, 28, 36, 42, 48]
+
+derived:
+  - name: "diviseurs"
+    formula: "'1, 2, 3, 4, 6, 8, 12, 24' if n == 24 else ('1, 2, 4, 7, 14, 28' if n == 28 else ('1, 2, 3, 4, 6, 9, 12, 18, 36' if n == 36 else ('1, 2, 3, 6, 7, 14, 21, 42' if n == 42 else '1, 2, 3, 4, 6, 8, 12, 16, 24, 48')))"
+    type: "str"
+
+statement:
+  text: |
+    Dresser la liste de tous les diviseurs de {{ n }}.
+  figures: []
+
+answer:
+  text: |
+    Diviseurs de {{ n }} : {{ diviseurs }}
+  figures: []

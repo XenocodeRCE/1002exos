@@ -1,0 +1,36 @@
+meta:
+  id: "reconnaitre_proportionnalite"
+  version: 1
+  name: "Reconnaître une situation de proportionnalité"
+  level: "5eme"
+  theme: "proportionnalite"
+  tags: ["proportionnalite", "reconnaissance"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "situation"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+derived:
+  - name: "question"
+    formula: "'Le périmètre d\\'un carré est-il proportionnel à la longueur de son côté ?' if situation == 1 else ('L\\'aire d\\'un carré est-elle proportionnelle à la longueur de son côté ?' if situation == 2 else 'Le prix à payer pour des pommes est-il proportionnel à la masse achetée (prix au kilo constant) ?')"
+    type: "str"
+  - name: "reponse"
+    formula: "'\\\\textbf{OUI.} $P = 4 \\\\times c$ → coefficient 4 constant.' if situation == 1 else ('\\\\textbf{NON.} $A = c^2$ → rapport non constant (dépend de c).' if situation == 2 else '\\\\textbf{OUI.} Prix = prix/kg $\\\\times$ masse → coefficient constant.')"
+    type: "str"
+
+statement:
+  text: |
+    {{ question }}
+  figures: []
+
+answer:
+  text: |
+    {{ reponse }}
+  figures: []

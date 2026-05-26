@@ -1,0 +1,36 @@
+meta:
+  id: "forme_generale_multiples"
+  version: 1
+  name: "Forme générale d'un multiple / pair / impair"
+  level: "5eme"
+  theme: "calcul_litteral"
+  tags: ["multiple", "forme_generale", "pair", "impair"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "type"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+derived:
+  - name: "question"
+    formula: "'Écrire la forme générale d\\'un multiple de 3 ($n$ entier).' if type == 1 else ('Écrire la forme générale d\\'un nombre pair ($n$ entier).' if type == 2 else 'Écrire la forme générale d\\'un nombre impair ($n$ entier).')"
+    type: "str"
+  - name: "reponse"
+    formula: "'3n' if type == 1 else ('2n' if type == 2 else '2n + 1')"
+    type: "str"
+
+statement:
+  text: |
+    {{ question }}
+  figures: []
+
+answer:
+  text: |
+    \boxed{ {{ reponse }} }
+  figures: []

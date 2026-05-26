@@ -1,0 +1,36 @@
+meta:
+  id: "reconnaitre_solides"
+  version: 1
+  name: "Reconnaître et nommer des solides"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["solides", "vocabulaire"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "type"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3, 4]
+
+derived:
+  - name: "description"
+    formula: "'Un solide avec 6 faces carrées' if type == 1 else ('Un solide avec 2 bases circulaires et une surface latérale courbe' if type == 2 else ('Un solide avec 1 base circulaire et un sommet' if type == 3 else 'Un solide avec 8 sommets, 12 arêtes et 6 faces rectangulaires'))"
+    type: "str"
+  - name: "nom"
+    formula: "'Cube' if type == 1 else ('Cylindre' if type == 2 else ('Cône' if type == 3 else 'Pavé droit'))"
+    type: "str"
+
+statement:
+  text: |
+    Quel solide correspond à la description : {{ description }} ?
+  figures: []
+
+answer:
+  text: |
+    \boxed{ {{ nom }} }
+  figures: []

@@ -1,0 +1,65 @@
+meta:
+  id: "lecture_graphique_3e"
+  version: 1
+  name: "Lire image/antécédent sur un graphique"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["lecture graphique", "image", "antécédent"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "x_image"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3, 4]
+
+  - name: "y_recherche"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7, 9]
+
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [-1, 1, 2]
+
+derived:
+  - name: "image"
+    formula: "a * x_image + b"
+    type: "int"
+
+  - name: "antecedent"
+    formula: "round((y_recherche - b) / a, 1)"
+    type: "float"
+
+  - name: "antecedent_str"
+    formula: "str(antecedent).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Voici la représentation graphique d'une fonction affine $f$.
+    
+    Par lecture graphique :
+    
+    1. Déterminer l'image de {{ x_image }}.
+    2. Déterminer un antécédent de {{ y_recherche }}.
+  figures: []
+
+answer:
+  text: |
+    1. **Image de {{ x_image }} :** On lit $f({{ x_image }}) = {{ image }}$
+    
+    2. **Antécédent de {{ y_recherche }} :** On lit $f({{ antecedent_str }}) = {{ y_recherche }}$
+    
+    Donc {{ antecedent_str }} est un antécédent de {{ y_recherche }}.
+  figures: []

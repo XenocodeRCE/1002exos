@@ -1,0 +1,64 @@
+meta:
+  id: "probleme_fractions_3e"
+  version: 1
+  name: "Problème avec calcul fractionnaire"
+  level: "3eme"
+  theme: "nombres"
+  tags: ["fractions", "problème"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "hauteur_initiale"
+    type: "int"
+    strategy: "choice"
+    choices: [120, 160, 200, 240]
+
+  - name: "num_fraction"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "den_fraction"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+  - name: "n_rebonds"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+derived:
+  - name: "fraction_str"
+    formula: "f'\\\\frac{{{num_fraction}}}{{{den_fraction}}}'"
+    type: "str"
+
+  - name: "hauteur_rebond1"
+    formula: "round(hauteur_initiale * num_fraction / den_fraction, 2)"
+    type: "float"
+
+  - name: "hauteur_finale"
+    formula: "round(hauteur_initiale * (num_fraction / den_fraction) ** n_rebonds, 2)"
+    type: "float"
+
+statement:
+  text: |
+    Une balle rebondit à chaque fois aux ${{ fraction_str }}$ de la hauteur précédente.
+    
+    Elle est lancée d'une hauteur de ${{ hauteur_initiale }}$ cm.
+    
+    Quelle est la hauteur atteinte au {{ n_rebonds }} {{ "e" if n_rebonds >= 2 else "er" }} rebond ?
+  figures: []
+
+answer:
+  text: |
+    Calcul :
+    
+    ${{ hauteur_initiale }} \\times \\left({{ fraction_str }}\\right)^{{ n_rebonds }} = {{ hauteur_initiale }} \\times {{ fraction_str }} \\times {{ fraction_str }} {{ " \\times " + fraction_str if n_rebonds >= 3 else "" }} {{ " \\times " + fraction_str if n_rebonds == 4 else "" }}$
+    
+    Hauteur au {{ n_rebonds }} {{ "e" if n_rebonds >= 2 else "er" }} rebond : $\\approx {{ hauteur_finale }}$ cm
+  figures: []

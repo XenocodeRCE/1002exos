@@ -1,0 +1,50 @@
+meta:
+  id: "agrandissement_reduction_volumes"
+  version: 1
+  name: "Calculer volumes après agrandissement/réduction"
+  level: "4eme"
+  theme: "grandeurs"
+  tags: ["agrandissement", "réduction", "volumes"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3]
+
+  - name: "volume_initial"
+    type: "int"
+    strategy: "choice"
+    choices: [24, 27, 54, 81]
+
+derived:
+  - name: "volume_nouveau"
+    formula: "volume_initial // (k * k * k)"
+    type: "int"
+
+  - name: "multiplicateur"
+    formula: "k * k * k"
+    type: "int"
+
+statement:
+  text: |
+    Un pavé droit a un volume de {{ volume_initial }} cm³.
+    
+    On applique une réduction de rapport $\dfrac{1}{ {{ k }} }$.
+    
+    Quel est le nouveau volume ?
+  figures: []
+
+answer:
+  text: |
+    Lors d'une réduction de rapport $k$, le volume est multiplié par $k^3$.
+    
+    Ici, $k = \dfrac{1}{ {{ k }} }$, donc le volume est multiplié par $\dfrac{1}{ {{ multiplicateur }} }$.
+    
+    Nouveau volume : $\dfrac{ {{ volume_initial }} }{ {{ multiplicateur }} } = {{ volume_nouveau }}$ cm³
+  figures: []

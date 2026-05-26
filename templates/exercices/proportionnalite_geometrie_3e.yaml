@@ -1,0 +1,57 @@
+meta:
+  id: "proportionnalite_geometrie_3e"
+  version: 1
+  name: "Calculer longueurs (Thalès, triangles semblables, homothétie)"
+  level: "3eme"
+  theme: "proportionnalite"
+  tags: ["Thalès", "proportionnalité"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "AB"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 10, 12]
+
+  - name: "AM"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+  - name: "MN"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+derived:
+  - name: "k"
+    formula: "round(AB / AM, 2)"
+    type: "float"
+
+  - name: "BC"
+    formula: "round(MN * k, 1)"
+    type: "float"
+
+statement:
+  text: |
+    Dans un triangle $ABC$, on place un point $M$ sur $[AB]$ et un point $N$ sur $[AC]$ tels que $(MN) \\parallel (BC)$.
+    
+    On sait que $AB = {{ AB }}$ cm, $AM = {{ AM }}$ cm et $MN = {{ MN }}$ cm.
+    
+    Calculer $BC$.
+  figures: []
+
+answer:
+  text: |
+    **Théorème de Thalès :**
+    
+    $\\frac{AM}{AB} = \\frac{MN}{BC}$
+    
+    $\\frac{ {{ AM }} }{ {{ AB }} } = \\frac{ {{ MN }} }{BC}$
+    
+    $BC = \\frac{ {{ MN }} \\times {{ AB }} }{ {{ AM }} } = \\frac{ {{ MN * AB }} }{ {{ AM }} } = {{ BC }}$ cm
+  figures: []

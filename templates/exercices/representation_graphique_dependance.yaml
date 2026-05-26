@@ -1,0 +1,68 @@
+meta:
+  id: "representation_graphique_dependance"
+  version: 1
+  name: "Construire un graphique à partir d'un tableau/formule"
+  level: "4eme"
+  theme: "fonctions"
+  tags: ["graphique", "représentation", "fonction"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+derived:
+  - name: "x1"
+    formula: "0"
+    type: "int"
+
+  - name: "y1"
+    formula: "b"
+    type: "int"
+
+  - name: "x2"
+    formula: "2"
+    type: "int"
+
+  - name: "y2"
+    formula: "a * x2 + b"
+    type: "int"
+
+  - name: "x3"
+    formula: "4"
+    type: "int"
+
+  - name: "y3"
+    formula: "a * x3 + b"
+    type: "int"
+
+statement:
+  text: |
+    La fonction $f$ est définie par $f(x) = {{ a }}x + {{ b }}$.
+    
+    Construire le graphique de $f$ pour $x \in [0, 5]$.
+    
+    (Calculer d'abord quelques valeurs : $f(0)$, $f(2)$, $f(4)$)
+  figures: []
+
+answer:
+  text: |
+    Tableau de valeurs :
+    
+    | $x$ | {{ x1 }} | {{ x2 }} | {{ x3 }} |
+    |---|---|---|---|
+    | $f(x)$ | {{ y1 }} | {{ y2 }} | {{ y3 }} |
+    
+    Placer les points $({{ x1 }}, {{ y1 }})$, $({{ x2 }}, {{ y2 }})$, $({{ x3 }}, {{ y3 }})$ et tracer la droite.
+  figures: []

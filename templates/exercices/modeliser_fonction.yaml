@@ -1,0 +1,58 @@
+meta:
+  id: "modeliser_fonction"
+  version: 1
+  name: "Exprimer une situation par une fonction"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["modélisation", "fonction"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "perimetre"
+    type: "int"
+    strategy: "choice"
+    choices: [24, 30, 36, 40]
+
+  - name: "type_probleme"
+    type: "str"
+    strategy: "choice"
+    choices: ["aire_rectangle", "aire_triangle"]
+
+derived:
+  - name: "demi_perimetre"
+    formula: "perimetre // 2"
+    type: "int"
+
+  - name: "enonce"
+    formula: "f'Un rectangle a un périmètre de {perimetre} cm. Exprimer son aire $A$ en fonction de sa longueur $x$.' if type_probleme == 'aire_rectangle' else f'Un triangle isocèle a un périmètre de {perimetre} cm. La base mesure $x$ cm. Exprimer son aire $A$ en fonction de $x$ (on note $h$ la hauteur).'"
+    type: "str"
+
+  - name: "largeur"
+    formula: "f'{demi_perimetre} - x'"
+    type: "str"
+
+  - name: "expression_aire"
+    formula: "f'A(x) = x({demi_perimetre} - x) = {demi_perimetre}x - x^2' if type_probleme == 'aire_rectangle' else 'A(x) = \\\\frac{1}{2} \\\\times x \\\\times h'"
+    type: "str"
+
+statement:
+  text: |
+    {{ enonce }}
+  figures: []
+
+answer:
+  text: |
+    {{ "**Rectangle :**" if type_probleme == "aire_rectangle" else "**Triangle isocèle :**" }}
+    
+    {{ "Périmètre = $2(L + l) = " ~ perimetre ~ "$" if type_probleme == "aire_rectangle" else "Périmètre = $x + 2c = " ~ perimetre ~ "$ (où $c$ est la longueur des côtés égaux)" }}
+    
+    {{ "Donc $l = " ~ largeur ~ "$" if type_probleme == "aire_rectangle" else "Donc $c = \\\\frac{" ~ perimetre ~ " - x}{2}$" }}
+    
+    **Aire :**
+    
+    ${{ expression_aire }}$
+  figures: []

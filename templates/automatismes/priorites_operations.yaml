@@ -1,0 +1,74 @@
+meta:
+  id: "priorites_operations"
+  version: 1
+  name: "Calculer en respectant les priorités opératoires"
+  level: "5eme"
+  theme: "calcul"
+  tags: ["priorites", "operations"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 12
+
+  - name: "b"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 8
+
+  - name: "c"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 6
+
+  - name: "d"
+    type: "int"
+    strategy: "range"
+    min: 1
+    max: 5
+
+derived:
+  - name: "res1"
+    formula: "a + b * c"
+    type: "int"
+
+  - name: "res2"
+    formula: "a - (b + d)"
+    type: "int"
+
+  - name: "prod"
+    formula: "(b + c) * d"
+    type: "int"
+
+  - name: "res3"
+    formula: "prod - a"
+    type: "int"
+
+statement:
+  text: |
+    Calculer en respectant les priorités opératoires :
+    
+    a) ${{ a }} + {{ b }} \times {{ c }}$
+    
+    b) ${{ a }} - ({{ b }} + {{ d }})$
+    
+    c) $({{ b }} + {{ c }}) \times {{ d }} - {{ a }}$
+  figures: []
+
+answer:
+  text: |
+    a) ${{ a }} + {{ b }} \times {{ c }} = {{ a }} + {{ b * c }} = \boxed{ {{ res1 }} }$
+    
+    b) ${{ a }} - ({{ b }} + {{ d }}) = {{ a }} - {{ b + d }} = \boxed{ {{ res2 }} }$
+    
+    c) $({{ b }} + {{ c }}) \times {{ d }} - {{ a }} = {{ b + c }} \times {{ d }} - {{ a }} = {{ prod }} - {{ a }} = \boxed{ {{ res3 }} }$
+  figures: []

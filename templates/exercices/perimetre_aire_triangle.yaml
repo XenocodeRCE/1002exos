@@ -1,0 +1,56 @@
+meta:
+  id: "perimetre_aire_triangle"
+  version: 1
+  name: "Périmètre et aire d'un triangle"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["triangle", "perimetre", "aire"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "base"
+    type: "int"
+    strategy: "range"
+    min: 5
+    max: 10
+  - name: "hauteur"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 7
+  - name: "cote1"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 8
+  - name: "cote2"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 8
+
+derived:
+  - name: "perimetre"
+    formula: "base + cote1 + cote2"
+    type: "int"
+  - name: "aire"
+    formula: "base * hauteur / 2"
+    type: "float"
+
+statement:
+  text: |
+    Un triangle a pour base {{ base }} cm, hauteur {{ hauteur }} cm, et côtés {{ cote1 }} cm et {{ cote2 }} cm.
+    
+    Calculer son périmètre et son aire.
+  figures: []
+
+answer:
+  text: |
+    Périmètre : $P = {{ base }} + {{ cote1 }} + {{ cote2 }} = \boxed{ {{ perimetre }} \text{ cm}}$
+    
+    Aire : $A = \dfrac{ \text{base} \times \text{hauteur} }{2} = \dfrac{ {{ base }} \times {{ hauteur }} }{2} = \boxed{ {{ aire }} \text{ cm}^2}$
+  figures: []

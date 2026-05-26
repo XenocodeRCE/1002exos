@@ -1,0 +1,38 @@
+meta:
+  id: "perimetre_aire_disque"
+  version: 1
+  name: "Périmètre et aire d'un disque"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["disque", "cercle", "perimetre", "aire"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "rayon"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 6, 7]
+
+derived:
+  - name: "perimetre_expr"
+    formula: "2 * rayon"
+    type: "int"
+  - name: "aire_expr"
+    formula: "rayon * rayon"
+    type: "int"
+
+statement:
+  text: |
+    Calculer le périmètre et l'aire d'un disque de rayon {{ rayon }} cm. (Donner les expressions exactes avec $\pi$.)
+  figures: []
+
+answer:
+  text: |
+    Périmètre : $P = 2\pi r = 2\pi \times {{ rayon }} = \boxed{ {{ perimetre_expr }}\pi \text{ cm}}$
+    
+    Aire : $A = \pi r^2 = \pi \times {{ rayon }}^2 = \boxed{ {{ aire_expr }}\pi \text{ cm}^2}$
+  figures: []

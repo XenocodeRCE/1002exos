@@ -1,0 +1,45 @@
+meta:
+  id: "somme_angles_triangle"
+  version: 1
+  name: "Calculer le troisième angle d'un triangle"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["triangle", "angles", "somme"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "angle1"
+    type: "int"
+    strategy: "choice"
+    choices: [40, 50, 60, 70, 80]
+  - name: "angle2"
+    type: "int"
+    strategy: "range"
+    min: 30
+    max: 70
+    constraints:
+      - expr: "angle1 + angle2 < 180"
+        reason: "La somme des deux premiers angles doit être < 180°"
+
+derived:
+  - name: "angle3"
+    formula: "180 - angle1 - angle2"
+    type: "int"
+
+statement:
+  text: |
+    Dans un triangle, deux angles mesurent ${{ angle1 }}^\circ$ et ${{ angle2 }}^\circ$.
+    
+    Calculer la mesure du troisième angle.
+  figures: []
+
+answer:
+  text: |
+    La somme des angles d'un triangle vaut $180^\circ$.
+    
+    $180^\circ - {{ angle1 }}^\circ - {{ angle2 }}^\circ = \boxed{ {{ angle3 }}^\circ }$
+  figures: []

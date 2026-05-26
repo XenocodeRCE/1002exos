@@ -1,0 +1,40 @@
+meta:
+  id: "solides_sections_planes"
+  version: 1
+  name: "Tracer un solide et faire apparaître une section"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["section plane", "solide"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "solide"
+    type: "str"
+    strategy: "choice"
+    choices: ["cylindre", "cone", "pyramide"]
+
+  - name: "type_section"
+    type: "str"
+    strategy: "choice"
+    choices: ["parallele_base", "oblique"]
+
+derived:
+  - name: "forme_section"
+    formula: "('cercle' if type_section == 'parallele_base' else 'ellipse') if solide == 'cylindre' else (('cercle' if type_section == 'parallele_base' else 'ellipse') if solide == 'cone' else ('carré' if type_section == 'parallele_base' else 'quadrilatère'))"
+    type: "str"
+
+statement:
+  text: |
+    Décrire la section d'un {{ solide }} par un plan {{ "parallèle à la base" if type_section == "parallele_base" else "oblique" }}.
+  figures: []
+
+answer:
+  text: |
+    **Section d'un {{ solide }} :**
+    
+    Plan {{ "parallèle à la base" if type_section == "parallele_base" else "oblique" }} → section en forme de **{{ forme_section }}**
+  figures: []

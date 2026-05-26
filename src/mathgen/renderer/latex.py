@@ -10,6 +10,7 @@ The document uses a minimal preamble compatible with both pdflatex and lualatex.
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -34,6 +35,7 @@ _PREAMBLE = r"""\documentclass[12pt,a4paper]{article}
 \usepackage{mdframed}
 \usepackage{fancyhdr}
 \geometry{margin=2cm}
+\setlength{\headheight}{15pt}
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -108,10 +110,11 @@ def _render_subject(assembled: "AssembledExam") -> str:
         for inst in part.exercises:
             pts_label = ""
             # Try to retrieve template points from engine context — not stored; skip.
+            statement = _normalize_rendered_text(inst.rendered_statement.strip())
             parts_tex += (
                 f"\\medskip\n"
                 f"\\textbf{{Question {ex_number}.}} "
-                + inst.rendered_statement.strip()
+                + statement
                 + "\n\n"
             )
             ex_number += 1
@@ -126,9 +129,10 @@ def _render_answers(assembled: "AssembledExam") -> str:
     for part in assembled.parts:
         parts_tex += f"\\subsection*{{{_escape(part.meta.name)}}}\n"
         for inst in part.exercises:
+            answer = _normalize_rendered_text(inst.rendered_answer.strip())
             parts_tex += (
                 f"\\textbf{{Question {ex_number}.}} "
-                + inst.rendered_answer.strip()
+                + answer
                 + "\n\n"
             )
             ex_number += 1
@@ -172,3 +176,15 @@ def _escape(text: str) -> str:
     for ch in text:
         result.append(_LATEX_SPECIAL.get(ch, ch))
     return "".join(result)
+
+
+def _normalize_rendered_text(text: str) -> str:
+    """Normalize rendered template text before inserting it into LaTeX.
+
+    - Convert Markdown bold markers (``**...**``) to ``\textbf{...}``.
+    - Fix doubled backslashes before LaTeX commands (``\\frac`` -> ``\frac``).
+    """
+    normalized = text
+    normalized = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", normalized)
+    normalized = re.sub(r"\\\\([A-Za-z]+)", r"\\\1", normalized)
+    return normalized

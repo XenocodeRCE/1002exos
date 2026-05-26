@@ -1,0 +1,43 @@
+meta:
+  id: "equation_x2_egal_a"
+  version: 1
+  name: "Résoudre x²=a"
+  level: "3eme"
+  theme: "calcul litteral"
+  tags: ["équation", "carré"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [13, 17, 20, 29, 37, 41]
+
+derived:
+  - name: "racine"
+    formula: "f'\\\\sqrt{{{a}}}'"
+    type: "str"
+
+  - name: "valeur_approchee"
+    formula: "round(a ** 0.5, 2)"
+    type: "float"
+
+statement:
+  text: |
+    Résoudre l'équation : $x^2 = {{ a }}$
+  figures: []
+
+answer:
+  text: |
+    $x^2 = {{ a }}$
+    
+    $x = {{ racine }}$ ou $x = -{{ racine }}$
+    
+    $S = \\{-{{ racine }} ; {{ racine }}\\}$
+    
+    (Valeurs approchées : $\\pm {{ valeur_approchee }}$)
+  figures: []

@@ -1,0 +1,56 @@
+meta:
+  id: "pythagore_inverse"
+  version: 1
+  name: "Calculer un côté de l'angle droit avec Pythagore"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["Pythagore", "triangle rectangle"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "hypotenuse"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 13, 17, 25]
+
+  - name: "cote_connu"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 6, 8, 12, 15]
+
+derived:
+  - name: "cote_carre"
+    formula: "hypotenuse * hypotenuse - cote_connu * cote_connu"
+    type: "int"
+
+  - name: "cote_recherche"
+    formula: "cote_carre ** 0.5"
+    type: "float"
+
+  - name: "cote_arrondi"
+    formula: "round(cote_recherche, 1)"
+    type: "float"
+
+  - name: "cote_str"
+    formula: "str(cote_arrondi).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Dans un triangle rectangle, l'hypoténuse mesure {{ hypotenuse }} cm et un côté de l'angle droit mesure {{ cote_connu }} cm.
+    
+    Calculer la longueur de l'autre côté de l'angle droit.
+  figures: []
+
+answer:
+  text: |
+    Pythagore : $c^2 = a^2 - b^2$
+    
+    $c^2 = {{ hypotenuse }}^2 - {{ cote_connu }}^2 = {{ hypotenuse * hypotenuse }} - {{ cote_connu * cote_connu }} = {{ cote_carre }}$
+    
+    $c = \sqrt{ {{ cote_carre }} } \approx {{ cote_str }}$ cm
+  figures: []

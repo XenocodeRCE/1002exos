@@ -1,0 +1,55 @@
+meta:
+  id: "ecriture_decimale_fractionnaire"
+  version: 1
+  name: "Passer d'une écriture décimale à une écriture fractionnaire"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["fraction", "decimal", "ecriture"]
+  duration_minutes: 3
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "entier"
+    type: "int"
+    strategy: "range"
+    min: 1
+    max: 5
+
+  - name: "part_10"
+    type: "int"
+    strategy: "range"
+    min: 0
+    max: 9
+
+  - name: "part_100"
+    type: "int"
+    strategy: "range"
+    min: 1
+    max: 9
+
+derived:
+  - name: "decimal"
+    formula: "entier + part_10/10 + part_100/100"
+    type: "float"
+
+  - name: "num"
+    formula: "entier * 100 + part_10 * 10 + part_100"
+    type: "int"
+
+statement:
+  text: |
+    Exprimer sous forme décimale :
+    ${{ entier }} + \dfrac{ {{ part_10 }} }{10} + \dfrac{ {{ part_100 }} }{100}$
+  figures: []
+
+answer:
+  text: |
+    ${{ entier }} + \dfrac{ {{ part_10 }} }{10} + \dfrac{ {{ part_100 }} }{100}
+    = {{ entier }} + {{ "%.1f" | format(part_10/10) }} + {{ "%.2f" | format(part_100/100) }}
+    = \boxed{ {{ "%.2f" | format(decimal) }} }$
+
+    \textit{Forme fractionnaire :} $\dfrac{ {{ num }} }{100}$
+  figures: []

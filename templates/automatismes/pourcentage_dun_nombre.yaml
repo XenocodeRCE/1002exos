@@ -1,0 +1,41 @@
+meta:
+  id: "pourcentage_dun_nombre"
+  version: 1
+  name: "Calculer un pourcentage d'un nombre"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["pourcentage", "calcul"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "pct"
+    type: "int"
+    description: "Pourcentage entier"
+    strategy: "choice"
+    choices: [10, 20, 25, 30, 40, 50]
+
+  - name: "nombre"
+    type: "int"
+    description: "Nombre de référence"
+    strategy: "choice"
+    choices: [50, 60, 80, 100, 120, 150, 200]
+
+derived:
+  - name: "resultat"
+    formula: "nombre * pct / 100"
+    type: "float"
+
+statement:
+  text: |
+    Calculer {{ pct }}~\% de {{ nombre }} €.
+  figures: []
+
+answer:
+  text: |
+    ${{ pct }}\,\% \text{ de } {{ nombre }} = \dfrac{ {{ pct }} }{100} \times {{ nombre }}
+    = \boxed{ {{ "%.2f" | format(resultat) }} \text{ €}}$
+  figures: []

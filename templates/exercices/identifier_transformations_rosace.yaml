@@ -1,0 +1,43 @@
+meta:
+  id: "identifier_transformations_rosace"
+  version: 1
+  name: "Décrire les transformations d'une rosace"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["transformation", "rosace", "symétrie", "rotation"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "n_branches"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 8]
+
+derived:
+  - name: "angle_rotation"
+    formula: "360 // n_branches"
+    type: "int"
+
+  - name: "n_axes"
+    formula: "n_branches"
+    type: "int"
+
+statement:
+  text: |
+    Une rosace possède {{ n_branches }} branches identiques régulièrement réparties.
+    
+    Quelles sont les transformations qui laissent cette rosace globalement invariante ?
+  figures: []
+
+answer:
+  text: |
+    Transformations de la rosace à {{ n_branches }} branches :
+    
+    Rotations : de centre O et d'angles {{ angle_rotation }}°, {{ 2 * angle_rotation }}°, ..., {{ (n_branches - 1) * angle_rotation }}°
+    
+    Symétries axiales : {{ n_axes }} axes de symétrie passant par le centre
+  figures: []

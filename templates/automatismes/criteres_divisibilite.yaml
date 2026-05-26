@@ -1,0 +1,82 @@
+meta:
+  id: "criteres_divisibilite"
+  version: 1
+  name: "Critères de divisibilité"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["divisibilite", "criteres"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "n"
+    type: "int"
+    strategy: "choice"
+    choices: [360, 450, 456, 540, 630]
+
+derived:
+  - name: "div2"
+    formula: "1 if n % 2 == 0 else 0"
+    type: "int"
+  - name: "div3"
+    formula: "1 if n % 3 == 0 else 0"
+    type: "int"
+  - name: "div5"
+    formula: "1 if n % 5 == 0 else 0"
+    type: "int"
+  - name: "div9"
+    formula: "1 if n % 9 == 0 else 0"
+    type: "int"
+  - name: "div10"
+    formula: "1 if n % 10 == 0 else 0"
+    type: "int"
+
+derived:
+  - name: "div2"
+    formula: "1 if n % 2 == 0 else 0"
+    type: "int"
+  - name: "div3"
+    formula: "1 if n % 3 == 0 else 0"
+    type: "int"
+  - name: "div5"
+    formula: "1 if n % 5 == 0 else 0"
+    type: "int"
+  - name: "div9"
+    formula: "1 if n % 9 == 0 else 0"
+    type: "int"
+  - name: "div10"
+    formula: "1 if n % 10 == 0 else 0"
+    type: "int"
+  - name: "sym2"
+    formula: "'$\\\\checkmark$' if div2 else '$\\\\boldsymbol{\\\\times}$'"
+    type: "str"
+  - name: "sym3"
+    formula: "'$\\\\checkmark$' if div3 else '$\\\\boldsymbol{\\\\times}$'"
+    type: "str"
+  - name: "sym5"
+    formula: "'$\\\\checkmark$' if div5 else '$\\\\boldsymbol{\\\\times}$'"
+    type: "str"
+  - name: "sym9"
+    formula: "'$\\\\checkmark$' if div9 else '$\\\\boldsymbol{\\\\times}$'"
+    type: "str"
+  - name: "sym10"
+    formula: "'$\\\\checkmark$' if div10 else '$\\\\boldsymbol{\\\\times}$'"
+    type: "str"
+
+statement:
+  text: |
+    Parmi 2, 3, 5, 9, 10, quels sont les diviseurs de {{ n }} ?
+  figures: []
+
+answer:
+  text: |
+    Critères de divisibilité :
+    - Par 2 (chiffre des unités pair) : {{ sym2 }}
+    - Par 3 (somme des chiffres multiple de 3) : {{ sym3 }}
+    - Par 5 (se termine par 0 ou 5) : {{ sym5 }}
+    - Par 9 (somme des chiffres multiple de 9) : {{ sym9 }}
+    - Par 10 (se termine par 0) : {{ sym10 }}
+  figures: []

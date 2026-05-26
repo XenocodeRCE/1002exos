@@ -1,0 +1,103 @@
+meta:
+  id: "volume_assemblage_3e"
+  version: 1
+  name: "Volume d'assemblages (cylindre + demi-boule, boîte + boules)"
+  level: "3eme"
+  theme: "grandeurs"
+  tags: ["volume", "assemblage"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "rayon"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 6]
+
+  - name: "hauteur_cylindre"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 12, 15, 18]
+
+  - name: "type_assemblage"
+    type: "str"
+    strategy: "choice"
+    choices: ["cylindre_demi_boule", "boite_boules"]
+
+derived:
+  - name: "volume_cylindre"
+    formula: "round(3.14159 * rayon ** 2 * hauteur_cylindre, 2)"
+    type: "float"
+
+  - name: "volume_demi_boule"
+    formula: "round(2 * 3.14159 * rayon ** 3 / 3, 2)"
+    type: "float"
+
+  - name: "volume_total"
+    formula: "round(volume_cylindre + volume_demi_boule, 2)"
+    type: "float"
+
+  - name: "volume_une_boule"
+    formula: "round(4 * 3.14159 * rayon ** 3 / 3, 2)"
+    type: "float"
+
+  - name: "volume_toutes_boules"
+    formula: "round(rayon * volume_une_boule, 2)"
+    type: "float"
+
+  - name: "enonce"
+    formula: "f'Un solide est formé d\\'un cylindre de rayon {rayon} cm et de hauteur {hauteur_cylindre} cm, surmonté d\\'une demi-boule de même rayon.' if type_assemblage == 'cylindre_demi_boule' else f'Une boîte cubique de côté {hauteur_cylindre} cm contient {rayon} boules de rayon {rayon} cm.'"
+    type: "str"
+
+  - name: "titre1"
+    formula: "'**Volume du cylindre :**' if type_assemblage == 'cylindre_demi_boule' else '**Volume d\\'une boule :**'"
+    type: "str"
+
+  - name: "indice1"
+    formula: "'cylindre' if type_assemblage == 'cylindre_demi_boule' else 'boule'"
+    type: "str"
+
+  - name: "calcul1"
+    formula: "f'\\\\\\\\pi r^2 h = \\\\\\\\pi \\\\\\\\times {rayon}^2 \\\\\\\\times {hauteur_cylindre} \\\\\\\\approx {volume_cylindre}' if type_assemblage == 'cylindre_demi_boule' else f'\\\\\\\\frac{{4}}{{3}}\\\\\\\\pi r^3 \\\\\\\\approx {volume_une_boule}'"
+    type: "str"
+
+  - name: "titre2"
+    formula: "'**Volume de la demi-boule :**' if type_assemblage == 'cylindre_demi_boule' else f'**Volume total des {rayon} boules :**'"
+    type: "str"
+
+  - name: "indice2"
+    formula: "'demi' if type_assemblage == 'cylindre_demi_boule' else 'total'"
+    type: "str"
+
+  - name: "calcul2"
+    formula: "f'\\\\\\\\frac{{1}}{{2}} \\\\\\\\times \\\\\\\\frac{{4}}{{3}}\\\\\\\\pi r^3 \\\\\\\\approx {volume_demi_boule}' if type_assemblage == 'cylindre_demi_boule' else f'{rayon} \\\\\\\\times {volume_une_boule} \\\\\\\\approx {volume_toutes_boules}'"
+    type: "str"
+
+  - name: "resultat_final"
+    formula: "volume_total if type_assemblage == 'cylindre_demi_boule' else volume_toutes_boules"
+    type: "float"
+
+statement:
+  text: |
+    {{ enonce }}
+    
+    Calculer le volume {{ "du solide" if type_assemblage == "cylindre_demi_boule" else "occupé par les boules" }}.
+  figures: []
+
+answer:
+  text: |
+    {{ titre1 }}
+    
+    $V_{ {{ indice1 }} } = {{ calcul1 }}$ cm³
+    
+    {{ titre2 }}
+    
+    $V_{ {{ indice2 }} } = {{ calcul2 }}$ cm³
+    
+    {{ "**Volume total :**" if type_assemblage == "cylindre_demi_boule" else "" }}
+    
+    {{ "$V_{ total } = " ~ resultat_final ~ "$ cm³" if type_assemblage == "cylindre_demi_boule" else "" }}
+  figures: []

@@ -1,0 +1,48 @@
+meta:
+  id: "perimetre_aire_rectangle"
+  version: 1
+  name: "Périmètre et aire d'un rectangle"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["perimetre", "aire", "rectangle"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "L"
+    type: "int"
+    strategy: "range"
+    min: 5
+    max: 12
+  - name: "l"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 8
+    constraints:
+      - expr: "l < L"
+        reason: "Largeur < Longueur"
+
+derived:
+  - name: "perimetre"
+    formula: "2 * (L + l)"
+    type: "int"
+  - name: "aire"
+    formula: "L * l"
+    type: "int"
+
+statement:
+  text: |
+    Un rectangle a pour dimensions {{ L }} cm et {{ l }} cm.
+    Calculer son périmètre et son aire.
+  figures: []
+
+answer:
+  text: |
+    Périmètre : $P = 2 \times (L + l) = 2 \times ({{ L }} + {{ l }}) = \boxed{ {{ perimetre }} \text{ cm}}$
+    
+    Aire : $A = L \times l = {{ L }} \times {{ l }} = \boxed{ {{ aire }} \text{ cm}^2}$
+  figures: []

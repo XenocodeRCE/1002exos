@@ -1,0 +1,56 @@
+meta:
+  id: "vocabulaire_probabilites"
+  version: 1
+  name: "Identifier issues, événements, certain, impossible, contraire"
+  level: "4eme"
+  theme: "probabilites"
+  tags: ["vocabulaire", "événement", "issue"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "n_rouges"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+  - name: "n_bleues"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+  - name: "n_vertes"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+derived:
+  - name: "total"
+    formula: "n_rouges + n_bleues + n_vertes"
+    type: "int"
+
+statement:
+  text: |
+    Une urne contient {{ n_rouges }} boule(s) rouge(s), {{ n_bleues }} boule(s) bleue(s), {{ n_vertes }} boule(s) verte(s).
+    
+    On tire une boule au hasard.
+    
+    1. Combien d'issues possibles ?
+    2. Donner un événement certain.
+    3. Donner un événement impossible.
+    4. Quel est l'événement contraire de « obtenir une boule rouge » ?
+  figures: []
+
+answer:
+  text: |
+    1. Issues possibles : **{{ total }}** (chaque boule est une issue)
+    
+    2. Événement certain : « obtenir une boule rouge, bleue ou verte »
+    
+    3. Événement impossible : « obtenir une boule noire »
+    
+    4. Contraire de « rouge » : « obtenir une boule bleue ou verte »
+  figures: []

@@ -1,0 +1,67 @@
+meta:
+  id: "proportionnalite_geometrie_4e"
+  version: 1
+  name: "Calculer une longueur (Thalès, agrandissement-réduction)"
+  level: "4eme"
+  theme: "proportionnalite"
+  tags: ["proportionnalité", "Thalès", "géométrie"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "AB"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 8]
+
+  - name: "AM"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "MN"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+derived:
+  - name: "k"
+    formula: "AB / AM"
+    type: "float"
+
+  - name: "BC"
+    formula: "k * MN"
+    type: "float"
+
+  - name: "BC_arrondi"
+    formula: "round(BC, 1)"
+    type: "float"
+
+  - name: "k_str"
+    formula: "str(k).replace('.', '{,}')"
+    type: "str"
+
+  - name: "BC_str"
+    formula: "str(BC_arrondi).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Dans un triangle $ABC$, $M$ est sur $[AB]$ et $N$ sur $[AC]$ avec $(MN) \parallel (BC)$.
+    
+    Données : $AB = {{ AB }}$ cm, $AM = {{ AM }}$ cm, $MN = {{ MN }}$ cm.
+    
+    Calculer $BC$.
+  figures: []
+
+answer:
+  text: |
+    Théorème de Thalès : $\dfrac{AB}{AM} = \dfrac{BC}{MN}$
+    
+    $\dfrac{ {{ AB }} }{ {{ AM }} } = \dfrac{BC}{ {{ MN }} }$
+    
+    $BC = \dfrac{ {{ AB }} \times {{ MN }} }{ {{ AM }} } = {{ BC_str }}$ cm
+  figures: []

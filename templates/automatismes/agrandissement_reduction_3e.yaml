@@ -1,0 +1,55 @@
+meta:
+  id: "agrandissement_reduction_3e"
+  version: 1
+  name: "Effet d'une homothétie de rapport k sur longueurs/aires/volumes"
+  level: "3eme"
+  theme: "grandeurs"
+  tags: ["homothétie", "agrandissement", "réduction"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "grandeur_initiale"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 10, 12, 15, 20]
+
+  - name: "type_grandeur"
+    type: "str"
+    strategy: "choice"
+    choices: ["longueur", "aire", "volume"]
+
+derived:
+  - name: "coefficient"
+    formula: "k if type_grandeur == 'longueur' else (k * k if type_grandeur == 'aire' else k * k * k)"
+    type: "int"
+
+  - name: "grandeur_finale"
+    formula: "grandeur_initiale * coefficient"
+    type: "int"
+
+statement:
+  text: |
+    On applique une homothétie de rapport $k = {{ k }}$ à une figure.
+    
+    {{ "Une longueur" if type_grandeur == "longueur" else ("Une aire" if type_grandeur == "aire" else "Un volume") }} {{ "vaut" if type_grandeur == "longueur" else ("mesure" if type_grandeur == "aire" else "vaut") }} {{ grandeur_initiale }} {{ "cm" if type_grandeur == "longueur" else ("cm²" if type_grandeur == "aire" else "cm³") }} dans la figure initiale.
+    
+    Quelle est {{ "cette longueur" if type_grandeur == "longueur" else ("cette aire" if type_grandeur == "aire" else "ce volume") }} dans la figure transformée ?
+  figures: []
+
+answer:
+  text: |
+    Homothétie de rapport $k = {{ k }}$ :
+    
+    - {{ "Longueurs" if type_grandeur == "longueur" else ("Aires" if type_grandeur == "aire" else "Volumes") }} multipliées par ${{ "k" if type_grandeur == "longueur" else ("k^2" if type_grandeur == "aire" else "k^3") }} = {{ k if type_grandeur == "longueur" else (k ~ "^2" if type_grandeur == "aire" else k ~ "^3") }} = {{ coefficient }}$
+    
+    {{ "Longueur" if type_grandeur == "longueur" else ("Aire" if type_grandeur == "aire" else "Volume") }} {{ "finale" if type_grandeur in ["longueur", "aire"] else "final" }} : ${{ grandeur_initiale }} \\times {{ coefficient }} = {{ grandeur_finale }}$ {{ "cm" if type_grandeur == "longueur" else ("cm²" if type_grandeur == "aire" else "cm³") }}
+  figures: []

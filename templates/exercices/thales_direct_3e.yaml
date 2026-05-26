@@ -1,0 +1,59 @@
+meta:
+  id: "thales_direct_3e"
+  version: 1
+  name: "Calculer une longueur (Thalès, configuration papillon)"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["Thalès", "calcul de longueur"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "OA"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 6]
+
+  - name: "OB"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "OC"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 9, 12]
+
+derived:
+  - name: "k"
+    formula: "round(OC / OA, 2)"
+    type: "float"
+
+  - name: "OD"
+    formula: "round(OB * k, 1)"
+    type: "float"
+
+statement:
+  text: |
+    Deux droites $(AB)$ et $(CD)$ se coupent en $O$. Les droites $(AC)$ et $(BD)$ sont parallèles.
+    
+    On sait que $OA = {{ OA }}$ cm, $OB = {{ OB }}$ cm et $OC = {{ OC }}$ cm.
+    
+    Calculer $OD$.
+  figures: []
+
+answer:
+  text: |
+    **Configuration de Thalès (papillon) :**
+    
+    $(AC) \\parallel (BD)$
+    
+    $\\frac{OA}{OC} = \\frac{OB}{OD}$
+    
+    $\\frac{ {{ OA }} }{ {{ OC }} } = \\frac{ {{ OB }} }{OD}$
+    
+    $OD = \\frac{ {{ OB }} \\times {{ OC }} }{ {{ OA }} } = \\frac{ {{ OB * OC }} }{ {{ OA }} } = {{ OD }}$ cm
+  figures: []

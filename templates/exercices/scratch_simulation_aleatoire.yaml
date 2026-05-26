@@ -1,0 +1,63 @@
+meta:
+  id: "scratch_simulation_aleatoire"
+  version: 1
+  name: "Simuler une expérience aléatoire"
+  level: "4eme"
+  theme: "algorithmique"
+  tags: ["Scratch", "aléatoire", "simulation", "probabilités"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "n_lancers"
+    type: "int"
+    strategy: "choice"
+    choices: [50, 100, 200]
+
+  - name: "experience"
+    type: "str"
+    strategy: "choice"
+    choices: ["piece", "de"]
+
+derived:
+  - name: "nom_exp"
+    formula: "'pièce' if experience == 'piece' else 'dé'"
+    type: "str"
+
+  - name: "valeurs"
+    formula: "'pile ou face' if experience == 'piece' else 'nombre entre 1 et 6'"
+    type: "str"
+
+  - name: "borne_max"
+    formula: "2 if experience == 'piece' else 6"
+    type: "int"
+
+  - name: "compteur_nom"
+    formula: "'pile' if experience == 'piece' else 'six'"
+    type: "str"
+
+  - name: "condition"
+    formula: "'(alea) = 1' if experience == 'piece' else '(alea) = 6'"
+    type: "str"
+
+statement:
+  text: |
+    Écrire un programme Scratch qui simule {{ n_lancers }} lancers de {{ nom_exp }}.
+    
+    Le programme doit compter le nombre de {{ "« pile »" if experience == "piece" else "fois où l'on obtient 6" }}.
+  figures: []
+
+answer:
+  text: |
+    Script :
+    
+    1. **Mettre** `compteur` **à** 0
+    2. **Répéter** {{ n_lancers }} **fois** :
+       - **Mettre** `alea` **à** (nombre aléatoire entre 1 et {{ borne_max }})
+       - **Si** {{ condition }} **alors** :
+         - **Ajouter** 1 **à** `compteur`
+    3. **Dire** (joindre « Nombre de {{ compteur_nom }} : » et (compteur))
+  figures: []

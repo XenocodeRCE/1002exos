@@ -1,0 +1,62 @@
+meta:
+  id: "equation_premier_degre_3e"
+  version: 1
+  name: "Résoudre une équation du 1er degré (formes variées)"
+  level: "3eme"
+  theme: "calcul litteral"
+  tags: ["équation", "premier degré"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "a1"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 7]
+
+  - name: "b1"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 10, 12]
+
+  - name: "a2"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 6, 8, 9]
+
+  - name: "b2"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 7]
+
+derived:
+  - name: "coef_x"
+    formula: "a1 - a2"
+    type: "int"
+
+  - name: "const"
+    formula: "b2 - b1"
+    type: "int"
+
+  - name: "solution"
+    formula: "round(const / coef_x, 2) if coef_x != 0 else 0"
+    type: "float"
+
+statement:
+  text: |
+    Résoudre l'équation : ${{ a1 }}x - {{ b1 }} = {{ a2 }}x + {{ b2 }}$
+  figures: []
+
+answer:
+  text: |
+    ${{ a1 }}x - {{ b1 }} = {{ a2 }}x + {{ b2 }}$
+    
+    ${{ a1 }}x - {{ a2 }}x = {{ b2 }} + {{ b1 }}$
+    
+    ${{ coef_x }}x = {{ const }}$
+    
+    $x = \\frac{ {{ const }} }{ {{ coef_x }} } = {{ solution }}$
+  figures: []

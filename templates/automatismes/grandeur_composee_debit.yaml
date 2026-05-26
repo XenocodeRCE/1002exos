@@ -1,0 +1,42 @@
+meta:
+  id: "grandeur_composee_debit"
+  version: 1
+  name: "Calculer un volume à partir d'un débit"
+  level: "3eme"
+  theme: "grandeurs"
+  tags: ["débit", "volume"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "debit"
+    type: "int"
+    strategy: "choice"
+    choices: [150, 250, 328, 400, 500]
+
+  - name: "duree_min"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 5, 10]
+
+derived:
+  - name: "volume"
+    formula: "debit * duree_min"
+    type: "int"
+
+statement:
+  text: |
+    Un robinet a un débit de {{ debit }} m³/min.
+    
+    Quel volume d'eau s'écoule en {{ duree_min }} minutes ?
+  figures: []
+
+answer:
+  text: |
+    Volume = débit × temps
+    
+    $V = {{ debit }} \\times {{ duree_min }} = {{ volume }}$ m³
+  figures: []

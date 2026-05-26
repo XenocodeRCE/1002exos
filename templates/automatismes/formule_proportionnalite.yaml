@@ -1,0 +1,59 @@
+meta:
+  id: "formule_proportionnalite"
+  version: 1
+  name: "Utiliser une formule (Ohm, cercle, vitesse…)"
+  level: "4eme"
+  theme: "proportionnalite"
+  tags: ["formule", "proportionnalité", "physique"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "formule"
+    type: "str"
+    strategy: "choice"
+    choices: ["ohm", "perimetre", "vitesse"]
+
+  - name: "val1"
+    type: "float"
+    strategy: "choice"
+    choices: [5, 10, 12, 15, 20]
+
+  - name: "val2"
+    type: "float"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+derived:
+  - name: "resultat"
+    formula: "val1 * val2 if formule == 'ohm' else (2 * 3.14159 * val1 if formule == 'perimetre' else val1 / val2)"
+    type: "float"
+
+  - name: "res_arrondi"
+    formula: "round(resultat, 2)"
+    type: "float"
+
+  - name: "question"
+    formula: "f\"Loi d'Ohm : $U = R \\\\times I$. Si $R = {val1}$ Ω et $I = {val2}$ A, calculer $U$.\" if formule == 'ohm' else (f\"Périmètre d'un cercle : $P = 2\\\\pi r$. Si $r = {val1}$ cm, calculer $P$.\" if formule == 'perimetre' else f'Vitesse : $v = d/t$. Si $d = {val1}$ km et $t = {val2}$ h, calculer $v$.')"
+    type: "str"
+
+  - name: "unite"
+    formula: "'V' if formule == 'ohm' else ('cm' if formule == 'perimetre' else 'km/h')"
+    type: "str"
+
+  - name: "res_str"
+    formula: "str(res_arrondi).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    {{ question }}
+  figures: []
+
+answer:
+  text: |
+    Calcul : ${{ res_str }}$ {{ unite }}
+  figures: []

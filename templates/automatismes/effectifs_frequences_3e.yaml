@@ -1,0 +1,74 @@
+meta:
+  id: "effectifs_frequences_3e"
+  version: 1
+  name: "Calculer effectifs et fréquences à partir de diagramme/tableau"
+  level: "3eme"
+  theme: "statistiques"
+  tags: ["effectifs", "fréquences"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "e1"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 15, 18, 20]
+
+  - name: "e2"
+    type: "int"
+    strategy: "choice"
+    choices: [25, 30, 35]
+
+  - name: "e3"
+    type: "int"
+    strategy: "choice"
+    choices: [18, 22, 25]
+
+  - name: "e4"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 12, 15]
+
+derived:
+  - name: "total"
+    formula: "e1 + e2 + e3 + e4"
+    type: "int"
+
+  - name: "f1"
+    formula: "round(100 * e1 / total, 1)"
+    type: "float"
+
+  - name: "f2"
+    formula: "round(100 * e2 / total, 1)"
+    type: "float"
+
+  - name: "f3"
+    formula: "round(100 * e3 / total, 1)"
+    type: "float"
+
+  - name: "f4"
+    formula: "round(100 * e4 / total, 1)"
+    type: "float"
+
+statement:
+  text: |
+    Voici le nombre de livres lus par mois :
+    
+    - 0 livre : {{ e1 }} personnes
+    - 1 livre : {{ e2 }} personnes
+    - 2 livres : {{ e3 }} personnes
+    - 3 livres ou plus : {{ e4 }} personnes
+    
+    1. Calculer l'effectif total.
+    2. Calculer la fréquence (en %) des personnes ayant lu 2 livres.
+  figures: []
+
+answer:
+  text: |
+    1. Effectif total : {{ e1 }} + {{ e2 }} + {{ e3 }} + {{ e4 }} = {{ total }}
+    
+    2. Fréquence pour 2 livres : $\\frac{ {{ e3 }} }{ {{ total }} } \\times 100 \\approx {{ f3 }}\\%$
+  figures: []

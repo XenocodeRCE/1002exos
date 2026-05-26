@@ -1,0 +1,51 @@
+meta:
+  id: "perimetre_aire_parallelogramme"
+  version: 1
+  name: "Périmètre et aire d'un parallélogramme"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["parallelogramme", "perimetre", "aire"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "range"
+    min: 5
+    max: 9
+  - name: "b"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 6
+  - name: "h"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 5
+
+derived:
+  - name: "perimetre"
+    formula: "2 * (a + b)"
+    type: "int"
+  - name: "aire"
+    formula: "a * h"
+    type: "int"
+
+statement:
+  text: |
+    Un parallélogramme a pour côtés {{ a }} cm et {{ b }} cm, et pour hauteur {{ h }} cm (relative au côté de {{ a }} cm).
+    
+    Calculer son périmètre et son aire.
+  figures: []
+
+answer:
+  text: |
+    $P = 2({{ a }} + {{ b }}) = \boxed{ {{ perimetre }} \text{ cm}}$
+    
+    $A = {{ a }} \times {{ h }} = \boxed{ {{ aire }} \text{ cm}^2}$
+  figures: []

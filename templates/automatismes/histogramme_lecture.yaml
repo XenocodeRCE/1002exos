@@ -1,0 +1,66 @@
+meta:
+  id: "histogramme_lecture"
+  version: 1
+  name: "Lire et interpréter un histogramme"
+  level: "3eme"
+  theme: "statistiques"
+  tags: ["histogramme", "lecture"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "seuil"
+    type: "int"
+    strategy: "choice"
+    choices: [38, 40, 42, 45]
+
+  - name: "effectif_classe1"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 15, 18, 20]
+
+  - name: "effectif_classe2"
+    type: "int"
+    strategy: "choice"
+    choices: [25, 30, 35]
+
+  - name: "effectif_classe3"
+    type: "int"
+    strategy: "choice"
+    choices: [15, 18, 22]
+
+  - name: "effectif_classe4"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 10, 12]
+
+derived:
+  - name: "total"
+    formula: "effectif_classe1 + effectif_classe2 + effectif_classe3 + effectif_classe4"
+    type: "int"
+
+  - name: "reponse"
+    formula: "effectif_classe3 + effectif_classe4 if seuil == 40 else (effectif_classe4 if seuil == 42 else effectif_classe2 + effectif_classe3 + effectif_classe4)"
+    type: "int"
+
+statement:
+  text: |
+    Un histogramme représente la répartition des pointures dans un groupe :
+    
+    - [34-38[ : {{ effectif_classe1 }} personnes
+    - [38-42[ : {{ effectif_classe2 }} personnes
+    - [42-46[ : {{ effectif_classe3 }} personnes
+    - [46-50[ : {{ effectif_classe4 }} personnes
+    
+    Combien de personnes chaussent du {{ seuil }} ou plus ?
+  figures: []
+
+answer:
+  text: |
+    Classes concernées : {{ "[42-46[ et [46-50[" if seuil == 40 else ("[46-50[" if seuil == 42 else "[38-42[, [42-46[ et [46-50[") }}
+    
+    Nombre de personnes : {{ reponse }}
+  figures: []

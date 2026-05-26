@@ -1,0 +1,63 @@
+meta:
+  id: "probleme_puissances_3e"
+  version: 1
+  name: "Problème avec puissances et notation scientifique"
+  level: "3eme"
+  theme: "nombres"
+  tags: ["puissances", "problème"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "nombre_initial"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 100, 1000]
+
+  - name: "periode_minutes"
+    type: "int"
+    strategy: "choice"
+    choices: [20, 30, 40]
+
+  - name: "duree_heures"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 9, 12, 18]
+
+derived:
+  - name: "n_periodes"
+    formula: "duree_heures * 60 // periode_minutes"
+    type: "int"
+
+  - name: "nombre_final"
+    formula: "nombre_initial * (2 ** n_periodes)"
+    type: "int"
+
+  - name: "nombre_final_sci"
+    formula: "f'{nombre_final:.2e}' if nombre_final >= 1000000 else str(nombre_final)"
+    type: "str"
+
+statement:
+  text: |
+    Une population de bactéries double toutes les {{ periode_minutes }} minutes.
+    
+    Au départ, il y a {{ nombre_initial }} {{ "bactérie" if nombre_initial == 1 else "bactéries" }}.
+    
+    Combien y aura-t-il de bactéries après {{ duree_heures }} heures ?
+  figures: []
+
+answer:
+  text: |
+    **Calcul du nombre de périodes :**
+    
+    {{ duree_heures }} h = {{ duree_heures * 60 }} min
+    
+    Nombre de périodes : $\\frac{ {{ duree_heures * 60 }} }{ {{ periode_minutes }} } = {{ n_periodes }}$
+    
+    **Calcul du nombre final :**
+    
+    ${{ nombre_initial }} \\times 2^{ {{ n_periodes }} } = {{ nombre_final_sci }}$ bactéries
+  figures: []

@@ -1,0 +1,46 @@
+meta:
+  id: "formule_litterale_dependance"
+  version: 1
+  name: "Exprimer une grandeur en fonction d'une variable"
+  level: "4eme"
+  theme: "fonctions"
+  tags: ["fonction", "formule littérale", "dépendance"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "L"
+    type: "int"
+    strategy: "choice"
+    choices: [20, 24, 30]
+
+  - name: "l"
+    type: "int"
+    strategy: "choice"
+    choices: [15, 18, 20]
+
+derived:
+  - name: "aire_initiale"
+    formula: "L * l"
+    type: "int"
+
+statement:
+  text: |
+    Un rectangle a pour dimensions {{ L }} cm × {{ l }} cm.
+    
+    On découpe un carré de côté $x$ cm dans chaque coin.
+    
+    Exprimer l'aire restante $A$ en fonction de $x$.
+  figures: []
+
+answer:
+  text: |
+    Aire initiale : ${{ L }} \times {{ l }} = {{ aire_initiale }}$ cm²
+    
+    Aire des 4 carrés découpés : $4x^2$ cm²
+    
+    Aire restante : $A(x) = {{ aire_initiale }} - 4x^2$ cm²
+  figures: []

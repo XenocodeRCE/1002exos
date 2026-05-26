@@ -1,0 +1,36 @@
+meta:
+  id: "formule_dependance"
+  version: 1
+  name: "Identifier une relation de dépendance"
+  level: "5eme"
+  theme: "fonctions"
+  tags: ["formule", "dependance"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "type"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+derived:
+  - name: "question"
+    formula: "\"Quelle formule donne le périmètre $P$ d'un carré de côté $c$ ?\" if type == 1 else (\"Quelle formule donne l'aire $A$ d'un rectangle de longueur $L$ et largeur $l$ ?\" if type == 2 else \"Quelle formule donne le volume $V$ d'un cube d'arête $a$ ?\")"
+    type: "str"
+  - name: "reponse"
+    formula: "'$P = 4c$' if type == 1 else ('$A = L \\\\\\\\times l$' if type == 2 else '$V = a^3$')"
+    type: "str"
+
+statement:
+  text: |
+    {{ question }}
+  figures: []
+
+answer:
+  text: |
+    \boxed{ {{ reponse }} }
+  figures: []

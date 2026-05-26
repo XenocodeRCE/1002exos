@@ -1,0 +1,64 @@
+meta:
+  id: "inegalite_triangulaire"
+  version: 1
+  name: "Inégalité triangulaire"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["triangle", "inegalite", "constructibilite"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 6
+  - name: "b"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 7
+  - name: "c_ok"
+    type: "int"
+    strategy: "choice"
+    choices: [0, 1]
+
+derived:
+  - name: "c"
+    formula: "a + b - 2 if c_ok == 1 else a + b + 1"
+    type: "int"
+  - name: "constructible"
+    formula: "1 if (a + b > c and a + c > b and b + c > a) else 0"
+    type: "int"
+  - name: "sym1"
+    formula: "'>' if a + b > c else '≤'"
+    type: "str"
+  - name: "sym2"
+    formula: "'>' if a + c > b else '≤'"
+    type: "str"
+  - name: "sym3"
+    formula: "'>' if b + c > a else '≤'"
+    type: "str"
+  - name: "conclusion"
+    formula: "'\\\\boxed{\\\\text{OUI, le triangle est constructible.}}' if constructible == 1 else '\\\\boxed{\\\\text{NON, le triangle n\\'est pas constructible.}}'"
+    type: "str"
+
+statement:
+  text: |
+    Peut-on construire un triangle de côtés {{ a }} cm, {{ b }} cm et {{ c }} cm ? Justifier.
+  figures: []
+
+answer:
+  text: |
+    Inégalité triangulaire : chaque côté < somme des deux autres.
+    
+    - ${{ a }} + {{ b }} = {{ a + b }}$ {{ sym1 }} {{ c }}
+    - ${{ a }} + {{ c }} = {{ a + c }}$ {{ sym2 }} {{ b }}
+    - ${{ b }} + {{ c }} = {{ b + c }}$ {{ sym3 }} {{ a }}
+    
+    {{ conclusion }}
+  figures: []

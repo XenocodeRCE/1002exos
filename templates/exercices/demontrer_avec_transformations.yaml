@@ -1,0 +1,46 @@
+meta:
+  id: "demontrer_avec_transformations"
+  version: 1
+  name: "Utiliser propriétés de conservation pour démontrer"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["transformation", "démonstration", "conservation"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "transformation"
+    type: "str"
+    strategy: "choice"
+    choices: ["rotation", "homothetie", "symetrie"]
+
+  - name: "propriete"
+    type: "str"
+    strategy: "choice"
+    choices: ["longueurs", "angles", "alignement"]
+
+derived:
+  - name: "nom_transformation"
+    formula: "'rotation' if transformation == 'rotation' else ('homothétie' if transformation == 'homothetie' else 'symétrie axiale')"
+    type: "str"
+
+  - name: "conservation"
+    formula: "'conserve les longueurs et les angles' if transformation == 'rotation' else ('multiplie les longueurs par |k| et conserve les angles' if transformation == 'homothetie' else 'conserve les longueurs et les angles')"
+    type: "str"
+
+statement:
+  text: |
+    Démontrer une propriété géométrique en utilisant une {{ nom_transformation }}.
+  figures: []
+
+answer:
+  text: |
+    **Propriétés de la {{ nom_transformation }} :**
+    
+    La {{ nom_transformation }} {{ conservation }}.
+    
+    {{ "Elle conserve aussi l'alignement, le parallélisme et les rapports de longueurs." if transformation in ["rotation", "symetrie"] else "Elle conserve l'alignement, le parallélisme et transforme les aires par k²." }}
+  figures: []

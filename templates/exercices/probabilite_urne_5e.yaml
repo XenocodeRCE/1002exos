@@ -1,0 +1,46 @@
+meta:
+  id: "probabilite_urne_5e"
+  version: 1
+  name: "Probabilité — tirage dans une urne"
+  level: "5eme"
+  theme: "probabilites"
+  tags: ["probabilite", "urne"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "nb_vert"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+  - name: "nb_jaune"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 5, 6, 7]
+
+derived:
+  - name: "total"
+    formula: "nb_vert + nb_jaune"
+    type: "int"
+  - name: "proba"
+    formula: "nb_vert / total"
+    type: "float"
+
+statement:
+  text: |
+    Une urne contient {{ nb_vert }} boules vertes et {{ nb_jaune }} boules jaunes.
+    
+    On tire une boule au hasard. Quelle est la probabilité de tirer une boule verte ?
+  figures: []
+
+answer:
+  text: |
+    Nombre total de boules : ${{ total }}$
+    
+    $P(\text{verte}) = \dfrac{ {{ nb_vert }} }{ {{ total }} } \approx {{ "%.3f" | format(proba) }}$
+    
+    \boxed{ \dfrac{ {{ nb_vert }} }{ {{ total }} } }
+  figures: []

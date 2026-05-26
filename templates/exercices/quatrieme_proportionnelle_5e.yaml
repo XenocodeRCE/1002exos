@@ -1,0 +1,47 @@
+meta:
+  id: "quatrieme_proportionnelle_5e"
+  version: 1
+  name: "Calculer une quatrième proportionnelle"
+  level: "5eme"
+  theme: "proportionnalite"
+  tags: ["quatrieme_proportionnelle", "tableau"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "huile"
+    type: "int"
+    strategy: "choice"
+    choices: [300, 375, 450]
+  - name: "ratio_huile"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4]
+
+derived:
+  - name: "vinaigre"
+    formula: "huile // ratio_huile"
+    type: "int"
+  - name: "total"
+    formula: "huile + vinaigre"
+    type: "int"
+
+statement:
+  text: |
+    Pour une vinaigrette, on utilise un ratio huile:vinaigre de {{ ratio_huile }}:1.
+    
+    Pour {{ total }} mL de vinaigrette, combien de mL d'huile et de vinaigre faut-il ?
+  figures: []
+
+answer:
+  text: |
+    Nombre de parts : ${{ ratio_huile }} + 1 = {{ ratio_huile + 1 }}$
+    
+    Une part : $\dfrac{ {{ total }} }{ {{ ratio_huile + 1 }} } = {{ total // (ratio_huile + 1) }}$ mL
+    
+    - Huile : ${{ ratio_huile }} \times {{ total // (ratio_huile + 1) }} = \boxed{ {{ huile }} \text{ mL}}$
+    - Vinaigre : $1 \times {{ total // (ratio_huile + 1) }} = \boxed{ {{ vinaigre }} \text{ mL}}$
+  figures: []

@@ -1,0 +1,56 @@
+meta:
+  id: "signe_expression"
+  version: 1
+  name: "Déterminer le signe d'un produit/quotient"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["signe", "produit", "relatifs"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "n_negatifs"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3, 4]
+
+  - name: "type_op"
+    type: "str"
+    strategy: "choice"
+    choices: ["produit", "quotient"]
+
+derived:
+  - name: "signe"
+    formula: "'-' if n_negatifs % 2 == 1 else '+'"
+    type: "str"
+
+  - name: "facteurs_str"
+    formula: "'-6{,}7 \\\\times 7 \\\\times -1{,}24' if n_negatifs == 1 else ('-6{,}7 \\\\times 7 \\\\times -1{,}24 \\\\times -0{,}7' if n_negatifs == 2 else ('-6{,}7 \\\\times 7 \\\\times -1{,}24 \\\\times -0{,}7 \\\\times 3{,}5' if n_negatifs == 3 else '-6{,}7 \\\\times 7 \\\\times -1{,}24 \\\\times -0{,}7 \\\\times 3{,}5 \\\\times -2{,}8'))"
+    type: "str"
+
+  - name: "facteurs_quotient"
+    formula: "'-6{,}7 : 7' if n_negatifs == 1 else ('-6{,}7 : 7 : -1{,}24' if n_negatifs == 2 else ('-6{,}7 : 7 : -1{,}24 : -0{,}7' if n_negatifs == 3 else '-6{,}7 : 7 : -1{,}24 : -0{,}7'))"
+    type: "str"
+
+  - name: "expression"
+    formula: "facteurs_str if type_op == 'produit' else facteurs_quotient"
+    type: "str"
+
+  - name: "signe_mot"
+    formula: "'négatif' if signe == '-' else 'positif'"
+    type: "str"
+
+statement:
+  text: |
+    Quel est le signe de l'expression : ${{ expression }}$ ?
+  figures: []
+
+answer:
+  text: |
+    Il y a {{ n_negatifs }} nombre(s) négatif(s), donc le résultat est {{ signe_mot }}.
+    
+    Signe : ${{ signe }}$
+  figures: []

@@ -1,0 +1,42 @@
+meta:
+  id: "demontrer_parallelogramme"
+  version: 1
+  name: "Démontrer qu'un quadrilatère est un parallélogramme"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["parallelogramme", "demonstration", "proprietes"]
+  duration_minutes: 4
+  points: 1.5
+  category: "exercice"
+  difficulty: 3
+  source: "programme_5eme"
+
+params:
+  - name: "type"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2]
+
+derived:
+  - name: "hypothese"
+    formula: "'ABCD est un quadrilatère dont les diagonales se coupent en leur milieu O.' if type == 1 else 'ABCD est un quadrilatère tel que AB = CD et AB // CD.'"
+    type: "str"
+  - name: "demo"
+    formula: "'Les diagonales se coupent en leur milieu \\\\\\\\\\\\\\\\rightarrow ABCD est un parallélogramme.' if type == 1 else 'Un côté égal et parallèle à un autre côté \\\\\\\\\\\\\\\\rightarrow ABCD est un parallélogramme.'"
+    type: "str"
+
+statement:
+  text: |
+    {{ hypothese }}
+    
+    Démontrer que ABCD est un parallélogramme.
+  figures: []
+
+answer:
+  text: |
+    \textbf{Démonstration :}
+    
+    {{ demo }}
+    
+    \boxed{\text{Donc ABCD est un parallélogramme.}}
+  figures: []

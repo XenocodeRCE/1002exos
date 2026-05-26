@@ -1,0 +1,89 @@
+niveau: "3eme"
+themes:
+  - nom: "Nombres et calculs"
+    templates:
+      # A1. Nombres et puissances
+      - puissance_exposant_positif_negatif
+      # A2. Calcul exact ou approché
+      - probleme_fractions_3e
+      - racine_carree_valeur_exacte
+      - probleme_puissances_3e
+      - calcul_notation_scientifique
+      # A3. Divisibilité et nombres premiers
+      - decomposition_facteurs_premiers_3e
+      - fraction_irreductible_3e
+      - probleme_pgcd_ppcm
+      # A4. Calcul littéral
+      - oppose_expression
+      - developper_double_distributivite
+      - developper_simple_3e
+      - factoriser_facteur_commun
+      - identite_remarquable_a2_b2
+      - factoriser_x2_moins_nombre
+      - equation_premier_degre_3e
+      - equation_produit_nul
+      - equation_x2_egal_a
+      - probleme_equation_3e
+
+  - nom: "Organisation et gestion de données, fonctions"
+    templates:
+      # B1. Statistiques
+      - histogramme_lecture
+      - histogramme_construction
+      - etendue_serie
+      - effectifs_frequences_3e
+      # B2. Probabilités
+      - probabilite_deux_epreuves
+      - probabilite_tableau_double_entree
+      - probabilite_evenement_contraire_3e
+      - lien_frequence_probabilite
+      - simulation_probabilite
+      # B3. Proportionnalité
+      - modeliser_fonction_lineaire
+      - pourcentage_evolution_coefficient
+      - proportionnalite_geometrie_3e
+      # B4. Fonctions
+      - notation_fonctionnelle
+      - image_par_expression
+      - antecedent_algebrique
+      - antecedent_equation_produit
+      - representation_graphique_affine
+      - lecture_graphique_3e
+      - parametres_fonction_affine
+      - modeliser_fonction
+      - probleme_fonctions
+
+  - nom: "Grandeurs et mesures"
+    templates:
+      - volume_boule
+      - volume_assemblage_3e
+      - grandeur_composee_vitesse
+      - grandeur_composee_debit
+      - conversion_grandeurs_composees_3e
+      - agrandissement_reduction_3e
+      - coherence_unites
+
+  - nom: "Espace et géométrie"
+    templates:
+      - reperage_sphere
+      - solides_sections_planes
+      - thales_direct_3e
+      - thales_reciproque_3e
+      - triangles_semblables
+      - trigonometrie_cos_sin_tan_longueur
+      - trigonometrie_cos_sin_tan_angle
+      - rotation_image
+      - rotation_justifier
+      - homothetie_image
+      - homothetie_longueurs_aires_volumes
+      - identifier_transformations_rosace
+      - demontrer_avec_transformations
+
+  - nom: "Algorithmique et programmation"
+    templates:
+      - scratch_blocs_personnalises
+      - scratch_boucle_repeter_jusqua
+      - scratch_figure_complexe
+      - scratch_simulation_aleatoire_3e
+      - scratch_jeu_2_lutins
+      - programme_calcul_conjecture

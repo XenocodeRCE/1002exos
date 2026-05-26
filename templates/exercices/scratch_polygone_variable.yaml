@@ -1,0 +1,56 @@
+meta:
+  id: "scratch_polygone_variable"
+  version: 1
+  name: "Programme Scratch avec variable (taille saisie)"
+  level: "4eme"
+  theme: "algorithmique"
+  tags: ["Scratch", "variable", "saisie"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "forme"
+    type: "str"
+    strategy: "choice"
+    choices: ["carre", "rectangle", "triangle"]
+
+  - name: "cote_defaut"
+    type: "int"
+    strategy: "choice"
+    choices: [50, 80, 100]
+
+derived:
+  - name: "nom_forme"
+    formula: "'carré' if forme == 'carre' else ('rectangle' if forme == 'rectangle' else 'triangle équilatéral')"
+    type: "str"
+
+  - name: "angle"
+    formula: "90 if forme in ['carre', 'rectangle'] else 120"
+    type: "int"
+
+  - name: "n_cotes"
+    formula: "4 if forme in ['carre', 'rectangle'] else 3"
+    type: "int"
+
+statement:
+  text: |
+    Écrire un programme Scratch qui :
+    1. Demande à l'utilisateur « Quelle taille pour le {{ nom_forme }} ? »
+    2. Stocke la réponse dans une variable `taille`
+    3. Trace un {{ nom_forme }} avec cette dimension
+  figures: []
+
+answer:
+  text: |
+    Blocs Scratch :
+    
+    1. **Demander** « Quelle taille pour le {{ nom_forme }} ? » et **attendre**
+    2. **Mettre** `taille` **à** (réponse)
+    3. **Stylo en position d'écriture**
+    4. **Répéter** {{ n_cotes }} **fois** :
+       - **Avancer de** (taille) **pas**
+       - **Tourner de** {{ angle }} **degrés**
+  figures: []

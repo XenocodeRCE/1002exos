@@ -1,0 +1,49 @@
+meta:
+  id: "mise_en_equation"
+  version: 1
+  name: "Mettre un problème en équation"
+  level: "4eme"
+  theme: "calcul litteral"
+  tags: ["équation", "problème", "modélisation"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "type_pb"
+    type: "str"
+    strategy: "choice"
+    choices: ["triangle_carre", "age", "rectangle"]
+
+  - name: "cote_tri"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 10, 12]
+
+  - name: "cote_car"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 9]
+
+derived:
+  - name: "question"
+    formula: "'Un triangle équilatéral de côté $x$ et un carré de côté {cote_car} cm ont-ils le même périmètre ?' if type_pb == 'triangle_carre' else ('Jean a {age} ans. Sa sœur a {delta} ans de moins. Quel âge a sa sœur ?' if type_pb == 'age' else 'Rectangle : longueur = 2 × largeur + 3. Périmètre = 30 cm. Trouver les dimensions.')"
+    type: "str"
+
+  - name: "equation"
+    formula: "f'3x = 4 \\\\times {cote_car}' if type_pb == 'triangle_carre' else ('x - d = s' if type_pb == 'age' else '2(L + l) = 30')"
+    type: "str"
+
+statement:
+  text: |
+    {{ question.format(cote_car=cote_car) }}
+    
+    Mettre le problème en équation.
+  figures: []
+
+answer:
+  text: |
+    Équation : ${{ equation }}$
+  figures: []

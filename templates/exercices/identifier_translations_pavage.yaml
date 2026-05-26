@@ -1,0 +1,49 @@
+meta:
+  id: "identifier_translations_pavage"
+  version: 1
+  name: "Identifier des translations dans un pavage"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["translation", "pavage", "motifs"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "motif"
+    type: "str"
+    strategy: "choice"
+    choices: ["carre", "hexagone", "rectangle"]
+
+  - name: "decalage_x"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "decalage_y"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3]
+
+derived:
+  - name: "nom_motif"
+    formula: "'carré' if motif == 'carre' else ('hexagone' if motif == 'hexagone' else 'rectangle')"
+    type: "str"
+
+statement:
+  text: |
+    Un pavage est constitué de {{ nom_motif }}s régulièrement espacés.
+    
+    Décrire la translation qui permet de passer d'un {{ nom_motif }} à son voisin de droite.
+  figures: []
+
+answer:
+  text: |
+    Translation de vecteur $\vec{u}$ où :
+    - Coordonnée horizontale : largeur du {{ nom_motif }} + espacement
+    - Coordonnée verticale : 0 (pas de décalage vertical)
+    
+    Exemple : si le {{ nom_motif }} a une largeur de {{ decalage_x }} unités, $\vec{u} = ({{ decalage_x }}, 0)$.
+  figures: []

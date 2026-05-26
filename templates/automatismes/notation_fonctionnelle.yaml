@@ -1,0 +1,43 @@
+meta:
+  id: "notation_fonctionnelle"
+  version: 1
+  name: "Comprendre f(x), x ↦ f(x), image, antécédent"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["notation fonctionnelle", "vocabulaire"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "x"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "fx"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 12, 15, 18, 20]
+
+derived:
+  - name: "enonce"
+    formula: "f'$g({x}) = {fx}$'"
+    type: "str"
+
+statement:
+  text: |
+    On sait que {{ enonce }}.
+    
+    Que signifie cette égalité ?
+  figures: []
+
+answer:
+  text: |
+    {{ enonce }} signifie :
+    
+    - L'**image** de {{ x }} par la fonction $g$ est {{ fx }}
+    - {{ x }} est un **antécédent** de {{ fx }} par la fonction $g$
+  figures: []

@@ -1,0 +1,60 @@
+meta:
+  id: "factoriser_facteur_commun"
+  version: 1
+  name: "Factoriser avec facteur commun"
+  level: "3eme"
+  theme: "calcul litteral"
+  tags: ["factorisation", "facteur commun"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7, 12, 15]
+
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7]
+
+  - name: "type_expr"
+    type: "str"
+    strategy: "choice"
+    choices: ["lineaire", "quadratique"]
+
+derived:
+  - name: "coef1"
+    formula: "k * a"
+    type: "int"
+
+  - name: "coef2"
+    formula: "k * b"
+    type: "int"
+
+  - name: "expression"
+    formula: "f'{coef1}x + {coef2}' if type_expr == 'lineaire' else f'{coef1}x^2 - {coef2}x'"
+    type: "str"
+
+  - name: "factorise"
+    formula: "f'{k}({a}x + {b})' if type_expr == 'lineaire' else f'{k}x({a}x - {b})'"
+    type: "str"
+
+statement:
+  text: |
+    Factoriser : ${{ expression }}$
+  figures: []
+
+answer:
+  text: |
+    ${{ expression }} = {{ factorise }}$
+  figures: []

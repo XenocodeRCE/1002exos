@@ -1,0 +1,60 @@
+meta:
+  id: "representation_graphique_affine"
+  version: 1
+  name: "Représenter graphiquement une fonction affine"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["fonction affine", "représentation graphique"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [-3, -2, 2, 3, 5]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [-4, -2, -1, 0, 1, 2, 4]
+
+derived:
+  - name: "type_fonction"
+    formula: "'linéaire' if b == 0 else 'affine'"
+    type: "str"
+
+  - name: "expression"
+    formula: "f'{a}x' if b == 0 else (f'{a}x + {b}' if b > 0 else f'{a}x - {abs(b)}')"
+    type: "str"
+
+  - name: "f0"
+    formula: "b"
+    type: "int"
+
+  - name: "f1"
+    formula: "a + b"
+    type: "int"
+
+statement:
+  text: |
+    Tracer la représentation graphique de la fonction {{ type_fonction }} $f$ définie par :
+    
+    $f(x) = {{ expression }}$
+  figures: []
+
+answer:
+  text: |
+    **Points de passage :**
+    
+    $f(0) = {{ f0 }}$ → point $(0 ; {{ f0 }})$
+    
+    $f(1) = {{ f1 }}$ → point $(1 ; {{ f1 }})$
+    
+    La représentation graphique est une **droite** passant par ces deux points.
+    
+    {{ "Cette droite passe par l'origine." if b == 0 else "Ordonnée à l'origine : " ~ b }}
+  figures: []

@@ -1,0 +1,47 @@
+meta:
+  id: "puissance_exposant_positif_negatif"
+  version: 1
+  name: "Simplifier des produits avec puissances à exposants positifs et négatifs"
+  level: "3eme"
+  theme: "nombres"
+  tags: ["puissances", "exposants négatifs"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "type_calcul"
+    type: "str"
+    strategy: "choice"
+    choices: ["puissance_simple", "fraction_puissance", "inverse_puissance"]
+
+  - name: "base"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 5, 6, 8, 10]
+
+  - name: "exposant"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 6]
+
+derived:
+  - name: "expression"
+    formula: "f'{base}^{exposant}' if type_calcul == 'puissance_simple' else (f'\\\\frac{{1}}{{{base}^{exposant}}}' if type_calcul == 'fraction_puissance' else '0,' + '0' * (exposant-1) + '1')"
+    type: "str"
+
+  - name: "reponse"
+    formula: "f'{base}^{exposant}' if type_calcul == 'puissance_simple' else (f'{base}^{{-{exposant}}}' if type_calcul == 'fraction_puissance' else f'10^{{-{exposant}}}')"
+    type: "str"
+
+statement:
+  text: |
+    Simplifier l'expression : ${{ expression }}$
+  figures: []
+
+answer:
+  text: |
+    ${{ expression }} = {{ reponse }}$
+  figures: []

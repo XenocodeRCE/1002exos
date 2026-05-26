@@ -1,0 +1,50 @@
+meta:
+  id: "puissance_de_10"
+  version: 1
+  name: "Correspondances avec les puissances de 10"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["puissances", "notation"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_4eme"
+
+params:
+  - name: "type_q"
+    type: "str"
+    strategy: "choice"
+    choices: ["puissance_vers_nombre", "nombre_vers_puissance"]
+
+  - name: "exposant"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5, 6, -1, -2, -3, -4]
+
+derived:
+  - name: "valeur"
+    formula: "10 ** exposant"
+    type: "float"
+
+  - name: "valeur_str"
+    formula: "'1' + '0' * exposant if exposant > 0 else ('0,' + '0' * (-exposant - 1) + '1' if exposant < 0 else '1')"
+    type: "str"
+
+  - name: "question"
+    formula: "f'Compléter : $10^{{ {exposant} }} = $ …' if type_q == 'puissance_vers_nombre' else f'Compléter : ${valeur_str}$ = $10^?$'"
+    type: "str"
+
+  - name: "reponse"
+    formula: "f'$10^{{ {exposant} }} = {valeur_str}$' if type_q == 'puissance_vers_nombre' else f'${valeur_str} = 10^{{ {exposant} }}$'"
+    type: "str"
+
+statement:
+  text: |
+    {{ question }}
+  figures: []
+
+answer:
+  text: |
+    {{ reponse }}
+  figures: []

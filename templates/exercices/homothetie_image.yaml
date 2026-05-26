@@ -1,0 +1,43 @@
+meta:
+  id: "homothetie_image"
+  version: 1
+  name: "Construire l'image par homothétie (rapport k)"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["homothétie", "transformation"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [-2, 2, 3]
+
+  - name: "figure"
+    type: "str"
+    strategy: "choice"
+    choices: ["triangle", "quadrilatere"]
+
+derived:
+  - name: "type_homothetie"
+    formula: "'agrandissement' if k > 0 and abs(k) > 1 else ('réduction' if k > 0 and abs(k) < 1 else 'agrandissement avec symétrie centrale')"
+    type: "str"
+
+statement:
+  text: |
+    Construire l'image d'un {{ figure }} $ABCD$ par l'homothétie de centre $O$ et de rapport $k = {{ k }}$.
+  figures: []
+
+answer:
+  text: |
+    **Homothétie de rapport $k = {{ k }}$ :**
+    
+    - {{ "Agrandissement (k > 1)" if k > 1 else ("Réduction (0 < k < 1)" if k > 0 and k < 1 else "Agrandissement avec symétrie centrale (k < 0)") }}
+    - $\\overrightarrow{OA'} = {{ k }} \\times \\overrightarrow{OA}$
+    
+    On construit chaque point image en multipliant la distance au centre par {{ k }}.
+  figures: []

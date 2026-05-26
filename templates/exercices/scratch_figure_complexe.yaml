@@ -1,0 +1,46 @@
+meta:
+  id: "scratch_figure_complexe"
+  version: 1
+  name: "Réaliser une figure complexe (fractale, pavage)"
+  level: "3eme"
+  theme: "algorithmique"
+  tags: ["Scratch", "figure", "fractale"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "figure"
+    type: "str"
+    strategy: "choice"
+    choices: ["spirale", "pavage", "flocon"]
+
+  - name: "n_iterations"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 8, 12]
+
+derived:
+  - name: "angle"
+    formula: "360 // n_iterations if figure == 'pavage' else 90"
+    type: "int"
+
+  - name: "description"
+    formula: "f'une spirale carrée avec {n_iterations} carrés' if figure == 'spirale' else (f'un pavage régulier à {n_iterations} côtés' if figure == 'pavage' else f'un flocon de Koch à {n_iterations} segments')"
+    type: "str"
+
+statement:
+  text: |
+    Créer un programme Scratch pour dessiner {{ description }}.
+  figures: []
+
+answer:
+  text: |
+    **Programme :**
+    
+    {{ "Répéter " ~ n_iterations ~ " fois :" if figure in ["spirale", "pavage"] else "Utiliser une fonction récursive :" }}
+    
+    - {{ "Avancer de taille croissante, tourner de " ~ angle ~ "°" if figure == "spirale" else ("Avancer, tourner de " ~ angle ~ "°" if figure == "pavage" else "Diviser chaque segment en 4 parties") }}
+  figures: []

@@ -1,0 +1,43 @@
+meta:
+  id: "scratch_boucle_repeter_jusqua"
+  version: 1
+  name: "Utiliser une boucle 'répéter jusqu'à'"
+  level: "3eme"
+  theme: "algorithmique"
+  tags: ["Scratch", "boucle", "condition"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "condition"
+    type: "str"
+    strategy: "choice"
+    choices: ["touche_espace", "bord_atteint", "nombre_depasse"]
+
+derived:
+  - name: "condition_description"
+    formula: "'toucher le bord' if condition == 'bord_atteint' else ('la touche espace soit pressée' if condition == 'touche_espace' else 'x > 100')"
+    type: "str"
+
+  - name: "action"
+    formula: "'avancer' if condition == 'bord_atteint' else ('changer de costume' if condition == 'touche_espace' else 'ajouter 5 à x')"
+    type: "str"
+
+statement:
+  text: |
+    Créer un programme Scratch qui {{ action }} jusqu'à ce que {{ condition_description }}.
+  figures: []
+
+answer:
+  text: |
+    **Programme :**
+    
+    ```
+    répéter jusqu'à < {{ condition_description }} >
+      {{ action }}
+    fin
+    ```
+  figures: []

@@ -40,5 +40,5 @@ statement:
 answer:
   text: |
     Pour un polygone régulier à {{ nb_cotes }} côtés, la rotation à chaque étape est :
-    $x = \dfrac{360°}{ {{ nb_cotes }} } = \boxed{ {{ angle_rotation }}° }$
+    $x = \dfrac{360^\circ}{ {{ nb_cotes }} } = \boxed{ {{ angle_rotation }}^\circ }$
   figures: []

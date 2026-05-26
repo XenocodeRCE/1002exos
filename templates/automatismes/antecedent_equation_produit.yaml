@@ -1,0 +1,63 @@
+meta:
+  id: "antecedent_equation_produit"
+  version: 1
+  name: "Antécédents de 0 (équation produit)"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["antécédent", "équation produit"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 8, 9, 12]
+
+  - name: "c"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 7, 9, 11]
+
+derived:
+  - name: "sol1"
+    formula: "round(-b / a, 2)"
+    type: "float"
+
+  - name: "sol2"
+    formula: "c"
+    type: "int"
+
+  - name: "sol1_str"
+    formula: "str(sol1).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Soit la fonction $g$ définie par $g(x) = ({{ a }}x + {{ b }})(x - {{ c }})$.
+    
+    Déterminer les antécédents de 0 par $g$.
+  figures: []
+
+answer:
+  text: |
+    On résout $g(x) = 0$ :
+    
+    $({{ a }}x + {{ b }})(x - {{ c }}) = 0$
+    
+    **Produit nul :**
+    
+    ${{ a }}x + {{ b }} = 0$ ou $x - {{ c }} = 0$
+    
+    $x = {{ sol1_str }}$ ou $x = {{ sol2 }}$
+    
+    Les antécédents de 0 sont : {{ sol1_str }} et {{ sol2 }}
+  figures: []

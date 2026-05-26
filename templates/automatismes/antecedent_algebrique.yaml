@@ -1,0 +1,61 @@
+meta:
+  id: "antecedent_algebrique"
+  version: 1
+  name: "Déterminer un antécédent (résoudre une équation)"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["antécédent", "équation"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [-5, -4, -3, 3, 4, 5]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [-8, -5, -4, 3, 5, 7]
+
+  - name: "y"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 10, 12, 15, 18, 20]
+
+derived:
+  - name: "expression"
+    formula: "f'{a}x + {b}' if b >= 0 else f'{a}x - {abs(b)}'"
+    type: "str"
+
+  - name: "x_solution"
+    formula: "round((y - b) / a, 2)"
+    type: "float"
+
+  - name: "x_str"
+    formula: "str(x_solution).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Soit la fonction $f$ définie par $f(x) = {{ expression }}$.
+    
+    Déterminer l'antécédent de {{ y }} par $f$.
+  figures: []
+
+answer:
+  text: |
+    On résout $f(x) = {{ y }}$ :
+    
+    ${{ expression }} = {{ y }}$
+    
+    ${{ a }}x = {{ y }} {{ '-' if b >= 0 else '+' }} {{ b if b >= 0 else -b }}$
+    
+    ${{ a }}x = {{ y - b }}$
+    
+    $x = \\frac{ {{ y - b }} }{ {{ a }} } = {{ x_str }}$
+  figures: []

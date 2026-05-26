@@ -1,0 +1,56 @@
+meta:
+  id: "aire_assemblage_figures"
+  version: 1
+  name: "Aire d'un assemblage de figures"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["aire", "assemblage", "decomposition"]
+  duration_minutes: 4
+  points: 1.5
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "L"
+    type: "int"
+    strategy: "range"
+    min: 8
+    max: 12
+  - name: "l"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 6
+  - name: "cote_carre"
+    type: "int"
+    strategy: "range"
+    min: 3
+    max: 5
+
+derived:
+  - name: "aire_rect"
+    formula: "L * l"
+    type: "int"
+  - name: "aire_carre"
+    formula: "cote_carre * cote_carre"
+    type: "int"
+  - name: "aire_totale"
+    formula: "aire_rect + aire_carre"
+    type: "int"
+
+statement:
+  text: |
+    Une figure est composée d'un rectangle {{ L }} cm $\times$ {{ l }} cm et d'un carré de côté {{ cote_carre }} cm accolés.
+    
+    Calculer l'aire totale.
+  figures: []
+
+answer:
+  text: |
+    Aire rectangle : ${{ L }} \times {{ l }} = {{ aire_rect }}$ cm²
+    
+    Aire carré : ${{ cote_carre }}^2 = {{ aire_carre }}$ cm²
+    
+    Aire totale : ${{ aire_rect }} + {{ aire_carre }} = \boxed{ {{ aire_totale }} \text{ cm}^2}$
+  figures: []

@@ -1,0 +1,45 @@
+meta:
+  id: "evenement_contraire"
+  version: "1"
+  name: "Utiliser l'événement contraire"
+  level: "4eme"
+  theme: "probabilites"
+  tags: ["événement contraire", "probabilité"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "p_gagner"
+    type: "float"
+    strategy: "choice"
+    choices: [0.3, 0.4, 0.6, 0.7]
+
+derived:
+  - name: "p_perdre"
+    formula: "1 - p_gagner"
+    type: "float"
+
+  - name: "p_gag_str"
+    formula: "str(p_gagner).replace('.', '{,}')"
+    type: "str"
+
+  - name: "p_perd_str"
+    formula: "str(p_perdre).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    La probabilité de gagner à un jeu est ${{ p_gag_str }}$.
+    
+    Quelle est la probabilité de perdre ?
+  figures: []
+
+answer:
+  text: |
+    Événements contraires : gagner et perdre.
+    
+    $P(\text{perdre}) = 1 - P(\text{gagner}) = 1 - {{ p_gag_str }} = {{ p_perd_str }}$
+  figures: []

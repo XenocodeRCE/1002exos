@@ -1,0 +1,38 @@
+meta:
+  id: "identifier_symetries_frise"
+  version: 1
+  name: "Identifier des symétries dans une frise"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["symetrie", "frise", "motif"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "pattern"
+    type: "str"
+    strategy: "choice"
+    choices: ["triangle", "arrow", "zigzag"]
+
+derived:
+  - name: "symetrie_type"
+    formula: "'Translation' if pattern == 'arrow' else 'Translation et symétries axiales'"
+    type: "str"
+
+statement:
+  text: |
+    Quelle(s) transformation(s) retrouve-t-on dans cette frise ?
+  figures:
+    - id: "frise1"
+      type: "frise"
+      data:
+        pattern: "{{ pattern }}"
+        repetitions: 4
+
+answer:
+  text: |
+    Transformations : \boxed{ {{ symetrie_type }} }
+  figures: []

@@ -1,0 +1,58 @@
+meta:
+  id: "image_par_expression"
+  version: 1
+  name: "Calculer l'image d'un nombre par une fonction"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["image", "calcul"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [-8, -7, -5, -4, 5, 7]
+
+  - name: "x"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "type_fonction"
+    type: "str"
+    strategy: "choice"
+    choices: ["affine", "carre"]
+
+derived:
+  - name: "expression"
+    formula: "(f'{a}x + {b}' if b >= 0 else f'{a}x - {abs(b)}') if type_fonction == 'affine' else (f'{a}x^2 + {b}' if b >= 0 else f'{a}x^2 - {abs(b)}')"
+    type: "str"
+
+  - name: "resultat"
+    formula: "a * x + b if type_fonction == 'affine' else a * x * x + b"
+    type: "int"
+
+  - name: "calcul"
+    formula: "(f'{a} \\\\times {x} {\" + \" + str(b) if b >= 0 else \" - \" + str(abs(b))} = {resultat}') if type_fonction == 'affine' else (f'{a} \\\\times {x}^2 {\" + \" + str(b) if b >= 0 else \" - \" + str(abs(b))} = {a} \\\\times {x*x} {\" + \" + str(b) if b >= 0 else \" - \" + str(abs(b))} = {resultat}')"
+    type: "str"
+
+statement:
+  text: |
+    Soit la fonction $f$ définie par $f(x) = {{ expression }}$.
+    
+    Calculer $f({{ x }})$.
+  figures: []
+
+answer:
+  text: |
+    $f({{ x }}) = {{ calcul }}$
+  figures: []

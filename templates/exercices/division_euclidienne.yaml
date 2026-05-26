@@ -1,0 +1,52 @@
+meta:
+  id: "division_euclidienne"
+  version: 1
+  name: "Division euclidienne — quotient et reste"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["division", "euclidienne", "probleme"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "nb_eleves"
+    type: "int"
+    strategy: "choice"
+    choices: [127, 147, 163, 185]
+
+  - name: "taille_equipe"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 14, 16, 18]
+
+derived:
+  - name: "nb_equipes"
+    formula: "nb_eleves // taille_equipe"
+    type: "int"
+
+  - name: "reste"
+    formula: "nb_eleves % taille_equipe"
+    type: "int"
+
+  - name: "manquant"
+    formula: "taille_equipe - reste if reste > 0 else 0"
+    type: "int"
+
+statement:
+  text: |
+    On répartit {{ nb_eleves }} élèves en équipes de {{ taille_equipe }}.
+    
+    Combien d'équipes complètes peut-on former ? Combien d'élèves manque-t-il pour former une équipe supplémentaire ?
+  figures: []
+
+answer:
+  text: |
+    Division euclidienne : ${{ nb_eleves }} = {{ taille_equipe }} \times {{ nb_equipes }} + {{ reste }}$
+    
+    - Nombre d'équipes complètes : $\boxed{ {{ nb_equipes }} }$
+    - Élèves restants : {{ reste }}
+    - Élèves manquants pour une équipe supplémentaire : $\boxed{ {{ manquant }} }$
+  figures: []

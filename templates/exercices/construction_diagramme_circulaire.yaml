@@ -1,0 +1,70 @@
+meta:
+  id: "construction_diagramme_circulaire"
+  version: 1
+  name: "Construire un diagramme circulaire"
+  level: "4eme"
+  theme: "statistiques"
+  tags: ["diagramme circulaire", "construction", "angles"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "eff_a"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 15, 18]
+
+  - name: "eff_b"
+    type: "int"
+    strategy: "choice"
+    choices: [8, 10, 12]
+
+  - name: "eff_c"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 5, 6]
+
+derived:
+  - name: "total"
+    formula: "eff_a + eff_b + eff_c"
+    type: "int"
+
+  - name: "angle_a"
+    formula: "round(360 * eff_a / total)"
+    type: "int"
+
+  - name: "angle_b"
+    formula: "round(360 * eff_b / total)"
+    type: "int"
+
+  - name: "angle_c"
+    formula: "360 - angle_a - angle_b"
+    type: "int"
+
+statement:
+  text: |
+    Construire un diagramme circulaire représentant la répartition suivante :
+    
+    | Catégorie | Effectif |
+    |---|---|
+    | A | {{ eff_a }} |
+    | B | {{ eff_b }} |
+    | C | {{ eff_c }} |
+    
+    Calculer d'abord les angles correspondants.
+  figures: []
+
+answer:
+  text: |
+    Total : {{ total }}
+    
+    Angles :
+    - Catégorie A : $\dfrac{ {{ eff_a }} }{ {{ total }} } \times 360° = {{ angle_a }}°$
+    - Catégorie B : $\dfrac{ {{ eff_b }} }{ {{ total }} } \times 360° = {{ angle_b }}°$
+    - Catégorie C : $\dfrac{ {{ eff_c }} }{ {{ total }} } \times 360° = {{ angle_c }}°$
+    
+    Tracer un cercle et reporter ces angles.
+  figures: []

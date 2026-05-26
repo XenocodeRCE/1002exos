@@ -1,0 +1,54 @@
+meta:
+  id: "factoriser_simple_4e"
+  version: 1
+  name: "Factoriser une expression"
+  level: "4eme"
+  theme: "calcul litteral"
+  tags: ["factorisation"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 6, 12, 15, 18, 27]
+
+  - name: "type_facto"
+    type: "str"
+    strategy: "choice"
+    choices: ["deux_termes", "x_carre"]
+
+derived:
+  - name: "facteur"
+    formula: "3 if k % 3 == 0 else k"
+    type: "int"
+
+  - name: "a"
+    formula: "k // facteur"
+    type: "int"
+
+  - name: "b"
+    formula: "(k + facteur) // facteur if type_facto == 'deux_termes' else k // facteur"
+    type: "int"
+
+  - name: "expression"
+    formula: "f'{k}x-{k + facteur}' if type_facto == 'deux_termes' else f'{k}x^2+{facteur}x'"
+    type: "str"
+
+  - name: "resultat"
+    formula: "f'{facteur}({a}x-{b})' if type_facto == 'deux_termes' else f'{facteur}x({b}x+1)'"
+    type: "str"
+
+statement:
+  text: |
+    Factoriser : ${{ expression }}$
+  figures: []
+
+answer:
+  text: |
+    ${{ expression }} = {{ resultat }}$
+  figures: []

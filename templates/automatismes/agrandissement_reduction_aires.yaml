@@ -1,0 +1,63 @@
+meta:
+  id: "agrandissement_reduction_aires"
+  version: 1
+  name: "Calculer aires après agrandissement/réduction"
+  level: "4eme"
+  theme: "grandeurs"
+  tags: ["agrandissement", "réduction", "aires"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "type_transfo"
+    type: "str"
+    strategy: "choice"
+    choices: ["agrandissement", "reduction"]
+
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "aire_initiale"
+    type: "int"
+    strategy: "choice"
+    choices: [18, 24, 36, 48]
+
+derived:
+  - name: "aire_nouvelle"
+    formula: "aire_initiale * k * k if type_transfo == 'agrandissement' else aire_initiale // (k * k)"
+    type: "int"
+
+  - name: "action"
+    formula: "'agrandissement' if type_transfo == 'agrandissement' else 'réduction'"
+    type: "str"
+
+  - name: "facteur_desc"
+    formula: "f'rapport {k}' if type_transfo == 'agrandissement' else f'rapport 1/{k}'"
+    type: "str"
+
+  - name: "multiplicateur"
+    formula: "k * k"
+    type: "int"
+
+statement:
+  text: |
+    Un rectangle a une aire de {{ aire_initiale }} cm².
+    
+    On applique un {{ action }} de {{ facteur_desc }}.
+    
+    Quelle est la nouvelle aire ?
+  figures: []
+
+answer:
+  text: |
+    Lors d'un {{ action }} de rapport $k$, l'aire est multipliée par $k^2$.
+    
+    Ici, $k = {{ k if type_transfo == 'agrandissement' else f'1/{k}' }}$, donc l'aire est multipliée par {{ multiplicateur if type_transfo == 'agrandissement' else f'1/{multiplicateur}' }}.
+    
+    Nouvelle aire : {{ aire_nouvelle }} cm²
+  figures: []

@@ -1,0 +1,103 @@
+niveau: "5eme"
+themes:
+  - nom: "Nombres et calculs"
+    templates:
+      - auto_fraction_de
+      - ecriture_decimale_fractionnaire
+      - pourcentage_dun_nombre
+      - decomposition_fraction_entier
+      - oppose_nombre_relatif
+      - fractions_egales
+      - simplification_fraction_5e
+      - encadrement_fraction_entiers
+      - priorites_operations
+      - addition_relatifs
+      - addition_fractions_5e
+      - multiples_diviseurs
+      - liste_diviseurs
+      - criteres_divisibilite
+      - division_euclidienne
+      - decomposition_facteurs_premiers_5e
+      - simplification_par_decomposition
+      - probleme_divisibilite_5e
+      - nombres_premiers_inf30
+      - reduire_expression_5e
+      - notation_litterale
+      - substitution_valeur
+      - test_egalite
+      - forme_generale_multiples
+      - demontrer_propriete_entiers
+      - expression_programme_calcul
+      - programme_calcul_5e
+
+  - nom: "Organisation et gestion de données"
+    templates:
+      - auto_mediane
+      - tableau_effectifs
+      - lecture_diagramme_batons
+      - construction_diagramme
+      - calcul_effectif_frequence
+      - moyenne_simple
+      - moyenne_ponderee_5e
+      - probabilite_de_equiproba
+      - probabilite_urne_5e
+      - echelle_probabilite
+      - reconnaitre_proportionnalite
+      - partage_ratio
+      - quatrieme_proportionnelle_5e
+      - pourcentage_simple
+      - probleme_echelle
+      - echelle_carte
+      - prix_reduction
+      - tableau_valeurs_dependance
+      - formule_dependance
+
+  - nom: "Grandeurs et mesures"
+    templates:
+      - auto_conversion_duree
+      - calcul_durees
+      - conversion_durees
+      - perimetre_aire_rectangle
+      - perimetre_aire_triangle
+      - perimetre_aire_disque
+      - perimetre_aire_parallelogramme
+      - aire_assemblage_figures
+      - volume_pave_droit
+      - volume_cylindre
+      - volume_prisme_droit
+      - volume_assemblage
+      - conversion_longueurs
+      - conversion_aires
+      - conversion_volumes
+      - conversion_volume_contenance
+
+  - nom: "Espace et géométrie"
+    templates:
+      - auto_angle_triangle_rectangle
+      - auto_droite_graduee_qcm
+      - placer_nombres_droite_graduee
+      - ranger_fractions
+      - somme_angles_triangle
+      - inegalite_triangulaire
+      - vraisemblance_resultat
+      - reconnaitre_solides
+      - construction_triangle
+      - construction_parallelogramme
+      - demontrer_parallelogramme
+      - coordonnees_repere_orthogonal
+      - patron_pave_droit
+      - angles_alternes_internes
+      - symetrie_centrale_point
+      - symetrie_centrale_figure
+      - identifier_symetries_frise
+
+  - nom: "Algorithmique et programmation"
+    templates:
+      - auto_polygone_scratch
+      - scratch_polygone_regulier
+      - scratch_ordonner_blocs
+      - scratch_decrire_programme
+      - scratch_variable
+      - scratch_condition
+      - algorithmique_debranchee
+

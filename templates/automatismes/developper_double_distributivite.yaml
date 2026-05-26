@@ -1,0 +1,86 @@
+meta:
+  id: "developper_double_distributivite"
+  version: 1
+  name: "Développer avec double distributivité"
+  level: "3eme"
+  theme: "calcul litteral"
+  tags: ["développement", "double distributivité"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3, 4]
+
+  - name: "c"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 6, 7]
+
+  - name: "d"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 4, 5]
+
+  - name: "signe_b"
+    type: "int"
+    strategy: "choice"
+    choices: [1, -1]
+
+  - name: "signe_d"
+    type: "int"
+    strategy: "choice"
+    choices: [1, -1]
+
+derived:
+  - name: "terme1"
+    formula: "f'{a}x' if a > 1 else 'x'"
+    type: "str"
+
+  - name: "terme2"
+    formula: "f' - {b}' if signe_b == -1 else f' + {b}'"
+    type: "str"
+
+  - name: "terme3"
+    formula: "f'{c}x' if c > 1 else 'x'"
+    type: "str"
+
+  - name: "terme4"
+    formula: "f' - {d}' if signe_d == -1 else f' + {d}'"
+    type: "str"
+
+  - name: "coef_x2"
+    formula: "a * c"
+    type: "int"
+
+  - name: "coef_x"
+    formula: "a * d * signe_d + c * b * signe_b"
+    type: "int"
+
+  - name: "const"
+    formula: "b * d * signe_b * signe_d"
+    type: "int"
+
+  - name: "resultat"
+    formula: "f'{coef_x2}x^2' + (f' + {coef_x}x' if coef_x > 0 else (f' - {abs(coef_x)}x' if coef_x < 0 else '')) + (f' + {const}' if const > 0 else (f' - {abs(const)}' if const != 0 else ''))"
+    type: "str"
+
+statement:
+  text: |
+    Développer et réduire : $({{ terme1 }}{{ terme2 }})({{ terme3 }}{{ terme4 }})$
+  figures: []
+
+answer:
+  text: |
+    $({{ terme1 }}{{ terme2 }})({{ terme3 }}{{ terme4 }}) = {{ resultat }}$
+  figures: []

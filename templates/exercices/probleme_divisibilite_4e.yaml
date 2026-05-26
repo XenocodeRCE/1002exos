@@ -1,0 +1,65 @@
+meta:
+  id: "probleme_divisibilite_4e"
+  version: 1
+  name: "Problème de divisibilité (bouquets, groupes identiques)"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["divisibilité", "PGCD", "problème"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "n1"
+    type: "int"
+    strategy: "choice"
+    choices: [434, 546, 294]
+
+  - name: "n2"
+    type: "int"
+    strategy: "choice"
+    choices: [620, 780, 420]
+
+  - name: "type_pb"
+    type: "str"
+    strategy: "choice"
+    choices: ["bouquets", "groupes"]
+
+derived:
+  - name: "pgcd"
+    formula: "__import__('math').gcd(n1, n2)"
+    type: "int"
+
+  - name: "q1"
+    formula: "n1 // pgcd"
+    type: "int"
+
+  - name: "q2"
+    formula: "n2 // pgcd"
+    type: "int"
+
+  - name: "contexte"
+    formula: "f\"Un fleuriste a {n1} roses et {n2} tulipes. Il veut faire des bouquets identiques. Quel est le nombre maximum de bouquets qu'il peut faire ?\" if type_pb == 'bouquets' else f'On veut répartir {n1} filles et {n2} garçons en groupes identiques. Quel est le nombre maximum de groupes ?'"
+    type: "str"
+
+  - name: "objet"
+    formula: "'bouquets' if type_pb == 'bouquets' else 'groupes'"
+    type: "str"
+
+statement:
+  text: |
+    {{ contexte.format(n1=n1, n2=n2) }}
+  figures: []
+
+answer:
+  text: |
+    Il faut trouver le PGCD de {{ n1 }} et {{ n2 }}.
+    
+    $\text{PGCD}({{ n1 }}, {{ n2 }}) = {{ pgcd }}$
+    
+    On peut faire **{{ pgcd }}** {{ objet }} identiques.
+    
+    Chaque {{ "bouquet" if type_pb == "bouquets" else "groupe" }} contiendra {{ q1 }} {{ "roses" if type_pb == "bouquets" else "filles" }} et {{ q2 }} {{ "tulipes" if type_pb == "bouquets" else "garçons" }}.
+  figures: []

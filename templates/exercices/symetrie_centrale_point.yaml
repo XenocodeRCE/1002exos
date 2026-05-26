@@ -1,0 +1,62 @@
+meta:
+  id: "symetrie_centrale_point"
+  version: 1
+  name: "Symétrique d'un point par symétrie centrale"
+  level: "5eme"
+  theme: "geometrie"
+  tags: ["symetrie_centrale", "point", "transformation"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "px"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3]
+  - name: "py"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2]
+
+derived:
+  - name: "sx"
+    formula: "-px"
+    type: "int"
+  - name: "sy"
+    formula: "-py"
+    type: "int"
+
+statement:
+  text: |
+    Construire le symétrique M' du point M par rapport à O (origine).
+  figures:
+    - id: "sym1"
+      type: "symetrie_centrale_point"
+      data:
+        center:
+          x: 0
+          y: 0
+        point:
+          name: "M"
+          x: "{{ px }}"
+          y: "{{ py }}"
+        show_image: false
+
+answer:
+  text: |
+    Le symétrique M' a pour coordonnées : $M'({{ sx }} ; {{ sy }})$
+  figures:
+    - id: "sol1"
+      type: "symetrie_centrale_point"
+      data:
+        center:
+          x: 0
+          y: 0
+        point:
+          name: "M"
+          x: "{{ px }}"
+          y: "{{ py }}"
+        show_image: true

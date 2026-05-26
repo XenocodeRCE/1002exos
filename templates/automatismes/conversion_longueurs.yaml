@@ -1,0 +1,43 @@
+meta:
+  id: "conversion_longueurs"
+  version: 1
+  name: "Convertir des unités de longueur"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["conversion", "longueur"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "val"
+    type: "int"
+    strategy: "choice"
+    choices: [250, 3500, 12000, 350000]
+  - name: "unite_dep"
+    type: "str"
+    strategy: "choice"
+    choices: ["m", "m", "m", "m"]
+  - name: "unite_arr"
+    type: "str"
+    strategy: "choice"
+    choices: ["km", "km", "km", "km"]
+
+derived:
+  - name: "resultat"
+    formula: "val / 1000"
+    type: "float"
+
+statement:
+  text: |
+    Convertir {{ val }} m en km.
+  figures: []
+
+answer:
+  text: |
+    $1 \text{ km} = 1\,000 \text{ m}$
+    
+    ${{ val }} \text{ m} = {{ val }} \div 1\,000 = \boxed{ {{ resultat }} \text{ km}}$
+  figures: []

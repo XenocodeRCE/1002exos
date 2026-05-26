@@ -1,0 +1,58 @@
+meta:
+  id: "scratch_condition_boucle"
+  version: 1
+  name: "Programme avec « si…alors » et « répéter…fois »"
+  level: "4eme"
+  theme: "algorithmique"
+  tags: ["Scratch", "condition", "boucle"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "n_repetitions"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 8, 10]
+
+  - name: "condition"
+    type: "str"
+    strategy: "choice"
+    choices: ["x_positif", "nombre_pair"]
+
+derived:
+  - name: "test"
+    formula: "'(x) > 0' if condition == 'x_positif' else '((nombre) modulo 2) = 0'"
+    type: "str"
+
+  - name: "action_vrai"
+    formula: "'Dire « Positif »' if condition == 'x_positif' else 'Dire « Pair »'"
+    type: "str"
+
+  - name: "action_faux"
+    formula: "'Dire « Négatif ou nul »' if condition == 'x_positif' else 'Dire « Impair »'"
+    type: "str"
+
+statement:
+  text: |
+    Écrire un programme Scratch qui répète {{ n_repetitions }} fois :
+    - Demander un nombre à l'utilisateur
+    - Si {{ "le nombre est positif" if condition == "x_positif" else "le nombre est pair" }}, afficher {{ "« Positif »" if condition == "x_positif" else "« Pair »" }}
+    - Sinon, afficher {{ "« Négatif ou nul »" if condition == "x_positif" else "« Impair »" }}
+  figures: []
+
+answer:
+  text: |
+    Script :
+    
+    **Répéter** {{ n_repetitions }} **fois** :
+    
+    - **Demander** « Entrer un nombre » **et attendre**
+    - **Mettre** `nombre` **à** (réponse)
+    - **Si** {{ test }} **alors** :
+      - {{ action_vrai }}
+    - **Sinon** :
+      - {{ action_faux }}
+  figures: []

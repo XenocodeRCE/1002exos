@@ -1,0 +1,81 @@
+meta:
+  id: "probleme_fonctions"
+  version: 1
+  name: "Résoudre un problème modélisé par une fonction"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["problème", "fonction", "équation"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "L"
+    type: "int"
+    strategy: "choice"
+    choices: [20, 24, 30]
+
+  - name: "l"
+    type: "int"
+    strategy: "choice"
+    choices: [15, 18, 20]
+
+  - name: "aire_cible"
+    type: "float"
+    strategy: "choice"
+    choices: [150.0, 180.0, 200.0, 250.0]
+
+derived:
+  - name: "perimetre_initial"
+    formula: "2 * (L + l)"
+    type: "int"
+
+  - name: "aire_initiale"
+    formula: "L * l"
+    type: "int"
+
+  - name: "coef_x"
+    formula: "-4"
+    type: "int"
+
+  - name: "coef_x2"
+    formula: "4"
+    type: "int"
+
+  - name: "const"
+    formula: "aire_initiale - aire_cible"
+    type: "float"
+
+  - name: "x_solution"
+    formula: "round(((L + l) - ((L + l)**2 - aire_cible)**0.5) / 2, 2)"
+    type: "float"
+
+statement:
+  text: |
+    Une feuille de carton rectangulaire mesure {{ L }} cm × {{ l }} cm.
+    
+    On découpe un carré de côté $x$ cm dans chaque coin, puis on plie pour former une boîte sans couvercle.
+    
+    Pour quelle valeur de $x$ l'aire de la base de la boîte est-elle égale à {{ aire_cible }} cm² ?
+  figures: []
+
+answer:
+  text: |
+    **Dimensions de la base :**
+    
+    Longueur : ${{ L }} - 2x$
+    
+    Largeur : ${{ l }} - 2x$
+    
+    **Aire de la base :**
+    
+    $A(x) = ({{ L }} - 2x)({{ l }} - 2x)$
+    
+    On résout $A(x) = {{ aire_cible }}$ :
+    
+    $({{ L }} - 2x)({{ l }} - 2x) = {{ aire_cible }}$
+    
+    En développant et résolvant, on trouve $x \\approx {{ x_solution }}$ cm
+  figures: []

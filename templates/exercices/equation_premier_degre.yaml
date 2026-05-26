@@ -1,0 +1,58 @@
+meta:
+  id: "exo_equation_premier_degre"
+  version: 1
+  name: "Équation du premier degré"
+  level: "4eme"
+  theme: "algebre"
+  tags: ["equation", "premier_degre", "resolution", "algebre"]
+  duration_minutes: 6
+  points: 1.5
+  category: "exercice"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "a"
+    type: "int"
+    description: "Coefficient de x (positif)"
+    strategy: "choice"
+    choices: [2, 3, 4, 5, 6]
+
+  - name: "b"
+    type: "int"
+    description: "Constante au membre gauche"
+    strategy: "range"
+    min: 1
+    max: 15
+
+  - name: "sol"
+    type: "int"
+    description: "Solution entière"
+    strategy: "range"
+    min: 1
+    max: 12
+
+derived:
+  - name: "c"
+    formula: "a * sol + b"
+    type: "int"
+
+  - name: "lhs_minus_b"
+    formula: "c - b"
+    type: "int"
+
+statement:
+  text: |
+    Résoudre l'équation :
+    \[ {{ a }}x + {{ b }} = {{ c }} \]
+  figures: []
+
+answer:
+  text: |
+    ${{ a }}x + {{ b }} = {{ c }}$
+    ${{ a }}x = {{ c }} - {{ b }}$
+    ${{ a }}x = {{ lhs_minus_b }}$
+    $x = \dfrac{ {{ lhs_minus_b }} }{ {{ a }} } = \boxed{ {{ sol }} }$
+
+    \textit{Vérification :} ${{ a }} \times {{ sol }} + {{ b }} = {{ lhs_minus_b }} + {{ b }} = {{ c }}$ \checkmark
+  figures: []

@@ -1,0 +1,44 @@
+meta:
+  id: "volume_pave_droit"
+  version: 1
+  name: "Volume d'un pavé droit"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["volume", "pave"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "L"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 8
+  - name: "l"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 5
+  - name: "h"
+    type: "int"
+    strategy: "range"
+    min: 2
+    max: 6
+
+derived:
+  - name: "volume"
+    formula: "L * l * h"
+    type: "int"
+
+statement:
+  text: |
+    Calculer le volume d'un pavé droit de dimensions {{ L }} cm, {{ l }} cm et {{ h }} cm.
+  figures: []
+
+answer:
+  text: |
+    $V = L \times l \times h = {{ L }} \times {{ l }} \times {{ h }} = \boxed{ {{ volume }} \text{ cm}^3}$
+  figures: []

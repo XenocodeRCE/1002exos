@@ -1,0 +1,78 @@
+meta:
+  id: "comparaison_fractions_4e"
+  version: 1
+  name: "Comparer des fractions (positives ou négatives)"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["fractions", "comparaison"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "num1"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7, 11, 13]
+
+  - name: "den1"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 15, 18, 24, 30]
+
+  - name: "num2"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 7, 11, 13, 17]
+
+  - name: "den2"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 15, 18, 24, 30]
+
+  - name: "signe1"
+    type: "int"
+    strategy: "choice"
+    choices: [1, -1]
+
+  - name: "signe2"
+    type: "int"
+    strategy: "choice"
+    choices: [1, -1]
+
+derived:
+  - name: "frac1"
+    formula: "signe1 * num1 / den1"
+    type: "float"
+
+  - name: "frac2"
+    formula: "signe2 * num2 / den2"
+    type: "float"
+
+  - name: "symbole"
+    formula: "'>' if frac1 > frac2 else ('<' if frac1 < frac2 else '=')"
+    type: "str"
+
+  - name: "signe1_str"
+    formula: "'-' if signe1 < 0 else ''"
+    type: "str"
+
+  - name: "signe2_str"
+    formula: "'-' if signe2 < 0 else ''"
+    type: "str"
+
+statement:
+  text: |
+    Comparer : ${{ signe1_str }}\dfrac{ {{ num1 }} }{ {{ den1 }} }$ … ${{ signe2_str }}\dfrac{ {{ num2 }} }{ {{ den2 }} }$
+    
+    Compléter par $<$, $>$ ou $=$.
+  figures: []
+
+answer:
+  text: |
+    Décimales : ${{ signe1_str }}\dfrac{ {{ num1 }} }{ {{ den1 }} } \approx {{ frac1 }}$ ; ${{ signe2_str }}\dfrac{ {{ num2 }} }{ {{ den2 }} } \approx {{ frac2 }}$
+    
+    ${{ signe1_str }}\dfrac{ {{ num1 }} }{ {{ den1 }} } {{ symbole }} {{ signe2_str }}\dfrac{ {{ num2 }} }{ {{ den2 }} }$
+  figures: []

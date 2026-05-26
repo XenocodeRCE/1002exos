@@ -1,0 +1,58 @@
+meta:
+  id: "conversion_grandeurs_composees_3e"
+  version: 1
+  name: "Convertir grandeurs composées"
+  level: "3eme"
+  theme: "grandeurs"
+  tags: ["conversion", "grandeurs composées"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "type_conversion"
+    type: "str"
+    strategy: "choice"
+    choices: ["m3_s_vers_L_h", "km_h_vers_m_s"]
+
+  - name: "valeur"
+    type: "float"
+    strategy: "choice"
+    choices: [2.5, 3.0, 5.0, 72.0, 90.0, 108.0]
+
+derived:
+  - name: "resultat"
+    formula: "round(valeur * 3600 * 1000, 0) if type_conversion == 'm3_s_vers_L_h' else round(valeur / 3.6, 2)"
+    type: "float"
+
+  - name: "valeur_str"
+    formula: "str(valeur).replace('.', '{,}')"
+    type: "str"
+
+  - name: "resultat_str"
+    formula: "str(int(resultat)) if type_conversion == 'm3_s_vers_L_h' else str(resultat).replace('.', '{,}')"
+    type: "str"
+
+  - name: "unite_depart"
+    formula: "'m³/s' if type_conversion == 'm3_s_vers_L_h' else 'km/h'"
+    type: "str"
+
+  - name: "unite_arrivee"
+    formula: "'L/h' if type_conversion == 'm3_s_vers_L_h' else 'm/s'"
+    type: "str"
+
+statement:
+  text: |
+    Convertir ${{ valeur_str }}$ {{ unite_depart }} en {{ unite_arrivee }}.
+  figures: []
+
+answer:
+  text: |
+    {{ "$1 \\ m^3 = 1000 \\ L$ et $1 \\ h = 3600 \\ s$" if type_conversion == "m3_s_vers_L_h" else "$1 \\ km = 1000 \\ m$ et $1 \\ h = 3600 \\ s$" }}
+    
+    {{ "$1 \\ m^3/s = 1000 \\\\times 3600 = 3\\\\ 600\\\\ 000 \\ L/h$" if type_conversion == "m3_s_vers_L_h" else "$1 \\ km/h = \\\\frac{1000}{3600} \\\\approx 0{,}278 \\ m/s$" }}
+    
+    ${{ valeur_str }}$ {{ unite_depart }} $= {{ resultat_str }}$ {{ unite_arrivee }}
+  figures: []

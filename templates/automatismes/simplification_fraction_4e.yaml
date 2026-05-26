@@ -1,0 +1,47 @@
+meta:
+  id: "simplification_fraction_4e"
+  version: 1
+  name: "Simplifier une fraction"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["fractions", "simplification"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "num_simple"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 7, 11, 13]
+
+  - name: "den_simple"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 9, 27]
+
+  - name: "k"
+    type: "int"
+    strategy: "choice"
+    choices: [5, 7, 10, 12, 15]
+
+derived:
+  - name: "num"
+    formula: "num_simple * k"
+    type: "int"
+
+  - name: "den"
+    formula: "den_simple * k"
+    type: "int"
+
+statement:
+  text: |
+    Simplifier la fraction : $\dfrac{ {{ num }} }{ {{ den }} }$
+  figures: []
+
+answer:
+  text: |
+    $\dfrac{ {{ num }} }{ {{ den }} } = \dfrac{ {{ num_simple }} \times {{ k }} }{ {{ den_simple }} \times {{ k }} } = \dfrac{ {{ num_simple }} }{ {{ den_simple }} }$
+  figures: []

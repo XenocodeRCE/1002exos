@@ -1,0 +1,45 @@
+meta:
+  id: "multiples_diviseurs"
+  version: 1
+  name: "Identifier multiples ou diviseurs"
+  level: "5eme"
+  theme: "nombres"
+  tags: ["multiples", "diviseurs"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "ref"
+    type: "int"
+    strategy: "choice"
+    choices: [12, 14, 15, 18]
+
+derived:
+  - name: "mult1"
+    formula: "ref * 4"
+    type: "int"
+
+  - name: "mult2"
+    formula: "ref * 7"
+    type: "int"
+
+  - name: "non_mult"
+    formula: "ref * 5 + 3"
+    type: "int"
+
+statement:
+  text: |
+    Parmi les nombres {{ mult1 }}, {{ non_mult }}, {{ mult2 }}, lesquels sont des multiples de {{ ref }} ?
+  figures: []
+
+answer:
+  text: |
+    - ${{ mult1 }} = {{ ref }} \times 4$ $\checkmark$
+    - ${{ non_mult }}$ : division par {{ ref }} donne un reste $\boldsymbol{\times}$
+    - ${{ mult2 }} = {{ ref }} \times 7$ $\checkmark$
+    
+    \boxed{\text{Multiples : } {{ mult1 }}, {{ mult2 }}}
+  figures: []

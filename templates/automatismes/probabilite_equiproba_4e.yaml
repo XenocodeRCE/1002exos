@@ -1,0 +1,65 @@
+meta:
+  id: "probabilite_equiproba_4e"
+  version: 1
+  name: "Calculer une probabilité (équiprobabilité)"
+  level: "4eme"
+  theme: "probabilites"
+  tags: ["probabilité", "équiprobabilité", "urne"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "n_rouge"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2]
+
+  - name: "n_orange"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5]
+
+  - name: "n_bleu"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3]
+
+derived:
+  - name: "total"
+    formula: "n_rouge + n_orange + n_bleu"
+    type: "int"
+
+  - name: "p_orange"
+    formula: "n_orange / total"
+    type: "float"
+
+  - name: "p_str"
+    formula: "f'{n_orange}/{total}'"
+    type: "str"
+
+  - name: "p_decimal"
+    formula: "round(p_orange, 3)"
+    type: "float"
+
+  - name: "p_dec_str"
+    formula: "str(p_decimal).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Une urne contient {{ n_rouge }} boule(s) rouge(s), {{ n_orange }} orange(s), {{ n_bleu }} bleue(s).
+    
+    On tire une boule au hasard. Quelle est la probabilité d'obtenir une boule orange ?
+  figures: []
+
+answer:
+  text: |
+    Nombre d'issues favorables : {{ n_orange }}
+    
+    Nombre total d'issues : {{ total }}
+    
+    $P(\text{orange}) = \dfrac{ {{ n_orange }} }{ {{ total }} } = {{ p_dec_str }}$
+  figures: []

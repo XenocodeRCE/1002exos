@@ -1,0 +1,53 @@
+meta:
+  id: "racine_carree_geometrie"
+  version: 1
+  name: "Utiliser √ en lien avec Pythagore"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["racine carrée", "géométrie", "carré"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "aire"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 12, 15, 18, 20, 24]
+
+derived:
+  - name: "cote"
+    formula: "aire ** 0.5"
+    type: "float"
+
+  - name: "perimetre"
+    formula: "4 * cote"
+    type: "float"
+
+  - name: "perimetre_approx"
+    formula: "round(perimetre, 2)"
+    type: "float"
+
+  - name: "perim_str"
+    formula: "str(perimetre_approx).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Un carré a une aire de {{ aire }} cm². 
+    
+    1. Quelle est la longueur exacte de son côté ?
+    2. Quelle est la valeur exacte de son périmètre ?
+    3. Donner une valeur approchée du périmètre au centième.
+  figures: []
+
+answer:
+  text: |
+    1. Côté : $\sqrt{ {{ aire }} }$ cm
+    
+    2. Périmètre : $4 \times \sqrt{ {{ aire }} } = 4\sqrt{ {{ aire }} }$ cm
+    
+    3. Valeur approchée : $4\sqrt{ {{ aire }} } \approx {{ perim_str }}$ cm
+  figures: []

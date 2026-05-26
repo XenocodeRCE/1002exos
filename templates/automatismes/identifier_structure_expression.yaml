@@ -1,0 +1,46 @@
+meta:
+  id: "identifier_structure_expression"
+  version: 1
+  name: "Identifier somme ou produit dans une expression"
+  level: "4eme"
+  theme: "calcul litteral"
+  tags: ["structure", "expression"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_4eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 4, 8, 12]
+
+derived:
+  - name: "expr1"
+    formula: "f'{a}x+{b}'"
+    type: "str"
+
+  - name: "expr2"
+    formula: "f'{a}(x+{b // a})'"
+    type: "str"
+
+statement:
+  text: |
+    Identifier la dernière opération dans chaque expression :
+    
+    - ${{ expr1 }}$ : somme ou produit ?
+    - ${{ expr2 }}$ : somme ou produit ?
+  figures: []
+
+answer:
+  text: |
+    - ${{ expr1 }}$ est une **somme**
+    - ${{ expr2 }}$ est un **produit**
+  figures: []

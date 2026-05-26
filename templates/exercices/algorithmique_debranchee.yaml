@@ -1,0 +1,53 @@
+meta:
+  id: "algorithmique_debranchee"
+  version: 1
+  name: "Algorithmique débranchée (trace d'exécution)"
+  level: "5eme"
+  theme: "algorithmique"
+  tags: ["algorithme", "trace", "debranché"]
+  duration_minutes: 4
+  points: 1.5
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "init"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5]
+  - name: "mult"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 3]
+
+derived:
+  - name: "etape1"
+    formula: "init"
+    type: "int"
+  - name: "etape2"
+    formula: "etape1 * mult"
+    type: "int"
+  - name: "etape3"
+    formula: "etape2 + 1"
+    type: "int"
+
+statement:
+  text: |
+    Exécuter cet algorithme avec n = {{ init }} :
+    
+    1. Lire n
+    2. Calculer n × {{ mult }}
+    3. Ajouter 1
+    4. Afficher le résultat
+  figures: []
+
+answer:
+  text: |
+    \textbf{Trace d'exécution :}
+    
+    1. n = {{ init }}
+    2. n × {{ mult }} = {{ etape2 }}
+    3. {{ etape2 }} + 1 = {{ etape3 }}
+    4. Résultat : \boxed{ {{ etape3 }} }
+  figures: []

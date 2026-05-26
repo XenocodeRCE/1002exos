@@ -1,0 +1,57 @@
+meta:
+  id: "scratch_jeu_2_lutins"
+  version: 1
+  name: "Créer un jeu avec 2 lutins et interactions"
+  level: "3eme"
+  theme: "algorithmique"
+  tags: ["Scratch", "jeu", "interactions"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "type_jeu"
+    type: "str"
+    strategy: "choice"
+    choices: ["poursuite", "evitement", "collecte"]
+
+  - name: "controle"
+    type: "str"
+    strategy: "choice"
+    choices: ["clavier", "souris"]
+
+derived:
+  - name: "objectif"
+    formula: "'attraper le lutin 2' if type_jeu == 'poursuite' else ('éviter le lutin 2' if type_jeu == 'evitement' else 'collecter les objets')"
+    type: "str"
+
+  - name: "detection"
+    formula: "'lutin 1 touche lutin 2 → gagné' if type_jeu == 'poursuite' else ('lutin 1 touche lutin 2 → perdu' if type_jeu == 'evitement' else 'lutin 1 touche objet → score +1')"
+    type: "str"
+
+statement:
+  text: |
+    Créer un jeu Scratch avec 2 lutins :
+    
+    - Lutin 1 : contrôlé par le {{ controle }}
+    - Lutin 2 : se déplace {{ "aléatoirement" if type_jeu in ["poursuite", "evitement"] else "vers le joueur" }}
+    
+    Objectif : {{ objectif }}
+  figures: []
+
+answer:
+  text: |
+    **Lutin 1 (joueur) :**
+    
+    - {{ "Si flèche haut pressée → avancer" if controle == "clavier" else "S'orienter vers le pointeur de souris, avancer" }}
+    
+    **Lutin 2 :**
+    
+    - {{ "Se déplacer aléatoirement" if type_jeu in ["poursuite", "evitement"] else "S'orienter vers lutin 1" }}
+    
+    **Détection :**
+    
+    {{ detection }}
+  figures: []

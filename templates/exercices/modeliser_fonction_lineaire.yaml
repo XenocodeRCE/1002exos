@@ -1,0 +1,52 @@
+meta:
+  id: "modeliser_fonction_lineaire"
+  version: 1
+  name: "Modéliser une situation par une fonction linéaire"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["fonction linéaire", "modélisation"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_3eme"
+
+params:
+  - name: "vitesse"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 4, 5, 6, 8]
+
+  - name: "type_situation"
+    type: "str"
+    strategy: "choice"
+    choices: ["mobile", "remplissage"]
+
+derived:
+  - name: "unite_x"
+    formula: "'temps (en s)' if type_situation == 'mobile' else 'temps (en min)'"
+    type: "str"
+
+  - name: "unite_y"
+    formula: "'distance (en m)' if type_situation == 'mobile' else 'volume (en L)'"
+    type: "str"
+
+  - name: "enonce"
+    formula: "f'Un mobile se déplace à {vitesse} m/s.' if type_situation == 'mobile' else f'Un robinet remplit un réservoir à raison de {vitesse} L/min.'"
+    type: "str"
+
+statement:
+  text: |
+    {{ enonce }}
+    
+    Exprimer {{ "la distance parcourue $d$" if type_situation == "mobile" else "le volume d'eau $V$" }} en fonction du {{ unite_x.split('(')[0].strip() }} $t$.
+  figures: []
+
+answer:
+  text: |
+    Il s'agit d'une situation de proportionnalité.
+    
+    {{ "Distance = vitesse × temps" if type_situation == "mobile" else "Volume = débit × temps" }}
+    
+    ${{ "d" if type_situation == "mobile" else "V" }}(t) = {{ vitesse }}t$
+  figures: []

@@ -1,0 +1,38 @@
+meta:
+  id: "scratch_ordonner_blocs"
+  version: 1
+  name: "Ordonner des blocs Scratch"
+  level: "5eme"
+  theme: "algorithmique"
+  tags: ["scratch", "ordre", "logique"]
+  duration_minutes: 3
+  points: 1
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "objectif"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2]
+
+derived:
+  - name: "consigne"
+    formula: "'Dessiner un carré de côté 100' if objectif == 1 else 'Répéter « Bonjour » 5 fois'"
+    type: "str"
+  - name: "reponse"
+    formula: "\"1. Stylo en position d'écriture\\\\n2. Répéter 4 fois\\\\n3. Avancer de 100\\\\n4. Tourner de 90 degrés\" if objectif == 1 else \"1. Mettre compteur à 0\\\\n2. Répéter jusqu'à compteur = 5\\\\n3. Dire « Bonjour »\\\\n4. Ajouter 1 au compteur\""
+    type: "str"
+
+statement:
+  text: |
+    Remettre dans l'ordre les blocs Scratch pour : {{ consigne }}
+  figures: []
+
+answer:
+  text: |
+    \textbf{Ordre correct :}
+    
+    {{ reponse }}
+  figures: []

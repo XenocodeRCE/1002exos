@@ -1,0 +1,69 @@
+meta:
+  id: "calcul_effectif_frequence"
+  version: 1
+  name: "Calculer effectifs et fréquences"
+  level: "5eme"
+  theme: "statistiques"
+  tags: ["effectif", "frequence", "tableau"]
+  duration_minutes: 4
+  points: 1.5
+  category: "exercice"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "e1"
+    type: "int"
+    strategy: "range"
+    min: 8
+    max: 12
+  - name: "e2"
+    type: "int"
+    strategy: "range"
+    min: 6
+    max: 10
+  - name: "e3"
+    type: "int"
+    strategy: "range"
+    min: 4
+    max: 8
+
+derived:
+  - name: "total"
+    formula: "e1 + e2 + e3"
+    type: "int"
+  - name: "f1"
+    formula: "e1 / total"
+    type: "float"
+  - name: "f2"
+    formula: "e2 / total"
+    type: "float"
+  - name: "f3"
+    formula: "e3 / total"
+    type: "float"
+
+statement:
+  text: |
+    Compléter le tableau avec les fréquences :
+    
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    Couleur & Rouge & Vert & Bleu \\
+    \hline
+    Effectif & {{ e1 }} & {{ e2 }} & {{ e3 }} \\
+    \hline
+    Fréquence & ? & ? & ? \\
+    \hline
+    \end{tabular}
+  figures: []
+
+answer:
+  text: |
+    Effectif total : {{ total }}
+    
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    Fréquence & $\dfrac{ {{ e1 }} }{ {{ total }} } = {{ "%.2f" | format(f1) }}$ & $\dfrac{ {{ e2 }} }{ {{ total }} } = {{ "%.2f" | format(f2) }}$ & $\dfrac{ {{ e3 }} }{ {{ total }} } = {{ "%.2f" | format(f3) }}$ \\
+    \hline
+    \end{tabular}
+  figures: []

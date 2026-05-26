@@ -1,0 +1,54 @@
+meta:
+  id: "cosinus_calcul_longueur"
+  version: 1
+  name: "Calculer une longueur avec le cosinus"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["cosinus", "longueur", "triangle rectangle"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "angle"
+    type: "int"
+    strategy: "choice"
+    choices: [30, 45, 60, 67]
+
+  - name: "hypotenuse"
+    type: "int"
+    strategy: "choice"
+    choices: [10, 12, 13, 15]
+
+derived:
+  - name: "angle_rad"
+    formula: "__import__('math').radians(angle)"
+    type: "float"
+
+  - name: "adjacent"
+    formula: "hypotenuse * __import__('math').cos(angle_rad)"
+    type: "float"
+
+  - name: "adj_arrondi"
+    formula: "round(adjacent, 1)"
+    type: "float"
+
+  - name: "adj_str"
+    formula: "str(adj_arrondi).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Dans un triangle rectangle, un angle mesure {{ angle }}° et l'hypoténuse mesure {{ hypotenuse }} cm.
+    
+    Calculer la longueur du côté adjacent à cet angle.
+  figures: []
+
+answer:
+  text: |
+    $\cos({{ angle }}°) = \dfrac{\text{adjacent}}{ {{ hypotenuse }} }$
+    
+    $\text{adjacent} = {{ hypotenuse }} \times \cos({{ angle }}°) \approx {{ adj_str }}$ cm
+  figures: []

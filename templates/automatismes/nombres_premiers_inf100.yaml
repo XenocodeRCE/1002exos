@@ -1,0 +1,37 @@
+meta:
+  id: "nombres_premiers_inf100"
+  version: 1
+  name: "Trouver les nombres premiers dans un intervalle"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["nombres premiers"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "debut"
+    type: "int"
+    strategy: "choice"
+    choices: [20, 30, 40, 50, 60, 70]
+
+derived:
+  - name: "fin"
+    formula: "debut + 20"
+    type: "int"
+
+  - name: "premiers_str"
+    formula: "'23, 29, 31, 37' if debut == 20 else ('31, 37, 41, 43, 47' if debut == 30 else ('41, 43, 47, 53, 59' if debut == 40 else ('53, 59, 61, 67' if debut == 50 else ('61, 67, 71, 73, 79' if debut == 60 else '71, 73, 79, 83, 89'))))"
+    type: "str"
+
+statement:
+  text: |
+    Trouver tous les nombres premiers entre {{ debut }} et {{ fin }}.
+  figures: []
+
+answer:
+  text: |
+    Nombres premiers entre {{ debut }} et {{ fin }} : {{ premiers_str }}
+  figures: []

@@ -1,0 +1,77 @@
+meta:
+  id: "pythagore_reciproque"
+  version: 1
+  name: "Vérifier si un triangle est rectangle (réciproque de Pythagore)"
+  level: "4eme"
+  theme: "geometrie"
+  tags: ["Pythagore", "réciproque", "triangle rectangle"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "est_rectangle"
+    type: "int"
+    strategy: "choice"
+    choices: [0, 1]
+
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [20, 40]
+
+  - name: "b"
+    type: "int"
+    strategy: "choice"
+    choices: [21, 42]
+
+derived:
+  - name: "c"
+    formula: "29 if a == 20 else 58"
+    type: "int"
+
+  - name: "c_modifie"
+    formula: "c if est_rectangle == 1 else c + 1"
+    type: "int"
+
+  - name: "a_carre"
+    formula: "a * a"
+    type: "int"
+
+  - name: "b_carre"
+    formula: "b * b"
+    type: "int"
+
+  - name: "c_carre"
+    formula: "c_modifie * c_modifie"
+    type: "int"
+
+  - name: "somme_carres"
+    formula: "a_carre + b_carre"
+    type: "int"
+
+  - name: "conclusion"
+    formula: "'est rectangle' if est_rectangle == 1 else \"n'est pas rectangle\""
+    type: "str"
+
+statement:
+  text: |
+    Un triangle RST a pour côtés : RS = {{ a }} cm, TR = {{ b }} cm, ST = {{ c_modifie }} cm.
+    
+    Ce triangle est-il rectangle ?
+  figures: []
+
+answer:
+  text: |
+    Plus grand côté : ST = {{ c_modifie }} cm
+    
+    $RS^2 + TR^2 = {{ a }}^2 + {{ b }}^2 = {{ a_carre }} + {{ b_carre }} = {{ somme_carres }}$
+    
+    $ST^2 = {{ c_modifie }}^2 = {{ c_carre }}$
+    
+    ${{ somme_carres }} {{ "=" if est_rectangle else "\\\\neq" }} {{ c_carre }}$
+    
+    Le triangle **{{ conclusion }}**.
+  figures: []

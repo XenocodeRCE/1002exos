@@ -1,0 +1,40 @@
+meta:
+  id: "notation_litterale"
+  version: 1
+  name: "Simplifier la notation d'expressions littérales"
+  level: "5eme"
+  theme: "calcul_litteral"
+  tags: ["notation", "simplification", "produit"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "a"
+    type: "int"
+    strategy: "choice"
+    choices: [3, 5, 7]
+
+derived: []
+
+statement:
+  text: |
+    Simplifier l'écriture :
+    
+    a) ${{ a }} \times x$
+    
+    b) $x \times y$
+    
+    c) $c \times c \times c$
+  figures: []
+
+answer:
+  text: |
+    a) $\boxed{ {{ a }}x }$
+    
+    b) $\boxed{xy}$
+    
+    c) $\boxed{c^3}$
+  figures: []

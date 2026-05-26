@@ -1,0 +1,56 @@
+meta:
+  id: "conversion_grandeurs_composees"
+  version: 1
+  name: "Convertir des grandeurs composées (km/h ↔ m/s, m³/s ↔ L/min)"
+  level: "4eme"
+  theme: "grandeurs"
+  tags: ["conversion", "grandeurs composées", "vitesse"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_4eme"
+
+params:
+  - name: "type_conv"
+    type: "str"
+    strategy: "choice"
+    choices: ["kmh_vers_ms", "ms_vers_kmh"]
+
+  - name: "valeur"
+    type: "int"
+    strategy: "choice"
+    choices: [36, 54, 72, 90, 108]
+
+derived:
+  - name: "resultat"
+    formula: "valeur / 3.6 if type_conv == 'kmh_vers_ms' else valeur * 3.6"
+    type: "float"
+
+  - name: "res_arrondi"
+    formula: "round(resultat, 1)"
+    type: "float"
+
+  - name: "res_str"
+    formula: "str(res_arrondi).replace('.', '{,}')"
+    type: "str"
+
+  - name: "unite_depart"
+    formula: "'km/h' if type_conv == 'kmh_vers_ms' else 'm/s'"
+    type: "str"
+
+  - name: "unite_arrivee"
+    formula: "'m/s' if type_conv == 'kmh_vers_ms' else 'km/h'"
+    type: "str"
+
+statement:
+  text: |
+    Convertir {{ valeur }} {{ unite_depart }} en {{ unite_arrivee }}.
+  figures: []
+
+answer:
+  text: |
+    $1$ km/h $= \dfrac{1000}{3600}$ m/s $\approx 0{,}278$ m/s
+    
+    ${{ valeur }}$ {{ unite_depart }} $= {{ res_str }}$ {{ unite_arrivee }}
+  figures: []

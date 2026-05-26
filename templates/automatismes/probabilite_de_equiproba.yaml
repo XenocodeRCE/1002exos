@@ -1,0 +1,41 @@
+meta:
+  id: "probabilite_de_equiproba"
+  version: 1
+  name: "Probabilité avec équiprobabilité"
+  level: "5eme"
+  theme: "probabilites"
+  tags: ["probabilite", "equiprobabilite"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "faces"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 10, 12]
+  - name: "valeur"
+    type: "int"
+    strategy: "range"
+    min: 1
+    max: 6
+
+derived: []
+
+statement:
+  text: |
+    On lance un dé équilibré à {{ faces }} faces numérotées de 1 à {{ faces }}.
+    
+    Quelle est la probabilité d'obtenir {{ valeur }} ?
+  figures: []
+
+answer:
+  text: |
+    Toutes les faces ont la même probabilité (équiprobabilité).
+    
+    $P({{ valeur }}) = \dfrac{1}{ {{ faces }} } \approx {{ "%.3f" | format(1/faces) }}$
+    
+    \boxed{ \dfrac{1}{ {{ faces }} } }
+  figures: []

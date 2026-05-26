@@ -1,0 +1,51 @@
+meta:
+  id: "trigonometrie_cos_sin_tan_angle"
+  version: 1
+  name: "Calculer un angle avec cos/sin/tan"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["trigonométrie", "cosinus", "sinus", "tangente", "angle"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "adjacent"
+    type: "int"
+    strategy: "choice"
+    choices: [6, 8, 10, 12]
+
+  - name: "oppose"
+    type: "int"
+    strategy: "choice"
+    choices: [4, 6, 8, 10]
+
+  - name: "rapport"
+    type: "str"
+    strategy: "choice"
+    choices: ["tan"]
+
+derived:
+  - name: "tan_value"
+    formula: "round(oppose / adjacent, 2)"
+    type: "float"
+
+  - name: "tan_str"
+    formula: "str(tan_value).replace('.', '{,}')"
+    type: "str"
+
+statement:
+  text: |
+    Dans un triangle rectangle, le côté adjacent à un angle aigu mesure {{ adjacent }} cm et le côté opposé mesure {{ oppose }} cm.
+    
+    Calculer la mesure de cet angle.
+  figures: []
+
+answer:
+  text: |
+    $tan(\\alpha) = \\frac{{oppose}}{{adjacent}} = \\frac{ {{ oppose }} }{ {{ adjacent }} } = {{ tan_str }}$
+    
+    $\\alpha = arctan({{ tan_str }})$ → calcul à la calculatrice
+  figures: []

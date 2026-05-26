@@ -1,0 +1,36 @@
+meta:
+  id: "echelle_probabilite"
+  version: 1
+  name: "Placer une probabilité sur l'échelle [0;1]"
+  level: "5eme"
+  theme: "probabilites"
+  tags: ["echelle", "probabilite"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "programme_5eme"
+
+params:
+  - name: "situation"
+    type: "int"
+    strategy: "choice"
+    choices: [1, 2, 3, 4]
+
+derived:
+  - name: "evenement"
+    formula: "'Obtenir un 7 avec un dé à 6 faces' if situation == 1 else ('Obtenir pile ou face avec une pièce équilibrée' if situation == 2 else ('Tirer une boule rouge dans une urne contenant uniquement des boules rouges' if situation == 3 else 'Tirer une carte cœur dans un jeu de 52 cartes'))"
+    type: "str"
+  - name: "proba"
+    formula: "0 if situation == 1 else (0.5 if situation == 2 else (1 if situation == 3 else 0.25))"
+    type: "float"
+
+statement:
+  text: |
+    Donner la probabilité de l'événement : {{ evenement }}
+  figures: []
+
+answer:
+  text: |
+    $P = \boxed{ {{ proba }} }$
+  figures: []

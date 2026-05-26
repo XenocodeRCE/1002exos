@@ -1,0 +1,74 @@
+meta:
+  id: "fractions_egales_decomposition"
+  version: 1
+  name: "Reconnaître des fractions égales via décomposition"
+  level: "4eme"
+  theme: "nombres"
+  tags: ["fractions", "simplification", "égalité"]
+  duration_minutes: 3
+  points: 1
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_4eme"
+
+params:
+  - name: "base_num"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 11]
+
+  - name: "base_den"
+    type: "int"
+    strategy: "choice"
+    choices: [7, 5]
+
+  - name: "k1"
+    type: "int"
+    strategy: "choice"
+    choices: [7, 11]
+
+  - name: "k2"
+    type: "int"
+    strategy: "choice"
+    choices: [2, 17, 31]
+
+derived:
+  - name: "frac1_num"
+    formula: "base_num * k1"
+    type: "int"
+
+  - name: "frac1_den"
+    formula: "base_den * k1"
+    type: "int"
+
+  - name: "frac2_num"
+    formula: "base_num * k2"
+    type: "int"
+
+  - name: "frac2_den"
+    formula: "base_den * k2"
+    type: "int"
+
+  - name: "frac_wrong_num"
+    formula: "base_num * k1 + 1"
+    type: "int"
+
+  - name: "frac_wrong_den"
+    formula: "base_den * k1"
+    type: "int"
+
+statement:
+  text: |
+    Parmi les fractions suivantes, lesquelles sont égales à $\dfrac{ {{ base_num }} }{ {{ base_den }} }$ ?
+    
+    $\dfrac{ {{ frac1_num }} }{ {{ frac1_den }} }$ ; $\dfrac{ {{ frac2_num }} }{ {{ frac2_den }} }$ ; $\dfrac{ {{ frac_wrong_num }} }{ {{ frac_wrong_den }} }$
+  figures: []
+
+answer:
+  text: |
+    - $\dfrac{ {{ frac1_num }} }{ {{ frac1_den }} } = \dfrac{ {{ base_num }} \times {{ k1 }} }{ {{ base_den }} \times {{ k1 }} } = \dfrac{ {{ base_num }} }{ {{ base_den }} }$ $\checkmark$
+    
+    - $\dfrac{ {{ frac2_num }} }{ {{ frac2_den }} } = \dfrac{ {{ base_num }} \times {{ k2 }} }{ {{ base_den }} \times {{ k2 }} } = \dfrac{ {{ base_num }} }{ {{ base_den }} }$ $\checkmark$
+    
+    - $\dfrac{ {{ frac_wrong_num }} }{ {{ frac_wrong_den }} }$ : ne se simplifie pas en $\dfrac{ {{ base_num }} }{ {{ base_den }} }$ $\boldsymbol{\times}$
+  figures: []

@@ -1,0 +1,35 @@
+meta:
+  id: "decomposition_facteurs_premiers_3e"
+  version: 1
+  name: "Décomposer en facteurs premiers (grands nombres)"
+  level: "3eme"
+  theme: "nombres"
+  tags: ["facteurs premiers", "décomposition"]
+  duration_minutes: 5
+  points: 2
+  category: "exercice"
+  difficulty: 3
+  source: "programme_3eme"
+
+params:
+  - name: "n"
+    type: "int"
+    strategy: "choice"
+    choices: [306, 924, 1400, 2220, 3150]
+
+derived:
+  - name: "decomposition"
+    formula: "'2 \\\\times 3^2 \\\\times 17' if n == 306 else ('2^2 \\\\times 3 \\\\times 7 \\\\times 11' if n == 924 else ('2^3 \\\\times 5^2 \\\\times 7' if n == 1400 else ('2^2 \\\\times 3 \\\\times 5 \\\\times 37' if n == 2220 else '2 \\\\times 3^2 \\\\times 5^2 \\\\times 7')))"
+    type: "str"
+
+statement:
+  text: |
+    Décomposer ${{ n }}$ en produit de facteurs premiers.
+  figures: []
+
+answer:
+  text: |
+    Décomposition de ${{ n }}$ :
+    
+    ${{ n }} = {{ decomposition }}$
+  figures: []

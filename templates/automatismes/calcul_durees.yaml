@@ -1,0 +1,65 @@
+meta:
+  id: "calcul_durees"
+  version: 1
+  name: "Calculer une durée ou une heure"
+  level: "5eme"
+  theme: "grandeurs"
+  tags: ["duree", "heure", "calcul"]
+  duration_minutes: 3
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "programme_5eme"
+
+params:
+  - name: "h_depart"
+    type: "int"
+    strategy: "range"
+    min: 8
+    max: 16
+  - name: "min_depart"
+    type: "int"
+    strategy: "choice"
+    choices: [15, 23, 37, 47, 52]
+  - name: "duree_h"
+    type: "int"
+    strategy: "range"
+    min: 1
+    max: 3
+  - name: "duree_min"
+    type: "int"
+    strategy: "choice"
+    choices: [15, 25, 35, 45]
+
+derived:
+  - name: "total_min_depart"
+    formula: "h_depart * 60 + min_depart"
+    type: "int"
+  - name: "total_duree_min"
+    formula: "duree_h * 60 + duree_min"
+    type: "int"
+  - name: "total_min_arrivee"
+    formula: "total_min_depart + total_duree_min"
+    type: "int"
+  - name: "h_arrivee"
+    formula: "total_min_arrivee // 60"
+    type: "int"
+  - name: "min_arrivee"
+    formula: "total_min_arrivee % 60"
+    type: "int"
+
+statement:
+  text: |
+    Un train part à {{ h_depart }}h{{ "%02d" | format(min_depart) }}.
+    Le trajet dure {{ duree_h }}h{{ "%02d" | format(duree_min) }}.
+    
+    À quelle heure arrive-t-il ?
+  figures: []
+
+answer:
+  text: |
+    Départ : {{ h_depart }}h{{ "%02d" | format(min_depart) }}
+    Durée : {{ duree_h }}h{{ "%02d" | format(duree_min) }}
+    
+    Arrivée : $\boxed{ {{ h_arrivee }}\text{h}{{ "%02d" | format(min_arrivee) }} }$
+  figures: []
