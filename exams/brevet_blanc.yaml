@@ -1,0 +1,44 @@
+meta:
+  name: "Brevet Blanc - Mathématiques"
+  level: "3eme"
+  total_points: 20
+  duration_minutes: 120
+  variants: 4
+  seed_base: 42
+
+parts:
+  - name: "Automatismes"
+    subtitle: "6 points — 20 minutes"
+    points: 6
+    duration_minutes: 20
+    instructions: |
+      Pour chaque question, recopier sur la copie son numéro et la réponse correspondante.
+      \textbf{Pour cette partie, aucune justification n'est demandée.}
+      \textit{Pour les questions à choix multiple, une seule réponse est exacte.}
+    exercises:
+      - template_id: "auto_fraction_de"
+      - template_id: "auto_conversion_duree"
+      - template_id: "auto_mediane"
+      - template_id: "auto_droite_graduee_qcm"
+      - template_id: "auto_angle_triangle_rectangle"
+      - template_id: "auto_trigo_rapport"
+      - template_id: "auto_thales_longueur"
+      - template_id: "auto_pourcentage_effectif"
+      - template_id: "auto_polygone_scratch"
+
+  - name: "Raisonnement et résolution de problèmes"
+    subtitle: "14 points — 1h40"
+    points: 14
+    duration_minutes: 100
+    instructions: |
+      Dans cette partie, toutes les réponses doivent être justifiées, sauf si une indication contraire est donnée.
+      \textbf{La clarté et la précision des raisonnements ainsi que la rédaction sont évaluées sur 2 points.}
+    exercises:
+      - template_id: "exo_stats_probabilites"
+        points: 3
+      - template_id: "exo_programme_calcul"
+        points: 3
+      - template_id: "exo_fonctions_affines_comparaison"
+        points: 3
+      - template_id: "exo_triangle_equilateral_hexagone"
+        points: 3

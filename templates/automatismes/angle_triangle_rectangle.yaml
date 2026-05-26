@@ -1,0 +1,37 @@
+meta:
+  id: "auto_angle_triangle_rectangle"
+  version: 1
+  name: "Angle dans un triangle rectangle"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["triangle_rectangle", "angle", "somme_angles", "complementaire"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "brevet_blanc"
+
+params:
+  - name: "angle_a"
+    type: "int"
+    description: "Un angle aigu du triangle rectangle (en degrés)"
+    strategy: "choice"
+    choices: [25, 30, 35, 40, 45, 50, 55, 60, 65]
+
+derived:
+  - name: "angle_b"
+    formula: "90 - angle_a"
+    type: "int"
+
+statement:
+  text: |
+    Dans un triangle rectangle, un angle aigu mesure ${{ angle_a }}°$.
+    Quelle est la mesure de l'autre angle aigu~?
+  figures: []
+
+answer:
+  text: |
+    La somme des angles d'un triangle est $180°$.
+    L'angle droit vaut $90°$, donc l'autre angle aigu vaut :
+    $180° - 90° - {{ angle_a }}° = \boxed{ {{ angle_b }}° }$
+  figures: []

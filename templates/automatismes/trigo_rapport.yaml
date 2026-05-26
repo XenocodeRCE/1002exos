@@ -1,0 +1,55 @@
+meta:
+  id: "auto_trigo_rapport"
+  version: 1
+  name: "Rapport trigonométrique"
+  level: "3eme"
+  theme: "trigonometrie"
+  tags: ["trigonometrie", "cosinus", "sinus", "tangente", "triangle_rectangle"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "brevet_blanc"
+
+params:
+  - name: "rapport"
+    type: "str"
+    description: "Rapport trigonométrique demandé"
+    strategy: "choice"
+    choices: ["cos", "sin", "tan"]
+
+  - name: "angle"
+    type: "int"
+    description: "Angle en degrés"
+    strategy: "choice"
+    choices: [30, 45, 60]
+
+derived:
+  - name: "rapport_display"
+    formula: "{'cos': '\\\\cos', 'sin': '\\\\sin', 'tan': '\\\\tan'}[rapport]"
+    type: "str"
+
+  - name: "valeur_exacte"
+    formula: |
+      {
+        ('cos', 30): '\\\\dfrac{\\\\sqrt{3}}{2}',
+        ('cos', 45): '\\\\dfrac{\\\\sqrt{2}}{2}',
+        ('cos', 60): '\\\\dfrac{1}{2}',
+        ('sin', 30): '\\\\dfrac{1}{2}',
+        ('sin', 45): '\\\\dfrac{\\\\sqrt{2}}{2}',
+        ('sin', 60): '\\\\dfrac{\\\\sqrt{3}}{2}',
+        ('tan', 30): '\\\\dfrac{\\\\sqrt{3}}{3}',
+        ('tan', 45): '1',
+        ('tan', 60): '\\\\sqrt{3}',
+      }[(rapport, angle)]
+    type: "str"
+
+statement:
+  text: |
+    Donner la valeur exacte de ${{ rapport_display }}({{ angle }}°)$.
+  figures: []
+
+answer:
+  text: |
+    ${{ rapport_display }}({{ angle }}°) = {{ valeur_exacte }}$
+  figures: []

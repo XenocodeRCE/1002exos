@@ -1,0 +1,86 @@
+meta:
+  id: "exo_stats_probabilites"
+  version: 1
+  name: "Statistiques et probabilités"
+  level: "3eme"
+  theme: "statistiques"
+  tags: ["statistiques", "probabilite", "frequence", "moyenne"]
+  duration_minutes: 15
+  points: 3
+  category: "exercice"
+  difficulty: 2
+  source: "brevet_blanc"
+
+params:
+  - name: "total_eleves"
+    type: "int"
+    description: "Nombre total d'élèves"
+    strategy: "choice"
+    choices: [20, 25, 30, 40]
+
+  - name: "nb_sport"
+    type: "int"
+    description: "Nombre d'élèves pratiquant un sport"
+    strategy: "range"
+    min: 5
+    max: 35
+    constraints:
+      - expr: "nb_sport < total_eleves"
+        reason: "Cohérence : moins de sportifs que d'élèves"
+
+  - name: "note_min"
+    type: "int"
+    description: "Note minimale"
+    strategy: "choice"
+    choices: [4, 5, 6]
+
+  - name: "note_max"
+    type: "int"
+    description: "Note maximale"
+    strategy: "choice"
+    choices: [18, 19, 20]
+
+derived:
+  - name: "nb_non_sport"
+    formula: "total_eleves - nb_sport"
+    type: "int"
+
+  - name: "freq_sport"
+    formula: "round(nb_sport / total_eleves * 100, 1)"
+    type: "float"
+
+  - name: "proba_sport"
+    formula: "helpers.frac_latex(nb_sport, total_eleves)"
+    type: "str"
+
+  - name: "notes"
+    formula: "helpers.random_list(size=total_eleves, min_val=note_min, max_val=note_max)"
+    type: "list_int"
+
+  - name: "moyenne"
+    formula: "round(helpers.mean(notes), 2)"
+    type: "float"
+
+  - name: "mediane_val"
+    formula: "helpers.median(notes)"
+    type: "float"
+
+statement:
+  text: |
+    Dans une classe de {{ total_eleves }} élèves, {{ nb_sport }} élèves pratiquent un sport en dehors de l'école.
+
+    \begin{enumerate}
+    \item Quelle est la fréquence, en pourcentage, des élèves pratiquant un sport~?
+    \item Si on choisit un élève au hasard dans la classe, quelle est la probabilité qu'il pratique un sport~?
+    \item La moyenne des notes au dernier contrôle est ${{ moyenne }}$. Calculer la somme totale des notes de la classe.
+    \end{enumerate}
+  figures: []
+
+answer:
+  text: |
+    \textbf{1.} $\dfrac{ {{ nb_sport }} }{ {{ total_eleves }} } \times 100 = \boxed{ {{ freq_sport }}~\% }$
+
+    \textbf{2.} $p = {{ proba_sport }}$
+
+    \textbf{3.} Somme $=$ moyenne $\times$ effectif $= {{ moyenne }} \times {{ total_eleves }} = \boxed{ {{ moyenne * total_eleves | round(1) }} }$
+  figures: []

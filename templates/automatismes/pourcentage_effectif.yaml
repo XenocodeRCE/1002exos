@@ -1,0 +1,41 @@
+meta:
+  id: "auto_pourcentage_effectif"
+  version: 1
+  name: "Pourcentage d'un effectif"
+  level: "3eme"
+  theme: "statistiques"
+  tags: ["pourcentage", "effectif", "statistiques"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "brevet_blanc"
+
+params:
+  - name: "total"
+    type: "int"
+    description: "Effectif total"
+    strategy: "choice"
+    choices: [25, 50, 100, 200, 400]
+
+  - name: "taux"
+    type: "int"
+    description: "Pourcentage (multiple de 5)"
+    strategy: "choice"
+    choices: [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 80]
+
+derived:
+  - name: "effectif"
+    formula: "total * taux // 100"
+    type: "int"
+
+statement:
+  text: |
+    Dans une classe de {{ total }} élèves, {{ taux }}~\% sont demi-pensionnaires.
+    Combien d'élèves sont demi-pensionnaires~?
+  figures: []
+
+answer:
+  text: |
+    ${{ taux }}~\% \text{ de } {{ total }} = \dfrac{ {{ taux }} }{ 100 } \times {{ total }} = \boxed{ {{ effectif }} \text{ élèves}}$
+  figures: []

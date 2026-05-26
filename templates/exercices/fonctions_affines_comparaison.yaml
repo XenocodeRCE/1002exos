@@ -1,0 +1,112 @@
+meta:
+  id: "exo_fonctions_affines_comparaison"
+  version: 1
+  name: "Comparaison de fonctions affines"
+  level: "3eme"
+  theme: "fonctions"
+  tags: ["fonction_affine", "comparaison", "equations", "graphique"]
+  duration_minutes: 15
+  points: 3
+  category: "exercice"
+  difficulty: 3
+  source: "brevet_blanc"
+
+params:
+  - name: "a1"
+    type: "int"
+    description: "Coefficient directeur de la première fonction"
+    strategy: "choice"
+    choices: [2, 3, 4, 5]
+
+  - name: "b1"
+    type: "int"
+    description: "Ordonnée à l'origine de la première fonction"
+    strategy: "range"
+    min: 1
+    max: 10
+
+  - name: "a2"
+    type: "int"
+    description: "Coefficient directeur de la deuxième fonction"
+    strategy: "choice"
+    choices: [1, 2, 3]
+    constraints:
+      - expr: "a1 != a2"
+        reason: "Les deux droites doivent se couper"
+
+  - name: "b2"
+    type: "int"
+    description: "Ordonnée à l'origine de la deuxième fonction"
+    strategy: "range"
+    min: 5
+    max: 20
+    constraints:
+      - expr: "b2 > b1"
+        reason: "b2 > b1 pour avoir une intersection positive"
+
+derived:
+  - name: "x_intersect"
+    formula: "(b2 - b1) // (a1 - a2)"
+    type: "int"
+
+  - name: "y_intersect"
+    formula: "a1 * x_intersect + b1"
+    type: "int"
+
+  - name: "intersect_exact"
+    formula: "(b2 - b1) % (a1 - a2) == 0"
+    type: "str"
+
+  - name: "y_max"
+    formula: "(max(a1 * 10 + b1, a2 * 10 + b2) // 5 + 2) * 5"
+    type: "int"
+
+statement:
+  text: |
+    On considère les deux fonctions affines :
+    \[f(x) = {{ a1 }}x + {{ b1 }} \quad \text{et} \quad g(x) = {{ a2 }}x + {{ b2 }}\]
+
+    {{ figure("repere") }}
+
+    \begin{enumerate}
+    \item Représenter graphiquement $f$ et $g$ dans ce repère (pour $x \in [0~;~10]$).
+    \item Déterminer, par le calcul, les coordonnées du point d'intersection des deux droites.
+    \item En déduire pour quelles valeurs de $x$ on a $f(x) > g(x)$.
+    \end{enumerate}
+  figures:
+    - id: "repere"
+      type: "empty_axes"
+      data:
+        x_min: "0"
+        x_max: "10"
+        y_min: "0"
+        y_max: "{{ y_max }}"
+
+answer:
+  text: |
+    \textbf{1.} Représentation graphique des droites :
+
+    {{ figure("repere_corrige") }}
+
+    \textbf{2.} Intersection : $f(x) = g(x)$
+    ${{ a1 }}x + {{ b1 }} = {{ a2 }}x + {{ b2 }}$
+    ${{ a1 - a2 }}x = {{ b2 - b1 }}$
+    $x = \dfrac{ {{ b2 - b1 }} }{ {{ a1 - a2 }} } = \boxed{ {{ x_intersect }} }$
+    $y = f({{ x_intersect }}) = {{ a1 }} \times {{ x_intersect }} + {{ b1 }} = \boxed{ {{ y_intersect }} }$
+
+    \textbf{3.} La droite $f$ a une pente plus grande (${{ a1 }} > {{ a2 }}$), donc $f(x) > g(x)$ pour $x > {{ x_intersect }}$.
+  figures:
+    - id: "repere_corrige"
+      type: "empty_axes"
+      data:
+        x_min: "0"
+        x_max: "10"
+        y_min: "0"
+        y_max: "{{ y_max }}"
+        functions:
+          - expr: "{{ a1 }}*x + {{ b1 }}"
+            label: "f"
+            color: "blue!70!black"
+          - expr: "{{ a2 }}*x + {{ b2 }}"
+            label: "g"
+            color: "red!70!black"

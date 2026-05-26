@@ -1,0 +1,45 @@
+meta:
+  id: "auto_conversion_duree"
+  version: 1
+  name: "Conversion de durée"
+  level: "3eme"
+  theme: "numeration"
+  tags: ["duree", "conversion", "heure", "minute", "seconde"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "brevet_blanc"
+
+params:
+  - name: "heures"
+    type: "int"
+    description: "Nombre d'heures"
+    strategy: "range"
+    min: 1
+    max: 5
+
+  - name: "minutes"
+    type: "int"
+    description: "Nombre de minutes (multiple de 5)"
+    strategy: "choice"
+    choices: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]
+
+derived:
+  - name: "total_minutes"
+    formula: "heures * 60 + minutes"
+    type: "int"
+
+  - name: "total_secondes"
+    formula: "heures * 3600 + minutes * 60"
+    type: "int"
+
+statement:
+  text: |
+    Convertir {{ heures }} h {{ minutes }} min en minutes.
+  figures: []
+
+answer:
+  text: |
+    ${{ heures }} \text{ h } {{ minutes }} \text{ min} = {{ heures }} \times 60 + {{ minutes }} = \boxed{ {{ total_minutes }} \text{ min}}$
+  figures: []

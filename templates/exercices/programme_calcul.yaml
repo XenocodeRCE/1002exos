@@ -1,0 +1,98 @@
+meta:
+  id: "exo_programme_calcul"
+  version: 1
+  name: "Programme de calcul — parité"
+  level: "3eme"
+  theme: "algebre"
+  tags: ["programme_calcul", "developpement", "identite_remarquable", "parite"]
+  duration_minutes: 15
+  points: 3
+  category: "exercice"
+  difficulty: 3
+  source: "brevet_blanc"
+
+params:
+  - name: "a"
+    type: "int"
+    description: "Constante ajoutée à x"
+    strategy: "choice"
+    choices: [1, 3, 5, 7, 9]
+
+  - name: "x_test"
+    type: "int"
+    description: "Valeur test pour la vérification"
+    strategy: "range"
+    min: 2
+    max: 12
+
+derived:
+  - name: "step1"
+    formula: "x_test + a"
+    type: "int"
+
+  - name: "step2"
+    formula: "(x_test + a) ** 2"
+    type: "int"
+
+  - name: "step3"
+    formula: "x_test ** 2"
+    type: "int"
+
+  - name: "result_test"
+    formula: "step2 - step3"
+    type: "int"
+
+  - name: "coeff"
+    formula: "2 * a"
+    type: "int"
+
+  - name: "const"
+    formula: "a ** 2"
+    type: "int"
+
+  - name: "parity"
+    formula: "'impair' if a % 2 == 1 else 'pair'"
+    type: "str"
+
+statement:
+  text: |
+    On donne un programme de calcul :
+
+    {{ figure("flowchart") }}
+
+    \begin{enumerate}
+    \item Lorsque le nombre choisi est ${{ x_test }}$, vérifier que le programme affiche ${{ result_test }}$, en précisant chacune des étapes de calcul.
+    \item On appelle $x$ le nombre choisi au départ.
+      \begin{enumerate}
+      \item Écrire, en fonction de $x$, le résultat obtenu par le programme.
+      \item Développer $(x + {{ a }})^2 - x^2$ et montrer que le résultat du programme peut s'écrire ${{ coeff }}x + {{ const }}$.
+      \item En déduire que le résultat du programme est toujours un nombre {{ parity }}.
+      \end{enumerate}
+    \end{enumerate}
+  figures:
+    - id: "flowchart"
+      type: "flowchart"
+      data:
+        steps:
+          - "Choisir un nombre $x$"
+          - "Lui ajouter ${{ a }}$"
+          - "Élever le résultat au carré"
+          - "Soustraire $x^2$"
+          - "Afficher le résultat"
+
+answer:
+  text: |
+    \textbf{1.} Lorsque le nombre choisi est ${{ x_test }}$ :
+    \begin{itemize}
+    \item Ajouter ${{ a }}$ : ${{ x_test }} + {{ a }} = {{ step1 }}$
+    \item Élever au carré : ${{ step1 }}^2 = {{ step2 }}$
+    \item Soustraire $x^2 = {{ x_test }}^2 = {{ step3 }}$ : ${{ step2 }} - {{ step3 }} = \boxed{ {{ result_test }} }$
+    \end{itemize}
+
+    \textbf{2.a.} Le programme calcule $(x + {{ a }})^2 - x^2$.
+
+    \textbf{2.b.} $(x + {{ a }})^2 - x^2 = x^2 + {{ coeff }}x + {{ const }} - x^2 = \boxed{ {{ coeff }}x + {{ const }} }$
+
+    \textbf{2.c.} ${{ coeff }}x$ est toujours pair (multiple de 2) et ${{ const }}$ est {{ parity }}.
+    Pair $+$ {{ parity }} $=$ {{ parity }}, donc le résultat est toujours $\boxed{\text{ {{ parity }} }}$.
+  figures: []

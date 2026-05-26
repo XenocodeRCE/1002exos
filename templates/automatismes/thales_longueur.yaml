@@ -1,0 +1,67 @@
+meta:
+  id: "auto_thales_longueur"
+  version: 1
+  name: "Théorème de Thalès — longueur manquante"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["thales", "proportionnalite", "longueur"]
+  duration_minutes: 3
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "brevet_blanc"
+
+params:
+  - name: "oa"
+    type: "int"
+    description: "OA en cm"
+    strategy: "choice"
+    choices: [3, 4, 5, 6, 8]
+
+  - name: "ratio_num"
+    type: "int"
+    description: "Numérateur du rapport OA/OM"
+    strategy: "choice"
+    choices: [2, 3, 4]
+
+  - name: "om"
+    type: "int"
+    description: "OM = OA * ratio"
+    strategy: "computed"
+    formula: "oa * ratio_num"
+
+  - name: "mn"
+    type: "int"
+    description: "MN en cm"
+    strategy: "range"
+    min: 2
+    max: 8
+
+derived:
+  - name: "ab"
+    formula: "mn * ratio_num"
+    type: "int"
+
+statement:
+  text: |
+    Les droites $(AB)$ et $(MN)$ sont parallèles.
+
+    {{ figure("thales") }}
+
+    On sait que $OA = {{ oa }}$ cm, $OM = {{ om }}$ cm et $MN = {{ mn }}$ cm.
+    Calculer $AB$.
+  figures:
+    - id: "thales"
+      type: "thales_figure"
+      data:
+        oa: "{{ oa }}"
+        om: "{{ om }}"
+        mn: "{{ mn }}"
+        ab: "{{ ab }}"
+
+answer:
+  text: |
+    D'après le théorème de Thalès : $\dfrac{OA}{OM} = \dfrac{AB}{MN}$
+
+    $AB = \dfrac{OA \times MN}{OM} = \dfrac{ {{ oa }} \times {{ mn }} }{ {{ om }} } = \boxed{ {{ ab }} \text{ cm}}$
+  figures: []

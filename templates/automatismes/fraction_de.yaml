@@ -1,0 +1,48 @@
+meta:
+  id: "auto_fraction_de"
+  version: 1
+  name: "Fraction d'un nombre"
+  level: "3eme"
+  theme: "numeration"
+  tags: ["fraction", "division", "calcul_mental"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "brevet_blanc"
+
+params:
+  - name: "n"
+    type: "int"
+    description: "Le diviseur"
+    strategy: "choice"
+    choices: [2, 3, 4, 5, 6, 8, 10]
+
+  - name: "value"
+    type: "int"
+    description: "Le nombre à diviser"
+    strategy: "range"
+    min: 10
+    max: 100
+    constraints:
+      - expr: "value % n == 0"
+        reason: "Le résultat doit être entier"
+
+derived:
+  - name: "result"
+    formula: "value // n"
+    type: "int"
+
+  - name: "ordinal"
+    formula: "helpers.ordinal_fr(n)"
+    type: "str"
+
+statement:
+  text: |
+    Quel est le {{ ordinal }} de {{ value }}~?
+  figures: []
+
+answer:
+  text: |
+    ${{ value }} \div {{ n }} = \boxed{ {{ result }} }$
+  figures: []

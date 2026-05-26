@@ -1,0 +1,44 @@
+meta:
+  id: "auto_polygone_scratch"
+  version: 1
+  name: "Polygone régulier — programme Scratch"
+  level: "3eme"
+  theme: "algorithmique"
+  tags: ["scratch", "polygone_regulier", "angle", "algorithmique"]
+  duration_minutes: 3
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "brevet_blanc"
+
+params:
+  - name: "nb_cotes"
+    type: "int"
+    description: "Nombre de côtés du polygone régulier"
+    strategy: "choice"
+    choices: [3, 4, 5, 6, 8, 9, 10, 12]
+
+derived:
+  - name: "angle_rotation"
+    formula: "360 // nb_cotes"
+    type: "int"
+
+  - name: "nom_polygone"
+    formula: |
+      {3:'triangle équilatéral', 4:'carré', 5:'pentagone régulier',
+       6:'hexagone régulier', 8:'octogone régulier', 9:'ennéagone régulier',
+       10:'décagone régulier', 12:'dodécagone régulier'}[nb_cotes]
+    type: "str"
+
+statement:
+  text: |
+    Un programme Scratch répète {{ nb_cotes }} fois les instructions :
+    « avancer de 100 pas » puis « tourner de $x$ degrés ».
+    Quelle valeur de $x$ permet de tracer un {{ nom_polygone }}~?
+  figures: []
+
+answer:
+  text: |
+    Pour un polygone régulier à {{ nb_cotes }} côtés, la rotation à chaque étape est :
+    $x = \dfrac{360°}{ {{ nb_cotes }} } = \boxed{ {{ angle_rotation }}° }$
+  figures: []

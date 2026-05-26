@@ -1,0 +1,51 @@
+meta:
+  id: "auto_mediane"
+  version: 1
+  name: "Médiane d'une série"
+  level: "3eme"
+  theme: "statistiques"
+  tags: ["mediane", "serie_statistique", "ordonner"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 1
+  source: "brevet_blanc"
+
+params:
+  - name: "notes"
+    type: "list_int"
+    description: "Liste de 5 notes (non triées)"
+    strategy: "computed"
+    formula: "helpers.random_list(size=5, min_val=5, max_val=20)"
+    constraints:
+      - expr: "len(set(notes)) == 5"
+        reason: "Toutes les notes doivent être distinctes"
+
+derived:
+  - name: "notes_triees"
+    formula: "sorted(notes)"
+    type: "list_int"
+
+  - name: "mediane"
+    formula: "sorted(notes)[2]"
+    type: "int"
+
+  - name: "notes_display"
+    formula: "' ; '.join(str(x) for x in notes)"
+    type: "str"
+
+  - name: "notes_triees_display"
+    formula: "' ; '.join(str(x) for x in sorted(notes))"
+    type: "str"
+
+statement:
+  text: |
+    Les notes obtenues par un élève sont ${{ notes_display }}$.
+    Que vaut la médiane de cette série de notes~?
+  figures: []
+
+answer:
+  text: |
+    On ordonne : ${{ notes_triees_display }}$.
+    La médiane (valeur centrale) est $\boxed{ {{ mediane }} }$.
+  figures: []

@@ -1,0 +1,72 @@
+meta:
+  id: "exo_triangle_equilateral_hexagone"
+  version: 1
+  name: "Triangle équilatéral et hexagone régulier"
+  level: "3eme"
+  theme: "geometrie"
+  tags: ["triangle_equilateral", "hexagone_regulier", "perimetre", "aire", "pythagore"]
+  duration_minutes: 15
+  points: 3
+  category: "exercice"
+  difficulty: 3
+  source: "brevet_blanc"
+
+params:
+  - name: "cote"
+    type: "int"
+    description: "Côté du triangle équilatéral (en cm)"
+    strategy: "choice"
+    choices: [4, 5, 6, 8, 10]
+
+derived:
+  - name: "perim_triangle"
+    formula: "3 * cote"
+    type: "int"
+
+  - name: "perim_hexagone"
+    formula: "6 * cote"
+    type: "int"
+
+  - name: "hauteur_tex"
+    formula: "helpers.sqrt_latex(3 * cote * cote) + ' / 2'"
+    type: "str"
+
+  - name: "aire_triangle_tex"
+    formula: "helpers.frac_latex(cote * cote, 4) + ' \\\\sqrt{3}'"
+    type: "str"
+
+  - name: "aire_hexagone_tex"
+    formula: "helpers.frac_latex(3 * cote * cote, 2) + ' \\\\sqrt{3}'"
+    type: "str"
+
+statement:
+  text: |
+    Un hexagone régulier est composé de 6 triangles équilatéraux de côté ${{ cote }}$ cm.
+
+    {{ figure("hexagone") }}
+
+    \begin{enumerate}
+    \item Calculer le périmètre de l'hexagone.
+    \item Calculer la hauteur $h$ d'un triangle équilatéral de côté ${{ cote }}$ cm (donner la valeur exacte).
+    \item En déduire l'aire de l'hexagone (donner la valeur exacte).
+    \end{enumerate}
+  figures:
+    - id: "hexagone"
+      type: "regular_hexagon"
+      data:
+        cote: "{{ cote }}"
+
+answer:
+  text: |
+    \textbf{1.} L'hexagone a $6$ côtés de longueur ${{ cote }}$ cm :
+    $P = 6 \times {{ cote }} = \boxed{ {{ perim_hexagone }} \text{ cm}}$
+
+    \textbf{2.} Par le théorème de Pythagore dans le demi-triangle :
+    $h^2 + \left(\dfrac{ {{ cote }} }{2}\right)^2 = {{ cote }}^2$
+    $h^2 = {{ cote }}^2 - \dfrac{ {{ cote }}^2 }{4} = \dfrac{3 \times {{ cote }}^2}{4}$
+    $h = \dfrac{ {{ cote }}\sqrt{3} }{2}$ cm
+
+    \textbf{3.} Aire d'un triangle $= \dfrac{\text{base} \times h}{2} = \dfrac{ {{ cote }} \times \dfrac{ {{ cote }}\sqrt{3}}{2} }{2} = \dfrac{ {{ cote }}^2 \sqrt{3} }{4}$ cm²
+
+    Aire de l'hexagone $= 6 \times \dfrac{ {{ cote }}^2 \sqrt{3} }{4} = \boxed{ \dfrac{3 \times {{ cote }}^2 \sqrt{3}}{2} = {{ 3 * cote * cote }}\dfrac{\sqrt{3}}{2} \text{ cm}^2 }$
+  figures: []

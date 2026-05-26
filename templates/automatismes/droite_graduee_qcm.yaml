@@ -1,0 +1,75 @@
+meta:
+  id: "auto_droite_graduee_qcm"
+  version: 1
+  name: "Droite graduée — repérer une fraction (QCM)"
+  level: "3eme"
+  theme: "numeration"
+  tags: ["droite_graduee", "fraction", "QCM", "reperage"]
+  duration_minutes: 2
+  points: 0.5
+  category: "automatisme"
+  difficulty: 2
+  source: "brevet_blanc"
+
+params:
+  - name: "denom"
+    type: "int"
+    description: "Dénominateur de la fraction"
+    strategy: "choice"
+    choices: [3, 4, 5, 6, 8, 10]
+
+  - name: "numer"
+    type: "int"
+    description: "Numérateur (entre 1 et 2*denom)"
+    strategy: "range"
+    min: 1
+    max: 19
+    constraints:
+      - expr: "numer < 2 * denom"
+        reason: "La fraction est inférieure à 2"
+      - expr: "numer != denom"
+        reason: "Éviter les entiers exacts"
+
+derived:
+  - name: "frac_tex"
+    formula: "helpers.frac_latex(numer, denom)"
+    type: "str"
+
+  - name: "frac_value"
+    formula: "round(numer / denom, 4)"
+    type: "float"
+
+  - name: "wrong1"
+    formula: "helpers.frac_latex(numer + 1, denom)"
+    type: "str"
+
+  - name: "wrong2"
+    formula: "helpers.frac_latex(numer - 1, denom)"
+    type: "str"
+
+statement:
+  text: |
+    Sur la droite graduée ci-dessous, quel est l'abscisse du point $E$~?
+
+    {{ figure("droite") }}
+
+    \begin{enumerate}[label=\Alph*.]
+      \item ${{ wrong2 }}$
+      \item ${{ frac_tex }}$
+      \item ${{ wrong1 }}$
+    \end{enumerate}
+  figures:
+    - id: "droite"
+      type: "number_line"
+      data:
+        min: 0
+        max: 2
+        divisions: "{{ denom * 2 }}"
+        points:
+          - value: "{{ frac_value }}"
+            label: "E"
+
+answer:
+  text: |
+    Réponse B : ${{ frac_tex }}$.
+  figures: []
